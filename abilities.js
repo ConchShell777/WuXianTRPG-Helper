@@ -475,7 +475,13 @@ Favorites.connect((state,initial)=>{
  statusOptions();
  if(!initial&&$('status').selectedIndex)apply()
 });
-init().catch(e=>{console.error(e);$('list').textContent='加载失败，请检查 RM3.1 索引。'});
+init().catch(e=>{
+ console.error(e);
+ $('list').textContent='技法图鉴加载失败，请检查本地服务。';
+ const retry=document.createElement('button');
+ retry.textContent='重新加载';retry.className='primary';
+ retry.onclick=()=>location.reload();$('list').append(retry)
+});
 }
 function buildIndex(files){
  pages=[];
@@ -498,16 +504,24 @@ function restoreIndex(data){
  }
  pages=data.pages;rules=data.rules
 }
+async function loadBookJSON(name,timeout){
+ const controller=new AbortController();
+ const deadline=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const res=await fetch('books/rm31/'+name+'.json',{signal:controller.signal});
+  if(!res.ok)throw Error(res.status);
+  return await res.json()
+ }finally{clearTimeout(deadline)}
+}
 async function init(){
  heroes.forEach((c,i)=>$('hero').add(new Option(c.fields.姓名||'未命名角色',String(i))));
  statusOptions();
  try{
-  const res=await fetch('books/rm31/abilities.json');
-  if(!res.ok)throw Error(res.status);
-  restoreIndex(await res.json())
+  restoreIndex(await loadBookJSON('abilities',8000))
  }catch(e){
   console.warn('技法索引不可用，改用规则书原文解析',e);
-  buildIndex((await (await fetch('books/rm31/index.json')).json()).files)
+  $('list').textContent='技法索引未能载入，正在从规则书恢复…';
+  buildIndex((await loadBookJSON('index',15000)).files)
  }
  apply()
 }

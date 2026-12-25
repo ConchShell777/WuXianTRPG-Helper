@@ -9,7 +9,7 @@ import sys
 import webbrowser
 import threading
 import socket
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 # 配置
 PORT = 0                    # 0 表示自动选择空闲端口
@@ -25,6 +25,8 @@ def get_free_port(start=8000, end=8100):
 
 # 自定义处理器，支持更多 MIME 类型，并禁止目录列表
 class QuietHTTPHandler(SimpleHTTPRequestHandler):
+    timeout = 30
+    import_lock = threading.Lock()
     def log_message(self, format, *args):
         # 静默日志，避免控制台刷屏
         pass
@@ -53,7 +55,10 @@ class QuietHTTPHandler(SimpleHTTPRequestHandler):
             size = int(self.headers.get('Content-Length',0))
             if not 0 < size <= 256*1024**2:
                 raise ValueError('文件大小需在 256 MB 以内')
-            self.reply(install(self.rfile.read(size), unquote(self.headers['X-Book'])[:120]))
+            data = self.rfile.read(size)
+            with self.import_lock:
+                result = install(data, unquote(self.headers['X-Book'])[:120])
+            self.reply(result)
         except ValueError as exc:
             self.reply(dict(error=str(exc)),400)
         except Exception:
@@ -67,9 +72,13 @@ class QuietHTTPHandler(SimpleHTTPRequestHandler):
             self.path = '/search.html'
         return super().do_GET()
 
-class LibraryServer(HTTPServer):
-    # Allow the browser to queue parallel script requests while serving a large book.
+class LibraryServer(ThreadingHTTPServer):
+    # A speculative connection must not block the next page's scripts.
     request_queue_size = 64
+
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):
+            super().handle_error(request, client_address)
 
 
 def start_server(port):
