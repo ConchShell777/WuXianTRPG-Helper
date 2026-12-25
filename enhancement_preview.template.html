@@ -72,12 +72,12 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 #facets{container-type:inline-size}
 @container(max-width:222px){.choices label{font-size:12px;gap:2px}#form>div{grid-template-columns:repeat(2,1fr)}.poolRow select{font-size:12px}}
 </style>
-<body><header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 7 36 11 33 27 20 38 7 27Z M20 7 7 27H33Z M20 7V2 M7 27 4 29 M33 27 36 29"/></svg>无限典籍</div>
+<body class="origins"><header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 7 36 11 33 27 20 38 7 27Z M20 7 7 27H33Z M20 7V2 M7 27 4 29 M33 27 36 29"/></svg>无限典籍</div>
 <a href="search.html">典籍检索</a><a href="atlas.html">物品图鉴</a><strong>本源图鉴</strong><a href="abilities.html">技法图鉴</a><a href="character.html">人物卡</a><small>RM3.1 热更版</small></header>
 <div class="toolbar"><nav id="cats"></nav>
 <div class="searchbar"><input type="search" id="q" placeholder="查名称、分支或所属系列" aria-label="搜索"><label><input type="checkbox" id="deep"> 含摘要、标签与特性</label></div>
 </div><main><button id="filters" aria-expanded="false">展开筛选 · RM3.1</button>
-<section><aside><div class="bar"><b>条件筛选</b><button id="clear">重置</button></div><div id="facets"><b>属性加值</b> <small>同时满足</small><div id="attrs"></div>
+<section><aside><div class="bar"><b>条件筛选</b><button id="clear">重置</button><button id="finishFilters" onclick="document.getElementById('filters').click()">完成</button></div><div id="facets"><b>属性加值</b> <small>同时满足</small><div id="attrs"></div>
 <label><input type="checkbox" id="cond" checked> 包含穿戴后生效</label>
 <div><fieldset class="choices" id="form"><legend>强化形式</legend><div><label><input type="radio" name="form" value="" checked>不限</label><label><input type="radio" name="form" value="成长">成长</label><label><input type="radio" name="form" value="一次性">一次性</label><label><input type="radio" name="form" value="独立项目">独立项目</label><label><input type="radio" name="form" value="部件">部件</label><label><input type="radio" name="form" value="单项">单项</label></div></fieldset>
 <b>支线等级</b> <small>可多选，匹配任一级</small><div id="ranks"></div>

@@ -104,3 +104,7 @@ main nav button.on{background:#f5e4cd}
 #mobileFavorites #favList{min-height:0;overscroll-behavior:contain}
 #mobileFavorites .fav-item{min-height:40px}
 #pM #ignoredList{max-height:22vh;max-height:22dvh;overscroll-behavior:contain}
+
+#shelfPage .atlasLinks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:18px}
+.atlasLinks a{background:#fffbf1;border:1px solid #dac9a8;border-radius:10px;text-align:center;color:#832f24;text-decoration:none;padding:16px 0;font:bold 15px sans-serif}
+.atlasLinks a:active{background:#f3e3be}

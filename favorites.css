@@ -28,3 +28,40 @@ dialog#savedReading{width:min(820px,96vw)}
 @media(max-width:650px){#favOpen span{display:none}#favOpen{padding:4px}header{padding:0 4px}header nav{gap:0;flex:1;justify-content:space-around}header nav>*,header>a,header>strong{font-size:12px;padding:13px 2px}#reading .bar{flex-wrap:wrap}.favPair button{padding:3px;font-size:12px}}
 
 #favNotice{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#38291e;color:#fff5de;border-radius:8px;padding:9px 16px;z-index:110;pointer-events:none;max-width:90vw;overflow-wrap:anywhere}
+
+/* 手机图鉴共用导航与分类栏 */
+#finishFilters{display:none}
+@media(max-width:760px){
+ body{margin:0;-webkit-text-size-adjust:100%}
+ body header{display:flex;align-items:center;justify-content:space-between;padding:0 6px;gap:3px;flex-wrap:nowrap}
+ body header nav{width:auto;min-width:0;flex:1;justify-content:space-around}
+ body header nav>*,body header>a,body header>strong{font-size:clamp(12px,3.5vw,15px);white-space:nowrap;padding:14px 2px}
+ header a[href="character.html"]{display:none}
+ body #favOpen{min-width:36px;min-height:40px}
+ body #favOpen span{display:none}
+ body .toolbar{padding:7px 10px;gap:6px}
+ body #cats{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none;min-width:0}
+ body #cats button{flex:1 0 auto;white-space:nowrap;padding:8px 10px;font-size:14px}
+ body #q{min-width:0;font-size:16px}
+ body #filtersBtn,body #done,#finishFilters{min-height:40px;padding:6px 12px;background:#843529;color:white;border-radius:6px}
+ body .tools{max-height:30dvh;overflow:auto}
+ body main,body main section,body .row{min-width:0}
+ body .row select{max-width:100%}
+ body .actions{flex-wrap:wrap}
+ body .card,.origins article{overflow-wrap:anywhere}
+ .origins .searchbar{flex-wrap:nowrap;gap:4px;box-sizing:border-box}
+ .origins .searchbar label{white-space:nowrap;font-size:12px}
+ .origins main{padding:8px}
+ .origins #filters{display:block;width:100%;padding:10px;border-radius:7px}
+ .origins #filters[aria-expanded=true]+section aside{position:fixed;inset:0;z-index:10;margin:0;max-height:none;border-radius:0;overflow:auto;padding:0 12px 24px;background:#fffaf0}
+ .origins aside>.bar{position:sticky;top:0;background:#fffaf0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 0}
+ .origins #clear{width:auto;margin-left:auto}
+ .origins #finishFilters{display:block}
+ .origins:has(#filters[aria-expanded=true]){overflow:hidden}
+ .origins .resultBar{flex-wrap:wrap;gap:6px}
+}
+
+@media(max-width:760px){
+ .origins #filters[aria-expanded=true]{position:fixed;inset:0 0 auto;z-index:11;height:48px;margin:0;border-radius:0;background:#38291e;color:#fff5de}
+ .origins #filters[aria-expanded=true]+section aside{top:48px}
+}
