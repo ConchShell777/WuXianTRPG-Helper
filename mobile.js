@@ -40,7 +40,7 @@ function libraryHome(books,current){
  }
  mobileEl('fontSize').value=localStorage.getItem('trpg.font')||17
  mobileEl('fontSize').onchange=e=>localStorage.setItem('trpg.font',e.target.value)
- if(window.TrpgAndroid){mobileEl('manageBooks').hidden=true;mobileEl('manageBooks').style.display='none';mobileEl('morePage').querySelector('small').textContent='离线试用版 0.1.6 · 内置 RM2.8 和 RM3.1。数据保存在本机，请在卸载前导出人物卡。'}
+ if(window.TrpgAndroid){mobileEl('manageBooks').hidden=true;mobileEl('manageBooks').style.display='none';mobileEl('morePage').querySelector('small').textContent='离线试用版 0.1.7 · 内置 RM2.8 和 RM3.1。数据保存在本机，请在卸载前导出人物卡。'}
  mobileEl('manageBooks').onclick=()=>mobileEl('bookPicker').showModal()
  mobileRoute()
  return true
