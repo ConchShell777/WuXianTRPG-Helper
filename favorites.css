@@ -88,3 +88,4 @@ body>header #favOpen{font:14px/22px "Microsoft Yahei",sans-serif}
  body>header nav a[href="character.html"]{display:none}
 }
 body>header nav{font:inherit}
+#list .favPair [data-act="folders"]{display:none}
