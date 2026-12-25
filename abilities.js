@@ -409,7 +409,7 @@ function reader(){
  const root=$('reader'),a=chosen;
  if(!a){root.innerHTML='';return}
  const p=a.parent,hero=heroes[$('hero').value],fit=hero?assess(a.req,hero):null;
- root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 列表</button><b>'+esc(p.title)+'</b>'+Favorites.buttons('art',p.id,p.title,true)+btn('ignore',1,db.hidden[p.id]?'恢复':'忽略')+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
+ root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.buttons('art',p.id,p.title,true)+btn('ignore',1,db.hidden[p.id]?'恢复':'忽略')+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
  p.parts.map(x=>'<button data-open="'+x.id+'" class="'+(x===a?'on ':'' )+(p.hits.includes(x)?'match':'')+'">'+esc(label(x))+'</button>').join('')+'</details>'+
  '<div class="meta">'+esc(label(a))+'</div>'+(a.breakdown?'<small>'+esc(a.breakdown)+'</small>':'')+(fit?'<small>前提初筛 · '+esc(fit.state+' '+fit.info)+'</small>':'')+'</div>'+
  intro(p)+'<div class="reading"><div class="original">'+esc(p.content.slice(0,a.start))+'<span class="activeText">'+esc(a.text)+'</span>'+esc(p.content.slice(a.end))+'</div></div>'+

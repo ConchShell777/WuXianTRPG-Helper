@@ -239,9 +239,9 @@ function detail(b,full=false){
  (full?'':'<div class="caption">'+(edits[b.id]?.summary||b.summary?'物品摘要':'原文摘录')+'<button title="编辑摘要与标签" data-act="edit">✎</button></div><p class="preview">'+esc(b.preview)+'</p>')+
  (notes.length?'<details><summary>所属章节与套装说明</summary>'+notes.map(x=>'<p class="original">'+esc(x.text)+'</p>').join('')+'</details>':'')+
  '<div class="caption">完整原文</div><div class="original">'+original+'</div>';
- const actions='<div class="actions">'+(full?'<button data-act="edit" title="编辑摘要与标签">✎ 编辑</button>':'<button class="back" data-act="back">‹ 列表</button>')+
+ const actions='<div class="actions">'+(full?'<button data-act="edit" title="编辑摘要与标签">✎ 编辑</button>':'')+
  star(b,false)+'<button data-act="ignore">'+(ignored.has(b.id)?'恢复':'忽略')+'</button><button data-act="copy">复制</button><a target="_blank" rel="noopener" href="'+source+'">查看原文 ↗</a></div>';
- return full?'<div data-n="'+b.n+'" class="card full"><details open><summary>'+esc(b.name)+' · 展开或折叠</summary>'+content+actions+'</details></div>':'<div class="reading" data-n="'+b.n+'">'+content+'</div>'+actions
+ return full?'<div data-n="'+b.n+'" class="card full"><details open><summary>'+esc(b.name)+' · 展开或折叠</summary>'+content+actions+'</details></div>':'<button class="back" data-act="back">‹ 返回</button><div class="reading" data-n="'+b.n+'">'+content+'</div>'+actions
 }
 function decorate(root){
  if(rules.length)linkRuleTerms(root,rules);

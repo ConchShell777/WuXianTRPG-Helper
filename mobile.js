@@ -54,7 +54,10 @@ function mobileRoute(){
   mobileEl('backShelf').textContent=mode==='read'?'‹ 书架':'‹ 正文'
   if(mode!=='find')mobileEl('searchInput').blur()
  }else{
-  dock.innerHTML=['典籍','物品','强化','人物卡','更多'].map((label,i)=>`<a class="${mode===['shelf','atlas','enhancements','character','more'][i]?'chosen':''}" href="${['search.html','atlas.html','enhancements.html','character.html','search.html#more'][i]}">${label}</a>`).join('')
+  const pages=['atlas.html','enhancements.html','abilities.html']
+  const last=localStorage.getItem('trpg.lastAtlas')
+  const links=['search.html',pages.includes(last)?last:'enhancements.html','character.html','search.html#more']
+  dock.innerHTML=['典籍','高级查询','人物卡','更多'].map((label,i)=>'<a class="'+(mode===['shelf','advanced','character','more'][i]?'chosen':'')+'" href="'+links[i]+'">'+label+'</a>').join('')
  }
 }
 function closePane(){
@@ -118,7 +121,8 @@ function mobileCards(){
  }
 }
 window.addEventListener('pageshow',e=>{
- if(!e.persisted||!reader||!phone.matches)return
+ if(!e.persisted||!phone.matches)return
+ if(!reader)return mobileRoute()
  if(!readyBook)location.reload()
  else resumeReading()
 })

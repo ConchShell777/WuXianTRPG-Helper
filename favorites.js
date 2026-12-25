@@ -137,3 +137,55 @@ const Favorites=(()=>{
  window.addEventListener('pageshow',e=>{if(e.persisted){state=load();refresh()}});
  return {buttons,remember,connect(fn){sync=fn;sync(state,true)}}
 })();
+
+// 图鉴共用的手机导航和侧滑筛选
+document.addEventListener('DOMContentLoaded',()=>{
+ const page=location.pathname.split('/').pop()
+ if(!['atlas.html','enhancements.html','abilities.html'].includes(page))return
+ const media=matchMedia('(max-width:1050px)')
+ const body=document.body, aside=document.querySelector('aside')
+ const origin=body.classList.contains('origins')
+ const toggle=document.querySelector(origin?'#filters':'#filtersBtn')
+ const shade=document.createElement('div')
+ shade.className='filterShade'
+ const bar=document.createElement('footer')
+ bar.className='atlasDock'
+ bar.innerHTML='<a href="search.html">典籍</a><a aria-current="page" href="'+page+'">高级查询</a><a href="character.html">人物卡</a><a href="search.html#more">更多</a>'
+ body.append(shade,bar)
+ if(origin)document.querySelector('#reader').append(bar.cloneNode(true))
+ function remember(){
+  if(media.matches)localStorage.setItem('trpg.lastAtlas',page)
+ }
+ function close(){
+  if(!body.classList.contains('filtering'))return
+  if(origin)toggle.click()
+  else document.querySelector('#done').click()
+ }
+ remember()
+ window.addEventListener('pageshow',remember)
+ media.addEventListener('change',()=>{close();remember()})
+ shade.onclick=close
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+ let start,drag=false
+ aside.addEventListener('touchstart',e=>{
+  const t=e.touches[0]
+  start=e.touches.length===1&&!e.target.closest('input[type=text],input[type=search],input[type=range],textarea')?[t.clientX,t.clientY]:null
+ },{passive:true})
+ aside.addEventListener('touchmove',e=>{
+  if(!start)return
+  const t=e.touches[0],dx=t.clientX-start[0],dy=t.clientY-start[1]
+  if(!drag&&Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){start=null;return}
+  if(dx < -10)drag=true
+  if(!drag)return
+  if(e.cancelable)e.preventDefault()
+  aside.style.transition='none'
+  aside.style.transform='translateX('+Math.min(dx,0)+'px)'
+ },{passive:false})
+ function finish(e){
+  if(drag&&e.type==='touchend'&&start&&start[0]-e.changedTouches[0].clientX>aside.offsetWidth*.22)close()
+  aside.style.transition=aside.style.transform=''
+  start=null;drag=false
+ }
+ aside.addEventListener('touchend',finish)
+ aside.addEventListener('touchcancel',finish)
+})

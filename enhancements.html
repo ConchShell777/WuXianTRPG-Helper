@@ -75,8 +75,8 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 <body class="origins"><header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 7 36 11 33 27 20 38 7 27Z M20 7 7 27H33Z M20 7V2 M7 27 4 29 M33 27 36 29"/></svg>无限典籍</div>
 <nav><a href="search.html">典籍检索</a><a href="atlas.html">物品图鉴</a><strong>本源图鉴</strong><a href="abilities.html">技法图鉴</a><a href="character.html">人物卡</a></nav><small>RM3.1 热更版</small></header>
 <div class="toolbar"><nav id="cats"></nav>
-<div class="searchbar"><input type="search" id="q" placeholder="查名称、分支或所属系列" aria-label="搜索"><label><input type="checkbox" id="deep"> 含摘要、标签与特性</label></div>
-</div><main><button id="filters" aria-expanded="false">展开筛选 · RM3.1</button>
+<button id="filters" aria-expanded="false">筛选</button><div class="searchbar"><input type="search" id="q" placeholder="查名称、分支或所属系列" aria-label="搜索"><label><input type="checkbox" id="deep"> 含摘要、标签与特性</label></div>
+</div><main>
 <section><aside><div class="bar"><b>条件筛选</b><button id="clear">重置</button><button id="finishFilters" onclick="document.getElementById('filters').click()">完成</button></div><div id="facets"><b>属性加值</b> <small>同时满足</small><div id="attrs"></div>
 <label><input type="checkbox" id="cond" checked> 包含穿戴后生效</label>
 <div><fieldset class="choices" id="form"><legend>强化形式</legend><div><label><input type="radio" name="form" value="" checked>不限</label><label><input type="radio" name="form" value="成长">成长</label><label><input type="radio" name="form" value="一次性">一次性</label><label><input type="radio" name="form" value="独立项目">独立项目</label><label><input type="radio" name="form" value="部件">部件</label><label><input type="radio" name="form" value="单项">单项</label></div></fieldset>
@@ -99,7 +99,7 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 <p>默认展开 D、C 级。点击「本级原文」核对效果和限制。未标负面不代表没有代价。</p>
 <p>属性按路线各级汇总。选开项目以原文为准。标有“默认”的价格来自同级模板。</p></div></aside><div class="grip" data-side="left"></div>
 <div id="results"><div class="bar resultBar"><b>筛选结果</b><span id="count" role="status"></span></div><div id="active"></div><div id="scroller"><div id="list"></div><button id="more">加载更多</button></div></div><div class="grip" data-side="right"></div>
-<div id="pane"><div id="reading"><div class="bar"><strong id="sourceTitle"></strong><span id="originFav"></span><button id="top">回到顶部</button><button id="close">关闭</button></div><div id="bookText" tabindex="0"></div></div></div>
+<div id="pane"><div id="reading"><div class="bar"><button class="originReturn" onclick="document.getElementById('reader').close()">‹ 返回</button><strong id="sourceTitle"></strong><span id="originFav"></span><button id="top">回到顶部</button><button id="close">关闭</button></div><div id="bookText" tabindex="0"></div></div></div>
 </section></main><dialog id="reader" aria-labelledby="sourceTitle"></dialog>
 <link rel="stylesheet" href="favorites.css"><script src="favorites.js"></script><script src="enhancement-data.js"></script>
 <script>
@@ -123,7 +123,8 @@ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 $('filters').onclick=()=>{
  const open=$('filters').getAttribute('aria-expanded')!=='true';
  $('filters').setAttribute('aria-expanded',open);
- $('filters').textContent=(open?'收起筛选':'展开筛选')+' · RM3.1'
+ document.body.classList.toggle('filtering',open);
+ $('filters').textContent=open?'‹ 收起筛选':'筛选'
 };
 const absent=v=>!!v&&/^无(?:技能树|能量池|[。.,，\s]|$)/.test(v.trim());
 const specified=v=>v&&!absent(v)&&!['未注明','见下'].includes(v.trim());
