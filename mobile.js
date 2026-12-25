@@ -57,7 +57,7 @@ function mobileRoute(){
   const pages=['atlas.html','enhancements.html','abilities.html']
   const last=localStorage.getItem('trpg.lastAtlas')
   const links=['search.html',pages.includes(last)?last:'enhancements.html','character.html','search.html#more']
-  dock.innerHTML=['典籍','高级查询','人物卡','更多'].map((label,i)=>'<a class="'+(mode===['shelf','advanced','character','more'][i]?'chosen':'')+'" href="'+links[i]+'">'+label+'</a>').join('')
+  dock.innerHTML=['典籍','图鉴搜寻','人物卡','更多'].map((label,i)=>'<a class="'+(mode===['shelf','advanced','character','more'][i]?'chosen':'')+'" href="'+links[i]+'">'+label+'</a>').join('')
  }
 }
 function closePane(){

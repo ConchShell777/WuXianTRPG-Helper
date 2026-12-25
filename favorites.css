@@ -130,3 +130,10 @@ body>header nav{font:inherit}
 @media(max-width:1050px){
  body aside{touch-action:pan-y pinch-zoom;height:calc(100dvh - var(--dockH))}
 }
+@media(max-width:1050px){
+ body:has(#includeExtras) .tools :is(#hero,#status){display:none}
+ dialog#sharedShelf{width:80vw;box-sizing:border-box;touch-action:pan-y pinch-zoom;padding:12px;transition:transform .2s ease}
+ dialog#sharedShelf>.favHead{top:-12px}
+ dialog#sharedShelf::backdrop{background:#231a1466}
+ @starting-style{dialog#sharedShelf[open]{transform:translateX(100%)}}
+}

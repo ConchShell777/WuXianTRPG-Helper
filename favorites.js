@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  shade.className='filterShade'
  const bar=document.createElement('footer')
  bar.className='atlasDock'
- bar.innerHTML='<a href="search.html">典籍</a><a aria-current="page" href="'+page+'">高级查询</a><a href="character.html">人物卡</a><a href="search.html#more">更多</a>'
+ bar.innerHTML='<a href="search.html">典籍</a><a aria-current="page" href="'+page+'">图鉴搜寻</a><a href="character.html">人物卡</a><a href="search.html#more">更多</a>'
  body.append(shade,bar)
  if(origin)document.querySelector('#reader').append(bar.cloneNode(true))
  function remember(){
@@ -166,26 +166,35 @@ document.addEventListener('DOMContentLoaded',()=>{
  media.addEventListener('change',()=>{close();remember()})
  shade.onclick=close
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
- let start,drag=false
- aside.addEventListener('touchstart',e=>{
-  const t=e.touches[0]
-  start=e.touches.length===1&&!e.target.closest('input[type=text],input[type=search],input[type=range],textarea')?[t.clientX,t.clientY]:null
- },{passive:true})
- aside.addEventListener('touchmove',e=>{
-  if(!start)return
-  const t=e.touches[0],dx=t.clientX-start[0],dy=t.clientY-start[1]
-  if(!drag&&Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){start=null;return}
-  if(dx < -10)drag=true
-  if(!drag)return
-  if(e.cancelable)e.preventDefault()
-  aside.style.transition='none'
-  aside.style.transform='translateX('+Math.min(dx,0)+'px)'
- },{passive:false})
- function finish(e){
-  if(drag&&e.type==='touchend'&&start&&start[0]-e.changedTouches[0].clientX>aside.offsetWidth*.22)close()
-  aside.style.transition=aside.style.transform=''
-  start=null;drag=false
+ const shelf=document.getElementById('sharedShelf')
+ shelf.addEventListener('click',e=>{
+  if(media.matches&&e.target===shelf&&e.clientX<shelf.getBoundingClientRect().left)shelf.close()
+ })
+ attachSwipe(aside,-1,close)
+ attachSwipe(shelf,1,()=>shelf.close())
+ function attachSwipe(panel,direction,dismiss){
+  let start,drag=false
+  panel.addEventListener('touchstart',e=>{
+   if(!media.matches)return
+   const t=e.touches[0]
+   start=e.touches.length===1&&!e.target.closest('input[type=text],input[type=search],input[type=range],textarea')?[t.clientX,t.clientY]:null
+  },{passive:true})
+  panel.addEventListener('touchmove',e=>{
+   if(!start)return
+   const t=e.touches[0],dx=t.clientX-start[0],dy=t.clientY-start[1]
+   if(!drag&&Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){start=null;return}
+   if(direction*dx > 10)drag=true
+   if(!drag)return
+   if(e.cancelable)e.preventDefault()
+   panel.style.transition='none'
+   panel.style.transform='translateX('+direction*Math.max(direction*dx,0)+'px)'
+  },{passive:false})
+  function finish(e){
+   if(drag&&e.type==='touchend'&&start&&direction*(e.changedTouches[0].clientX-start[0])>panel.offsetWidth*.22)dismiss()
+   panel.style.transition=panel.style.transform=''
+   start=null;drag=false
+  }
+  panel.addEventListener('touchend',finish)
+  panel.addEventListener('touchcancel',finish)
  }
- aside.addEventListener('touchend',finish)
- aside.addEventListener('touchcancel',finish)
 })
