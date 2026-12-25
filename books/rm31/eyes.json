@@ -1,0 +1,8051 @@
+{
+  "version": "RM3.1",
+  "cards": [
+    {
+      "id": "n408.htm",
+      "name": "石化魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "耐力",
+        "感知",
+        "风度"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "408-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "石化",
+        "控制"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有一个通用能量池",
+      "routes": {
+        "石化魔眼": [
+          "408-D",
+          "408-C",
+          "408-B",
+          "408-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "408-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n408.htm",
+          "lines": [
+            7,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "耐力+1 感知+1 风度+2",
+          "fixed": {
+            "耐力": 1,
+            "感知": 1,
+            "风度": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "凝固（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "408-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n408.htm",
+          "lines": [
+            16,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": "耐力+2 感知+1 风度+3",
+          "fixed": {
+            "耐力": 2,
+            "感知": 1,
+            "风度": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-凝固（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "408-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n408.htm",
+          "lines": [
+            24,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": "耐力+2 感知+2 风度+4",
+          "fixed": {
+            "耐力": 2,
+            "感知": 2,
+            "风度": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-凝固（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "408-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n408.htm",
+          "lines": [
+            33,
+            40
+          ],
+          "price": "A+7200",
+          "attributes": "耐力+3 感知+3 风度+6",
+          "fixed": {
+            "耐力": 3,
+            "感知": 3,
+            "风度": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-凝固（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n409.htm",
+      "name": "写轮眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "查克拉"
+      ],
+      "skillTree": true,
+      "tags": [
+        "忍术",
+        "轮回眼",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": "S级能量池栏写无，开启轮回眼仍需查克拉。",
+      "requirement": null,
+      "routes": {
+        "写轮眼": [
+          "409-D",
+          "409-C",
+          "409-B",
+          "409-A",
+          "409-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "409-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n409.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "查克拉",
+          "skills": "开启D级写轮眼技能树",
+          "traits": "忍术，洞察眼（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "409-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n409.htm",
+          "lines": [
+            17,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "409-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n409.htm",
+          "lines": [
+            25,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "409-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n409.htm",
+          "lines": [
+            33,
+            41
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "409-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n409.htm",
+          "lines": [
+            42,
+            50
+          ],
+          "price": "S+14400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启S级轮回眼技能树",
+          "traits": "轮回眼（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": 51
+    },
+    {
+      "id": "n410.htm",
+      "name": "白眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "查克拉"
+      ],
+      "skillTree": false,
+      "tags": [
+        "忍术",
+        "月之魔像",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "白眼": [
+          "410-D",
+          "410-C",
+          "410-B",
+          "410-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "410-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n410.htm",
+          "lines": [
+            6,
+            15
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "查克拉",
+          "skills": "无",
+          "traits": "忍术、洞察（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "410-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n410.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "洞察（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "410-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n410.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "洞察（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "410-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n410.htm",
+          "lines": [
+            34,
+            59
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-洞察（三特性），月之魔像（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n411.htm",
+      "name": "妖精眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "法术洞察",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "妖精眼": [
+          "411-C",
+          "411-B",
+          "411-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "411-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n411.htm",
+          "lines": [
+            12,
+            19
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "法术洞察（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "411-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n411.htm",
+          "lines": [
+            20,
+            28
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-法术洞察（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "411-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n411.htm",
+          "lines": [
+            29,
+            37
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-法术洞察（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n412.htm",
+      "name": "炼魂瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "魂视",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "炼魂瞳": [
+          "412-D",
+          "412-C",
+          "412-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "412-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n412.htm",
+          "lines": [
+            5,
+            19
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "魂视（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "412-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n412.htm",
+          "lines": [
+            20,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-魂视（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "412-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n412.htm",
+          "lines": [
+            27,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-魂视（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n413.htm",
+      "name": "洞察之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "魔法探知",
+        "真实之眼",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "需求神秘学技能3级以上，拥有魔力，生命之力，灵力，精神力，罪或血量之一的能量池。",
+      "routes": {
+        "洞察之眼": [
+          "413-D",
+          "413-C",
+          "413-B",
+          "413-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "413-D",
+          "level": "D",
+          "heading": "D级：魔法探知",
+          "path": "n413.htm",
+          "lines": [
+            7,
+            15
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "魔法探知（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "413-C",
+          "level": "C",
+          "heading": "C级：奥术视觉",
+          "path": "n413.htm",
+          "lines": [
+            16,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "奥术视觉（双特性），洞悉未来（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "413-B",
+          "level": "B",
+          "heading": "B级：高等奥术视觉",
+          "path": "n413.htm",
+          "lines": [
+            24,
+            33
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "高等奥术视觉（双特性），广域能量池探知，高等洞悉未来，看透表象",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "413-A",
+          "level": "A",
+          "heading": "A级：真实之眼",
+          "path": "n413.htm",
+          "lines": [
+            34,
+            41
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "真实之眼，提升-看透表象，提升-洞悉未来（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n414.htm",
+      "name": "螺旋魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "扭曲",
+        "含负特性",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "螺旋魔眼": [
+          "414-D",
+          "414-C",
+          "414-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "414-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n414.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "扭曲（九正特性三负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "414-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n414.htm",
+          "lines": [
+            15,
+            21
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-扭曲（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "414-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n414.htm",
+          "lines": [
+            22,
+            27
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-扭曲（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n415.htm",
+      "name": "绯红之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "D",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "念能力"
+      ],
+      "skillTree": false,
+      "tags": [
+        "绝对时间",
+        "愤怒",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "绯红之眼": [
+          "415-D"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "415-D",
+          "level": "D",
+          "heading": "绯红之眼",
+          "path": "n415.htm",
+          "lines": [
+            1,
+            11
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "念能力",
+          "skills": "无",
+          "traits": "绝对时间（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n416.htm",
+      "name": "银白之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "决心",
+        "沉着",
+        "感知"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "416-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "绝对理智",
+        "主动开启",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "银白之瞳": [
+          "416-D",
+          "416-C",
+          "416-B",
+          "416-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "416-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n416.htm",
+          "lines": [
+            6,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "智力+2 决心+1 沉着+1",
+          "fixed": {
+            "智力": 2,
+            "决心": 1,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "绝对理智（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "416-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n416.htm",
+          "lines": [
+            16,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3 感知+1 决心+1 沉着+1",
+          "fixed": {
+            "智力": 3,
+            "感知": 1,
+            "决心": 1,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-绝对理智（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "416-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n416.htm",
+          "lines": [
+            24,
+            31
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4 决心+2 沉着+2",
+          "fixed": {
+            "智力": 4,
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-绝对理智（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "416-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n416.htm",
+          "lines": [
+            32,
+            38
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6 感知+2 决心+2 沉着+2",
+          "fixed": {
+            "智力": 6,
+            "感知": 2,
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-绝对理智（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n417.htm",
+      "name": "黑与白之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "自由分配",
+      "firstAttributeNode": "417-C",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "判别",
+        "裁决",
+        "自由分配"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "黑与白之瞳": [
+          "417-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "417-C",
+          "level": "C",
+          "heading": "黑与白之瞳",
+          "path": "n417.htm",
+          "lines": [
+            1,
+            16
+          ],
+          "price": "C+1200",
+          "attributes": "共6点属性自由分配，最高项不超过3。",
+          "fixed": {},
+          "free": 6,
+          "cap": 3,
+          "pool": null,
+          "skills": "无",
+          "traits": "自由属性分配，是与非的判别（双特性），黑与白的裁决（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n418.htm",
+      "name": "幻视瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "陷阱察觉",
+        "幻术识破",
+        "过去视",
+        "未来视",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": "消耗绑定的已有能量池，不作为新提供的能量池。",
+      "requirement": null,
+      "routes": {
+        "幻视瞳": [
+          "418-C",
+          "418-B",
+          "418-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "418-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n418.htm",
+          "lines": [
+            14,
+            22
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "幻视（四特性），陷阱察觉",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "418-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n418.htm",
+          "lines": [
+            23,
+            43
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-幻视，幻术识破，虚与实的狭间（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "418-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n418.htm",
+          "lines": [
+            44,
+            51
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "过去视（双特性），未来视（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n419.htm",
+      "name": "看破之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "419-C",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "感受",
+        "攻击加值",
+        "防御加值"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "看破之眼": [
+          "419-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "419-C",
+          "level": "C",
+          "heading": "看破之眼",
+          "path": "n419.htm",
+          "lines": [
+            1,
+            10
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3，决心+3",
+          "fixed": {
+            "感知": 3,
+            "决心": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "识破（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n420.htm",
+      "name": "邪王真眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "技能加值",
+        "永恒之枪",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "邪王真眼": [
+          "420-D",
+          "420-C",
+          "420-B",
+          "420-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "420-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n420.htm",
+          "lines": [
+            4,
+            15
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "隐藏于内心（三特性）、爆裂吧，现实！粉碎吧，精神！消失吧，这个世界！（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "420-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n420.htm",
+          "lines": [
+            16,
+            22
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-隐藏于内心（三特性）、提升-爆裂吧，现实！粉碎吧，精神！消失吧，这个世界！（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "420-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n420.htm",
+          "lines": [
+            23,
+            30
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-隐藏于内心（双特性）、漆黑伞盾（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "420-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n420.htm",
+          "lines": [
+            31,
+            36
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "永恒之枪（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n421.htm",
+      "name": "十字眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "瞄准",
+        "含负特性",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "十字眼": [
+          "421-D",
+          "421-C",
+          "421-B",
+          "421-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "421-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n421.htm",
+          "lines": [
+            14,
+            22
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启D级十字眼技能树",
+          "traits": "天生的瞄准器（六正特性一负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "421-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n421.htm",
+          "lines": [
+            23,
+            30
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启C级十字眼技能树",
+          "traits": "精确瞄准（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "421-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n421.htm",
+          "lines": [
+            31,
+            38
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级十字眼技能树",
+          "traits": "魔眼聚焦（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "421-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n421.htm",
+          "lines": [
+            39,
+            45
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "特殊状态（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": 46
+    },
+    {
+      "id": "n422.htm",
+      "name": "生命之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "诅咒",
+        "部位攻击",
+        "自伤",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "生命之眼": [
+          "422-D",
+          "422-C",
+          "422-B",
+          "422-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "422-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n422.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "诅咒打击（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "422-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n422.htm",
+          "lines": [
+            15,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-诅咒打击（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "422-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n422.htm",
+          "lines": [
+            25,
+            30
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-诅咒打击（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "422-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n422.htm",
+          "lines": [
+            31,
+            38
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-诅咒打击（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n423.htm",
+      "name": "超视",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "视距提升"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "超视": [
+          "423-D",
+          "423-C",
+          "423-B",
+          "423-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "423-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n423.htm",
+          "lines": [
+            4,
+            11
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "超级视力（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "423-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n423.htm",
+          "lines": [
+            12,
+            18
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-超级视力（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "423-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n423.htm",
+          "lines": [
+            19,
+            25
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-超级视力（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "423-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n423.htm",
+          "lines": [
+            26,
+            32
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-超级视力（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n424.htm",
+      "name": "直死魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "直死",
+        "含选开规则"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "直死魔眼": [
+          "424-D",
+          "424-C",
+          "424-B",
+          "424-A",
+          "424-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "424-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n424.htm",
+          "lines": [
+            18,
+            28
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "线魔眼（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "424-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n424.htm",
+          "lines": [
+            29,
+            39
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "点线魔眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "424-B",
+          "level": "B",
+          "heading": "B级：",
+          "path": "n424.htm",
+          "lines": [
+            40,
+            51
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "点魔眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "424-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n424.htm",
+          "lines": [
+            52,
+            65
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "方正魔眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "424-S",
+          "level": "S",
+          "heading": "S级：",
+          "path": "n424.htm",
+          "lines": [
+            66,
+            80
+          ],
+          "price": "S+14400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "直死魔眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n425.htm",
+      "name": "金橙之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "心灵",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "需求智力6，力量6，拥有道力或真气",
+      "routes": {
+        "金橙之瞳": [
+          "425-D",
+          "425-C",
+          "425-B",
+          "425-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "425-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n425.htm",
+          "lines": [
+            7,
+            20
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "心灵，力量，智慧，天命（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "425-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n425.htm",
+          "lines": [
+            21,
+            29
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-力量（双特性），提升-智慧（双特性），后发先至",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "425-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n425.htm",
+          "lines": [
+            30,
+            37
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-力量（双特性），提升-智慧（双特性），提升-后发先至",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "425-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n425.htm",
+          "lines": [
+            38,
+            45
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "神人（双特性），至人（双特性），提升-后发先至",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n426.htm",
+      "name": "瞳人语",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "瞳人",
+        "侦测"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有佛力池，或学识技能大于4级",
+      "routes": {
+        "瞳人语": [
+          "426-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "426-C",
+          "level": "C",
+          "heading": "瞳人语",
+          "path": "n426.htm",
+          "lines": [
+            1,
+            21
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "瞳人（七特性）",
+          "conversion": null,
+          "requirement": "拥有佛力池，或学识技能大于4级",
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n427.htm",
+      "name": "赤与蓝之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "操控"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "427-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "时间停滞",
+        "时间剥夺"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有魔力、妖力、念力、念能力和精神力之一",
+      "routes": {
+        "赤与蓝之瞳": [
+          "427-D",
+          "427-C",
+          "427-B",
+          "427-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "427-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n427.htm",
+          "lines": [
+            7,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "智力+2，操控+2",
+          "fixed": {
+            "智力": 2,
+            "操控": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "蓝眼（双特性），赤眼（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "427-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n427.htm",
+          "lines": [
+            17,
+            25
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3，操控+3",
+          "fixed": {
+            "智力": 3,
+            "操控": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-蓝眼，提升-赤眼，双瞳",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "427-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n427.htm",
+          "lines": [
+            26,
+            36
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4，操控+4",
+          "fixed": {
+            "智力": 4,
+            "操控": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-蓝眼，提升-赤眼，停滞领域",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "427-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n427.htm",
+          "lines": [
+            37,
+            45
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6，操控+6",
+          "fixed": {
+            "智力": 6,
+            "操控": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-停滞领域，时间剥夺（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n428.htm",
+      "name": "镭射眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "耐力",
+        "沉着"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "428-C",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "镭射",
+        "头盔位"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "镭射眼": [
+          "428-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "428-C",
+          "level": "C",
+          "heading": "镭射眼",
+          "path": "n428.htm",
+          "lines": [
+            1,
+            14
+          ],
+          "price": "C+1200",
+          "attributes": "耐力+3，沉着+3",
+          "fixed": {
+            "耐力": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "镭射（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n429.htm",
+      "name": "塑命瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "预知",
+        "命运操纵",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "塑命瞳": [
+          "429-D",
+          "429-C",
+          "429-B",
+          "429-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "429-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n429.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "预知眼（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "429-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n429.htm",
+          "lines": [
+            15,
+            22
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "观察眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "429-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n429.htm",
+          "lines": [
+            23,
+            30
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "自塑眼（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "429-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n429.htm",
+          "lines": [
+            31,
+            39
+          ],
+          "price": "A+7200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "外塑眼（三特性），操纵命运（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n430.htm",
+      "name": "狂气之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "自由分配",
+      "firstAttributeNode": "430-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "波视觉",
+        "波长改变",
+        "振幅改变",
+        "含选开规则",
+        "主动开启",
+        "自由分配"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有一个通用能量池",
+      "routes": {
+        "狂气之瞳": [
+          "430-D",
+          "430-C",
+          "430-B",
+          "430-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "430-D",
+          "level": "D",
+          "heading": "D级：波的探知",
+          "path": "n430.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "共4点属性自由分配，最高项不超过2",
+          "fixed": {},
+          "free": 4,
+          "cap": 2,
+          "pool": "无",
+          "skills": "无",
+          "traits": "属性自由分配，波视觉（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "430-C",
+          "level": "C",
+          "heading": "C级：波长改变",
+          "path": "n430.htm",
+          "lines": [
+            17,
+            29
+          ],
+          "price": "C+1200",
+          "attributes": "共6点属性自由分配，最高项不超过3",
+          "fixed": {},
+          "free": 6,
+          "cap": 3,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，波长改变，波改变",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "430-B",
+          "level": "B",
+          "heading": "B级：振幅改变",
+          "path": "n430.htm",
+          "lines": [
+            30,
+            45
+          ],
+          "price": "B+3600",
+          "attributes": "共8点属性自由分配，最高项不超过4",
+          "fixed": {},
+          "free": 8,
+          "cap": 4,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，波长改变，振幅改变",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "430-A",
+          "level": "A",
+          "heading": "A级：狂气全开",
+          "path": "n430.htm",
+          "lines": [
+            46,
+            56
+          ],
+          "price": "A+7200",
+          "attributes": "共12点属性自由分配，最高项不超过6",
+          "fixed": {},
+          "free": 12,
+          "cap": 6,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，提升-波视觉，相位为正/相位为逆",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n431.htm",
+      "name": "鹰眼视觉",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "察觉敌意",
+        "黑暗视觉",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "鹰眼视觉": [
+          "431-D",
+          "431-C",
+          "431-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "431-D",
+          "level": "D",
+          "heading": "D级：鹰之感官",
+          "path": "n431.htm",
+          "lines": [
+            5,
+            16
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "黑暗视觉，鹰之觉察（双特性），察觉敌意（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "431-C",
+          "level": "C",
+          "heading": "C级：真实视域",
+          "path": "n431.htm",
+          "lines": [
+            17,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "察言观色，提升-察觉敌意（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "431-B",
+          "level": "B",
+          "heading": "B级：未来视界",
+          "path": "n431.htm",
+          "lines": [
+            25,
+            30
+          ],
+          "price": "B+3600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-察觉敌意（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n432.htm",
+      "name": "六道轮回眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "六道"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "六道轮回眼": [
+          "432-D",
+          "432-C",
+          "432-B",
+          "432-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "432-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n432.htm",
+          "lines": [
+            5,
+            40
+          ],
+          "price": "D+600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "地狱道，修罗道（三特性），畜生道（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "432-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n432.htm",
+          "lines": [
+            41,
+            50
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "地狱道·修护（三特性），提升-修罗道，提升-地狱道",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "432-B",
+          "level": "B",
+          "heading": "B级：",
+          "path": "n432.htm",
+          "lines": [
+            51,
+            60
+          ],
+          "price": "B+3600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-地狱道（双特性），提升-修罗道（双特性），实体转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "432-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n432.htm",
+          "lines": [
+            61,
+            71
+          ],
+          "price": "A+7200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "人间道，天神道（三特性），提升-地狱道",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n433.htm",
+      "name": "远与近之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "沉着"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "433-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "空间",
+        "距离调整"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "远与近之瞳": [
+          "433-D",
+          "433-C",
+          "433-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "433-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n433.htm",
+          "lines": [
+            6,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "感知+2，沉着+2",
+          "fixed": {
+            "感知": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "远与近的境界（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "433-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n433.htm",
+          "lines": [
+            16,
+            28
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3，沉着+3",
+          "fixed": {
+            "感知": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "远与近的境界（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "433-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n433.htm",
+          "lines": [
+            29,
+            37
+          ],
+          "price": "B+3600",
+          "attributes": "感知+4，沉着+4",
+          "fixed": {
+            "感知": 4,
+            "沉着": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "远与近的境界（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n434.htm",
+      "name": "歼灭眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "B",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "434-B",
+      "bonus": "增强",
+      "conversion": "特殊转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "人类前提",
+        "身份改变",
+        "精灵力刻度",
+        "特殊转换·增强",
+        "黑暗生物",
+        "含负特性",
+        "主动开启"
+      ],
+      "summary": null,
+      "note": "兑换时须为人类，兑换后变为黑暗生物。精灵力是刻度。",
+      "requirement": "必须为人类",
+      "routes": {
+        "歼灭眼": [
+          "434-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "434-B",
+          "level": "B",
+          "heading": "歼灭眼",
+          "path": "n434.htm",
+          "lines": [
+            1,
+            24
+          ],
+          "price": "B+2400",
+          "attributes": "耐力+4，决心+4",
+          "fixed": {
+            "耐力": 4,
+            "决心": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "吞噬者（正负特性），加值转换，精灵吸收（正负特性），精灵力（四特性）",
+          "conversion": "本瞳术提供的属性加值为增强加值。",
+          "requirement": "必须为人类",
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n435.htm",
+      "name": "火眼金睛",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "幻觉免疫",
+        "看破变形",
+        "透视"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "火眼金睛": [
+          "435-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "435-C",
+          "level": "C",
+          "heading": "火眼金睛",
+          "path": "n435.htm",
+          "lines": [
+            1,
+            10
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "火眼金睛（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n436.htm",
+      "name": "审判眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "龙骨炮",
+        "多次攻击"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "审判眼": [
+          "436-D",
+          "436-C",
+          "436-B",
+          "436-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "436-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n436.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "加斯特冲击波（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "436-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n436.htm",
+          "lines": [
+            15,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "加斯特冲击波（四特性），业报惩罚",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "436-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n436.htm",
+          "lines": [
+            25,
+            32
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "特殊攻击（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "436-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n436.htm",
+          "lines": [
+            33,
+            40
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-加斯特冲击波（四特性）、走捷径",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n437.htm",
+      "name": "智慧之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力"
+      ],
+      "allocation": "单属性",
+      "firstAttributeNode": "437-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "信仰限制",
+        "星界行者",
+        "能量恢复",
+        "黑暗生物",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": "S级不提供新属性。",
+      "requirement": null,
+      "routes": {
+        "智慧之瞳": [
+          "437-D",
+          "437-C",
+          "437-B",
+          "437-A",
+          "437-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "437-D",
+          "level": "D",
+          "heading": "D级：有眼无珠者",
+          "path": "n437.htm",
+          "lines": [
+            10,
+            23
+          ],
+          "price": "D+600",
+          "attributes": "智力+2",
+          "fixed": {
+            "智力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "信仰导向（负特性），黑暗生物（负特性），智慧者，异见者(四特性)，加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "437-C",
+          "level": "C",
+          "heading": "C级：独眼者",
+          "path": "n437.htm",
+          "lines": [
+            24,
+            33
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3",
+          "fixed": {
+            "智力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "异见者（双特性），加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "437-B",
+          "level": "B",
+          "heading": "B级：千眼者",
+          "path": "n437.htm",
+          "lines": [
+            34,
+            45
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4",
+          "fixed": {
+            "智力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "绝对视力，千眼者，加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "437-A",
+          "level": "A",
+          "heading": "A级：近神之眼",
+          "path": "n437.htm",
+          "lines": [
+            46,
+            57
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6",
+          "fixed": {
+            "智力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "星界行者，神力无绝，加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "437-S",
+          "level": "S",
+          "heading": "S级：智慧之眼",
+          "path": "n437.htm",
+          "lines": [
+            58,
+            64
+          ],
+          "price": "S+14400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "超凡施法（三特性），多重维度（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n438.htm",
+      "name": "先知视界",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "沉着",
+        "耐力"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "438-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "侦测",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "先知视界": [
+          "438-D",
+          "438-C",
+          "438-B",
+          "438-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "438-D",
+          "level": "D",
+          "heading": "D级:初窥门径",
+          "path": "n438.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": "感知+2，沉着+2，耐力+2",
+          "fixed": {
+            "感知": 2,
+            "沉着": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "由眼中的星辰点亮夜空(双特性），加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "438-C",
+          "level": "C",
+          "heading": "C级:适者生存",
+          "path": "n438.htm",
+          "lines": [
+            15,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3，沉着+3",
+          "fixed": {
+            "感知": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "隐藏的威胁，眺望遥远的世界，加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "438-B",
+          "level": "B",
+          "heading": "B级:不可阻挡的好奇心",
+          "path": "n438.htm",
+          "lines": [
+            25,
+            35
+          ],
+          "price": "B+3600",
+          "attributes": "感知+4，沉着+4",
+          "fixed": {
+            "感知": 4,
+            "沉着": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "洞彻万物，为了生存所需而产生的进化的视界，加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "438-A",
+          "level": "A",
+          "heading": "A级:根本的世界",
+          "path": "n438.htm",
+          "lines": [
+            36,
+            43
+          ],
+          "price": "A+7200",
+          "attributes": "感知+6，沉着+6",
+          "fixed": {
+            "感知": 6,
+            "沉着": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "一切都无所遁形（双特性），加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n439.htm",
+      "name": "真理之眸",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "439-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "魔力"
+      ],
+      "skillTree": false,
+      "tags": [
+        "破幻",
+        "透视",
+        "主动开启",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "真理之眸": [
+          "439-D",
+          "439-C",
+          "439-B",
+          "439-A",
+          "439-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "439-D",
+          "level": "D",
+          "heading": "D级 烛照之眼",
+          "path": "n439.htm",
+          "lines": [
+            5,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "智力+2 耐力+2",
+          "fixed": {
+            "智力": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "魔力",
+          "skills": "无",
+          "traits": "烛照（双特性）  加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "439-C",
+          "level": "C",
+          "heading": "C级 破幻之瞳",
+          "path": "n439.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3 耐力+3",
+          "fixed": {
+            "智力": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "破幻（双特性）加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "439-B",
+          "level": "B",
+          "heading": "B级 灵感之视",
+          "path": "n439.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4 耐力+4",
+          "fixed": {
+            "智力": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "灵感（双特性）加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "439-A",
+          "level": "A",
+          "heading": "A级 极微之感",
+          "path": "n439.htm",
+          "lines": [
+            34,
+            42
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6 耐力+6",
+          "fixed": {
+            "智力": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "极微（双特性）加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "439-S",
+          "level": "S",
+          "heading": "S级 真理之眸",
+          "path": "n439.htm",
+          "lines": [
+            43,
+            52
+          ],
+          "price": "S+14400",
+          "attributes": "智力+8 耐力+8 决心+8",
+          "fixed": {
+            "智力": 8,
+            "耐力": 8,
+            "决心": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "真理（双特性）加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n440.htm",
+      "name": "耀星之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心",
+        "操控"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "440-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "意志代替反射",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "耀星之眼": [
+          "440-D",
+          "440-C",
+          "440-B",
+          "440-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "440-D",
+          "level": "D",
+          "heading": "D级：充满恐惧的童年",
+          "path": "n440.htm",
+          "lines": [
+            5,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "决心+2，操控+2",
+          "fixed": {
+            "决心": 2,
+            "操控": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启D级技能树",
+          "traits": "即是跌倒，也要勇敢站起来（三特性）、不愿回忆的过去（负特性）、加值转换，",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "440-C",
+          "level": "C",
+          "heading": "C级：充满希望的少年/少女",
+          "path": "n440.htm",
+          "lines": [
+            17,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "决心+3，操控+3",
+          "fixed": {
+            "决心": 3,
+            "操控": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级技能树",
+          "traits": "来自星空的呼唤、加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "440-B",
+          "level": "B",
+          "heading": "B级：觉醒的“X”",
+          "path": "n440.htm",
+          "lines": [
+            27,
+            36
+          ],
+          "price": "B+2400",
+          "attributes": "决心+4，操控+4",
+          "fixed": {
+            "决心": 4,
+            "操控": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级技能树",
+          "traits": "美好的一切就在明天，加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "440-A",
+          "level": "A",
+          "heading": "A级：决心背负的命运",
+          "path": "n440.htm",
+          "lines": [
+            37,
+            46
+          ],
+          "price": "A+3600",
+          "attributes": "决心+6，操控+6",
+          "fixed": {
+            "决心": 6,
+            "操控": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "相信自己，你能做到一切（双特性）加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": 47
+    },
+    {
+      "id": "n441.htm",
+      "name": "旅人之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "风度",
+        "决心",
+        "沉着"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "441-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "旅行点"
+      ],
+      "skillTree": false,
+      "tags": [
+        "旅行点"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "全属性不低于2，至少拥有一项5级技能，购买D级前年龄低于24岁",
+      "routes": {
+        "旅人之眼": [
+          "441-D",
+          "441-C",
+          "441-B",
+          "441-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "441-D",
+          "level": "D",
+          "heading": "D级：活着的目标是活下去",
+          "path": "n441.htm",
+          "lines": [
+            15,
+            25
+          ],
+          "price": "D+600",
+          "attributes": "风度+2，决心+1，沉着+1",
+          "fixed": {
+            "风度": 2,
+            "决心": 1,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "旅行点",
+          "skills": "无",
+          "traits": "Beginner's Luck（双特性），加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "441-C",
+          "level": "C",
+          "heading": "C级：旅行中的故事",
+          "path": "n441.htm",
+          "lines": [
+            26,
+            40
+          ],
+          "price": "C+1200",
+          "attributes": "风度+2，决心+2，沉着+2",
+          "fixed": {
+            "风度": 2,
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "You，Waiting",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "441-B",
+          "level": "B",
+          "heading": "B级：不要事事都依赖明天",
+          "path": "n441.htm",
+          "lines": [
+            41,
+            53
+          ],
+          "price": "B+3600",
+          "attributes": "风度+4，决心+2，沉着+2",
+          "fixed": {
+            "风度": 4,
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "Don't",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "441-A",
+          "level": "A",
+          "heading": "A级：旅行的终点",
+          "path": "n441.htm",
+          "lines": [
+            54,
+            72
+          ],
+          "price": "A+7200",
+          "attributes": "风度+6，决心+3，沉着+3",
+          "fixed": {
+            "风度": 6,
+            "决心": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "Here",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n442.htm",
+      "name": "重力魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "沉着",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "442-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "重力",
+        "含选开规则",
+        "黑暗生物",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "重力魔眼": [
+          "442-D",
+          "442-C",
+          "442-B",
+          "442-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "442-D",
+          "level": "D",
+          "heading": "D级:",
+          "path": "n442.htm",
+          "lines": [
+            6,
+            20
+          ],
+          "price": "D+600",
+          "attributes": "沉着+2，耐力+2，决心+2",
+          "fixed": {
+            "沉着": 2,
+            "耐力": 2,
+            "决心": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启重力魔眼D级技能树",
+          "traits": "浮游魔眼（三特性）、加值转换、背反原菌（负特性）、黑暗生物（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "442-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n442.htm",
+          "lines": [
+            21,
+            30
+          ],
+          "price": "C+1200",
+          "attributes": "沉着+3，耐力+3",
+          "fixed": {
+            "沉着": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启重力魔眼C级技能树",
+          "traits": "暗之要素、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "442-B",
+          "level": "B",
+          "heading": "B级：",
+          "path": "n442.htm",
+          "lines": [
+            31,
+            42
+          ],
+          "price": "B+3600",
+          "attributes": "沉着+4，耐力+4",
+          "fixed": {
+            "沉着": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "灰色之庭、黑星招来、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "442-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n442.htm",
+          "lines": [
+            43,
+            51
+          ],
+          "price": "A+7200",
+          "attributes": "沉着+6，耐力+6",
+          "fixed": {
+            "沉着": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启重力魔眼A级技能树",
+          "traits": "魔王之理、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": 52
+    },
+    {
+      "id": "n443.htm",
+      "name": "控惑魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "操控"
+      ],
+      "allocation": "单属性",
+      "firstAttributeNode": "443-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "心力"
+      ],
+      "skillTree": false,
+      "tags": [
+        "控惑",
+        "魔幻侦查"
+      ],
+      "summary": null,
+      "note": "属性栏的操纵按人物卡操控归类。",
+      "requirement": null,
+      "routes": {
+        "控惑魔眼": [
+          "443-D",
+          "443-C",
+          "443-B",
+          "443-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "443-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n443.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": "操纵+2",
+          "fixed": {
+            "操控": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "心力",
+          "skills": "无",
+          "traits": "控惑（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "443-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n443.htm",
+          "lines": [
+            15,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "操纵+3",
+          "fixed": {
+            "操控": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "心力",
+          "skills": "无",
+          "traits": "魔眼（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "443-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n443.htm",
+          "lines": [
+            25,
+            34
+          ],
+          "price": "B+3600",
+          "attributes": "操纵+4",
+          "fixed": {
+            "操控": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "心力",
+          "skills": "无",
+          "traits": "性质强化（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "443-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n443.htm",
+          "lines": [
+            35,
+            49
+          ],
+          "price": "A+7200",
+          "attributes": "操纵+6",
+          "fixed": {
+            "操控": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "心力",
+          "skills": "无",
+          "traits": "魔性之眼（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n444.htm",
+      "name": "天魔真瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "444-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "黑暗视觉",
+        "透视",
+        "真实视觉",
+        "信仰限制",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有灵体特性，或者拥有“魔髓”能量池。",
+      "routes": {
+        "天魔真瞳": [
+          "444-D",
+          "444-C",
+          "444-B",
+          "444-A",
+          "444-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "444-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n444.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "感知+2 耐力+2",
+          "fixed": {
+            "感知": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "无界感知（四特性）、信仰导向（负特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "444-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n444.htm",
+          "lines": [
+            17,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3 耐力+3",
+          "fixed": {
+            "感知": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "天魔感官（双特性）、加值转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "444-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n444.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "B+2400",
+          "attributes": "感知+4 耐力+4",
+          "fixed": {
+            "感知": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "破妄之眼、入微入化、加值转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "444-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n444.htm",
+          "lines": [
+            34,
+            41
+          ],
+          "price": "A+3600",
+          "attributes": "感知+6 耐力+6",
+          "fixed": {
+            "感知": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无拘视界（双特性）、加值转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "444-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n444.htm",
+          "lines": [
+            42,
+            50
+          ],
+          "price": "S+7200",
+          "attributes": "感知+8 决心+8 耐力+8",
+          "fixed": {
+            "感知": 8,
+            "决心": 8,
+            "耐力": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "真实视野（双特性）、加值转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n445.htm",
+      "name": "星星眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "风度",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "445-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "谎言识别",
+        "察言观色"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有倾城之貌。",
+      "routes": {
+        "星星眼": [
+          "445-D",
+          "445-C",
+          "445-B",
+          "445-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "445-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n445.htm",
+          "lines": [
+            7,
+            18
+          ],
+          "price": "D+600",
+          "attributes": "风度+2、 耐力+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "求求你啦、星瞳（双特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "445-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n445.htm",
+          "lines": [
+            19,
+            29
+          ],
+          "price": "C+1200",
+          "attributes": "风度+3 、耐力+3",
+          "fixed": {
+            "风度": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "察言观色、谎言识别、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "445-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n445.htm",
+          "lines": [
+            30,
+            39
+          ],
+          "price": "B+2400",
+          "attributes": "风度+4、 耐力+4",
+          "fixed": {
+            "风度": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "敌见犹怜（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "445-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n445.htm",
+          "lines": [
+            40,
+            48
+          ],
+          "price": "A+4800",
+          "attributes": "风度+6、 耐力+6",
+          "fixed": {
+            "风度": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "超级星星眨眼（二特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n446.htm",
+      "name": "通明心眸",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "耐力",
+        "沉着"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "446-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "先攻",
+        "侦测",
+        "魔导书禁用",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "通明心眸": [
+          "446-D",
+          "446-C",
+          "446-B",
+          "446-A",
+          "446-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "446-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n446.htm",
+          "lines": [
+            6,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "感知+2、耐力+2、沉着+2",
+          "fixed": {
+            "感知": 2,
+            "耐力": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "通明心（三特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "446-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n446.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "沉着+3",
+          "fixed": {
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "通明眸（三特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "446-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n446.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "B+2400",
+          "attributes": "沉着+4",
+          "fixed": {
+            "沉着": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "洞天地、观变化（二特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "446-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n446.htm",
+          "lines": [
+            34,
+            42
+          ],
+          "price": "A+3600",
+          "attributes": "沉着+6",
+          "fixed": {
+            "沉着": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "万物流转、生生不息（二特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "446-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n446.htm",
+          "lines": [
+            43,
+            50
+          ],
+          "price": "S+7200",
+          "attributes": "沉着+8 耐力+4",
+          "fixed": {
+            "沉着": 8,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "通明道眼、通明道意（二特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n680.htm",
+      "name": "目隐",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "隐匿",
+        "主动开启",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目隐": [
+          "680-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "680-C",
+          "level": "C",
+          "heading": "目隐",
+          "path": "n680.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目隐之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n681.htm",
+      "name": "目盗",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "标记",
+        "主动开启",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目盗": [
+          "681-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "681-C",
+          "level": "C",
+          "heading": "目盗",
+          "path": "n681.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目盗之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n682.htm",
+      "name": "目欺",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "改变形象",
+        "主动开启",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目欺": [
+          "682-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "682-C",
+          "level": "C",
+          "heading": "目欺",
+          "path": "n682.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目欺之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n683.htm",
+      "name": "目夺",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "目夺",
+        "主动开启",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目夺": [
+          "683-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "683-C",
+          "level": "C",
+          "heading": "目夺",
+          "path": "n683.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目夺之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [
+        "n407.htm"
+      ],
+      "skillStart": null
+    },
+    {
+      "id": "n684.htm",
+      "name": "目烙",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "记忆保护",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目烙": [
+          "684-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "684-C",
+          "level": "C",
+          "heading": "目烙",
+          "path": "n684.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目烙之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n685.htm",
+      "name": "目凝",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "D",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "目凝",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目凝": [
+          "685-D"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "685-D",
+          "level": "D",
+          "heading": "目凝",
+          "path": "n685.htm",
+          "lines": [
+            1,
+            10
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "目凝之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n686.htm",
+      "name": "目合",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "B",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "麻痹",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目合": [
+          "686-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "686-B",
+          "level": "B",
+          "heading": "目合",
+          "path": "n686.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "美杜莎之蛇（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n687.htm",
+      "name": "目觉",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "死亡触发",
+        "灵体",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目觉": [
+          "687-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "687-C",
+          "level": "C",
+          "heading": "目觉",
+          "path": "n687.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "不灭精神（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n688.htm",
+      "name": "目醒",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术/目瞳术系列",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "B",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "死亡触发",
+        "无法复活",
+        "目瞳术系列"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "目醒": [
+          "688-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "688-B",
+          "level": "B",
+          "heading": "目醒",
+          "path": "n688.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "不灭肉体（七特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n448.htm",
+      "name": "演算眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "耐力",
+        "感知"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "448-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "机械演算",
+        "信息搜集",
+        "人类前提",
+        "生物分类限制",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": "不能持有改变生物分类的资源，否则永久失去演算眼并锁死瞳术位。",
+      "requirement": "血统为人类、智力4以上",
+      "routes": {
+        "演算眼": [
+          "448-D",
+          "448-C",
+          "448-B",
+          "448-A",
+          "448-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "448-D",
+          "level": "D",
+          "heading": "D级:",
+          "path": "n448.htm",
+          "lines": [
+            6,
+            17
+          ],
+          "price": "D+600",
+          "attributes": "智力+2 耐力+2 感知+2",
+          "fixed": {
+            "智力": 2,
+            "耐力": 2,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "机械演算、信息搜集（三特性）人形基底（二负特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "448-C",
+          "level": "C",
+          "heading": "C级:",
+          "path": "n448.htm",
+          "lines": [
+            18,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3耐力+3",
+          "fixed": {
+            "智力": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "眼之计算机（三正一负特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "448-B",
+          "level": "B",
+          "heading": "B级:",
+          "path": "n448.htm",
+          "lines": [
+            27,
+            41
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4耐力+4",
+          "fixed": {
+            "智力": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "预定程序构建（二特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "448-A",
+          "level": "A",
+          "heading": "A级:",
+          "path": "n448.htm",
+          "lines": [
+            42,
+            51
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6耐力+6",
+          "fixed": {
+            "智力": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "高级程序响应、完美演算、加值转换",
+          "conversion": "本瞳术提供的属性加值类型全部为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "448-S",
+          "level": "S",
+          "heading": "S级:",
+          "path": "n448.htm",
+          "lines": [
+            52,
+            59
+          ],
+          "price": "S+14400",
+          "attributes": "智力+8耐力+4",
+          "fixed": {
+            "智力": 8,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "肉身演算重组（二特性）、拉普拉斯妖之瞳（二特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n449.htm",
+      "name": "狂徒之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心"
+      ],
+      "allocation": "单属性",
+      "firstAttributeNode": "449-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "战斗增幅",
+        "黑暗视觉",
+        "灵感视觉",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": "狂徒决意临时提高力量，不计入常驻属性。",
+      "requirement": null,
+      "routes": {
+        "狂徒之眼": [
+          "449-D",
+          "449-C",
+          "449-B",
+          "449-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "449-D",
+          "level": "D",
+          "heading": "D级:",
+          "path": "n449.htm",
+          "lines": [
+            5,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "决心+2",
+          "fixed": {
+            "决心": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "狂徒决意（三特性）、识外敌（二特性）、夜起、人（负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "449-C",
+          "level": "C",
+          "heading": "C级:",
+          "path": "n449.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "决心+3",
+          "fixed": {
+            "决心": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "狂徒决意（二特性）、夜磨刀、我感",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "449-B",
+          "level": "B",
+          "heading": "B级:",
+          "path": "n449.htm",
+          "lines": [
+            25,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": "决心+4",
+          "fixed": {
+            "决心": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "狂徒决意（三特性）、我感-提升",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "449-A",
+          "level": "A",
+          "heading": "A级:",
+          "path": "n449.htm",
+          "lines": [
+            33,
+            38
+          ],
+          "price": "A+7200",
+          "attributes": "决心+6",
+          "fixed": {
+            "决心": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "何惜手劳（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n450.htm",
+      "name": "明眸",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "风度",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "450-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "无所遁踪"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "明眸": [
+          "450-D",
+          "450-C",
+          "450-B",
+          "450-A",
+          "450-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "450-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n450.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "风度+2  耐力+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "打开D级技能树",
+          "traits": "生而知之、天生为神（双特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "450-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n450.htm",
+          "lines": [
+            17,
+            25
+          ],
+          "price": "C+1200",
+          "attributes": "风度+3  耐力+3",
+          "fixed": {
+            "风度": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无所遁踪（双特性）、加值转换、",
+          "conversion": "本瞳术提供的属性加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "450-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n450.htm",
+          "lines": [
+            26,
+            34
+          ],
+          "price": "B+2400",
+          "attributes": "风度+4  耐力+4",
+          "fixed": {
+            "风度": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "沉稳应对（双特性）、加值转换",
+          "conversion": "本瞳术提供的属性加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "450-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n450.htm",
+          "lines": [
+            35,
+            42
+          ],
+          "price": "A+4800",
+          "attributes": "风度+6  耐力+6",
+          "fixed": {
+            "风度": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "打开A级技能树",
+          "traits": "仿佛若仙、加值转换",
+          "conversion": "本瞳术提供的属性加值为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "450-S",
+          "level": "S",
+          "heading": "S级：",
+          "path": "n450.htm",
+          "lines": [
+            43,
+            51
+          ],
+          "price": "S+7200",
+          "attributes": "风度+8  耐力+4",
+          "fixed": {
+            "风度": 8,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "仙（双特性）、天罚、加值转换",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": 52
+    },
+    {
+      "id": "n451.htm",
+      "name": "智人之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "感知",
+        "操控"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "451-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "人类前提",
+        "黑暗视觉",
+        "灵感视觉",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": "属性栏的操纵按人物卡操控归类。",
+      "requirement": "血统为人类",
+      "routes": {
+        "智人之眼": [
+          "451-D",
+          "451-C",
+          "451-B",
+          "451-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "451-D",
+          "level": "D",
+          "heading": "D级:",
+          "path": "n451.htm",
+          "lines": [
+            7,
+            17
+          ],
+          "price": "D+600",
+          "attributes": "智力+2，感知+2，操纵+2",
+          "fixed": {
+            "智力": 2,
+            "感知": 2,
+            "操控": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启D级技能树",
+          "traits": "守夜人（双特性）、利用工具、智人限定（负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "451-C",
+          "level": "C",
+          "heading": "C级:",
+          "path": "n451.htm",
+          "lines": [
+            18,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3，感知+3",
+          "fixed": {
+            "智力": 3,
+            "感知": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "善于发现（二特性）、霸主潜力（二特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "451-B",
+          "level": "B",
+          "heading": "B级:",
+          "path": "n451.htm",
+          "lines": [
+            27,
+            35
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4，感知+4",
+          "fixed": {
+            "智力": 4,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "洞察万物（二特性）、无比灵活",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "451-A",
+          "level": "A",
+          "heading": "A级:",
+          "path": "n451.htm",
+          "lines": [
+            36,
+            43
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6，感知+6",
+          "fixed": {
+            "智力": 6,
+            "感知": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级技能树",
+          "traits": "智人循环-完美掌控、霸主动作",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": 44
+    },
+    {
+      "id": "n452.htm",
+      "name": "幻智灵瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "452-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "幻之涟漪"
+      ],
+      "skillTree": true,
+      "tags": [
+        "幻术",
+        "施法"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "具有任意心智系通用能量，如果没有特殊说明，本瞳术专属法术所使用的能量均为本资源能量池。",
+      "routes": {
+        "幻智灵瞳": [
+          "452-D",
+          "452-C",
+          "452-B",
+          "452-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "452-D",
+          "level": "D",
+          "heading": "D级：初启之瞳",
+          "path": "n452.htm",
+          "lines": [
+            9,
+            18
+          ],
+          "price": "D+600",
+          "attributes": "智力+2，耐力+2",
+          "fixed": {
+            "智力": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "幻之涟漪",
+          "skills": "开启D级幻智灵瞳专属法术",
+          "traits": "幻之施法者、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "452-C",
+          "level": "C",
+          "heading": "C级：灵光之瞳",
+          "path": "n452.htm",
+          "lines": [
+            19,
+            27
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3，耐力+3",
+          "fixed": {
+            "智力": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级幻智灵瞳专属法术",
+          "traits": "幻之灵瞳、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "452-B",
+          "level": "B",
+          "heading": "B级：智慧之瞳",
+          "path": "n452.htm",
+          "lines": [
+            28,
+            36
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4，耐力+4",
+          "fixed": {
+            "智力": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级幻智灵瞳专属法术",
+          "traits": "提升-幻之灵瞳、加值转换，",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "452-A",
+          "level": "A",
+          "heading": "A级：心灵之瞳",
+          "path": "n452.htm",
+          "lines": [
+            37,
+            50
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6，耐力+6",
+          "fixed": {
+            "智力": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级幻智灵瞳专属法术及技能树",
+          "traits": "智慧启迪，加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": 51
+    },
+    {
+      "id": "n453.htm",
+      "name": "食尸鬼之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "耐力",
+        "风度"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "453-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "进食",
+        "黑暗生物",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "食尸鬼之眼": [
+          "453-D",
+          "453-C",
+          "453-B",
+          "453-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "453-D",
+          "level": "D",
+          "heading": "D级/普通食尸鬼",
+          "path": "n453.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": "耐力+2 风度+2",
+          "fixed": {
+            "耐力": 2,
+            "风度": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "无底之胃（三特效）、加值转化、黑暗生物（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "453-C",
+          "level": "C",
+          "heading": "C级/精英食尸鬼",
+          "path": "n453.htm",
+          "lines": [
+            15,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "耐力+3 风度+3",
+          "fixed": {
+            "耐力": 3,
+            "风度": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "大啖粮食之刻（三特效）、加值转化",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "453-B",
+          "level": "B",
+          "heading": "B级/食尸鬼之王",
+          "path": "n453.htm",
+          "lines": [
+            25,
+            35
+          ],
+          "price": "B+3600",
+          "attributes": "耐力+4 风度+4",
+          "fixed": {
+            "耐力": 4,
+            "风度": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "啃食死亡（双特性）、胃口、加值转化",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "453-A",
+          "level": "A",
+          "heading": "A级/传奇食尸鬼",
+          "path": "n453.htm",
+          "lines": [
+            36,
+            45
+          ],
+          "price": "A+7200",
+          "attributes": "耐力+6 风度+6",
+          "fixed": {
+            "耐力": 6,
+            "风度": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "腐烂自食（双特效）、传奇生命、加值转化",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n454.htm",
+      "name": "甲子太岁金丹神眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "力量",
+        "感知",
+        "风度"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "454-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "道门仙丹",
+        "视力缺陷前提",
+        "信仰限制",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "拥有5级视力缺陷",
+      "routes": {
+        "甲子太岁金丹神眼": [
+          "454-D",
+          "454-C",
+          "454-B",
+          "454-A",
+          "454-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "454-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n454.htm",
+          "lines": [
+            8,
+            18
+          ],
+          "price": "D+600",
+          "attributes": "力量+2 感知+2",
+          "fixed": {
+            "力量": 2,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "眼中生手（五特性）、道门仙丹（一正三负）、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "454-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n454.htm",
+          "lines": [
+            19,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "力量+3 感知+3",
+          "fixed": {
+            "力量": 3,
+            "感知": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "下观地穴（双特性）、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "454-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n454.htm",
+          "lines": [
+            27,
+            34
+          ],
+          "price": "B+3600",
+          "attributes": "力量+4 感知+4",
+          "fixed": {
+            "力量": 4,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "中识人间百事（双特性）、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "454-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n454.htm",
+          "lines": [
+            35,
+            42
+          ],
+          "price": "A+7200",
+          "attributes": "力量+6 感知+6",
+          "fixed": {
+            "力量": 6,
+            "感知": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "上窥天庭（双特性）、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "454-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n454.htm",
+          "lines": [
+            43,
+            49
+          ],
+          "price": "S+14400",
+          "attributes": "力量+8 感知+8 风度+8",
+          "fixed": {
+            "力量": 8,
+            "感知": 8,
+            "风度": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "太岁神眼（双特性）、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n455.htm",
+      "name": "伊瓦尔之邪眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "敏捷"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "455-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "邪目凝视",
+        "真视",
+        "含选开规则",
+        "黑暗生物",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "伊瓦尔之邪眼": [
+          "455-D",
+          "455-C",
+          "455-B",
+          "455-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "455-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n455.htm",
+          "lines": [
+            8,
+            18
+          ],
+          "price": "D+600",
+          "attributes": "感知+2 敏捷+2",
+          "fixed": {
+            "感知": 2,
+            "敏捷": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "蛇之瞳（双特效）、阴窥之视（双特效）、加值转换、邪灵之眼（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "455-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n455.htm",
+          "lines": [
+            19,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3 敏捷+3",
+          "fixed": {
+            "感知": 3,
+            "敏捷": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "邪目凝视（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "455-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n455.htm",
+          "lines": [
+            27,
+            35
+          ],
+          "price": "B+3600",
+          "attributes": "感知+4 敏捷+4",
+          "fixed": {
+            "感知": 4,
+            "敏捷": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "真视万界之瞳（双特性）、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "455-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n455.htm",
+          "lines": [
+            36,
+            44
+          ],
+          "price": "A+7200",
+          "attributes": "感知+6 敏捷+6",
+          "fixed": {
+            "感知": 6,
+            "敏捷": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "猎魔之眼、邪蛇环绕之视、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n456.htm",
+      "name": "死神之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "D",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "沉着"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "456-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "真名看破",
+        "寿命代价",
+        "含选开规则"
+      ],
+      "summary": null,
+      "note": "选开可额外支付半寿命免占瞳术位，寿命延长效果失效。",
+      "requirement": null,
+      "routes": {
+        "死神之眼": [
+          "456-D"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "456-D",
+          "level": "D",
+          "heading": "死神之眼",
+          "path": "n456.htm",
+          "lines": [
+            1,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "感知+4，沉着+2",
+          "fixed": {
+            "感知": 4,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "真名看破（三特性）、单属性上限突破、加值转换",
+          "conversion": "本瞳术提供的加值类型为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n457.htm",
+      "name": "审判之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "智力",
+        "感知"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "457-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "灵魂魔法",
+        "因果报应",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "审判之眼": [
+          "457-D",
+          "457-C",
+          "457-B",
+          "457-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "457-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n457.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "智力+2 感知+2",
+          "fixed": {
+            "智力": 2,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启D级审判眼技能树",
+          "traits": "哨兵（双特性）、灵魂魔法、加值转换、懒惰（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "457-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n457.htm",
+          "lines": [
+            17,
+            25
+          ],
+          "price": "C+1200",
+          "attributes": "智力+3 感知+3",
+          "fixed": {
+            "智力": 3,
+            "感知": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级审判眼技能树",
+          "traits": "审判者、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "457-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n457.htm",
+          "lines": [
+            26,
+            34
+          ],
+          "price": "B+3600",
+          "attributes": "智力+4 感知+4",
+          "fixed": {
+            "智力": 4,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级审判眼技能树",
+          "traits": "开头杀、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "457-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n457.htm",
+          "lines": [
+            35,
+            44
+          ],
+          "price": "A+7200",
+          "attributes": "智力+6，感知+6",
+          "fixed": {
+            "智力": 6,
+            "感知": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "狂妄之人、因果报应、加值转换",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": 45
+    },
+    {
+      "id": "n458.htm",
+      "name": "勇者之眸",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "命运之力"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "风度6，倾城之貌4级",
+      "routes": {
+        "勇者之眸": [
+          "458-D",
+          "458-C",
+          "458-B",
+          "458-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "458-D",
+          "level": "D",
+          "heading": "D级：只是幸运一些的小子",
+          "path": "n458.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "冥冥中的心想事成（三特性）、世界上也没那么多坏人（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "458-C",
+          "level": "C",
+          "heading": "C级：我想我有必须要完成的任务",
+          "path": "n458.htm",
+          "lines": [
+            17,
+            25
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "世界之子（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "458-B",
+          "level": "B",
+          "heading": "B级：命运的宠儿",
+          "path": "n458.htm",
+          "lines": [
+            26,
+            33
+          ],
+          "price": "B+3600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "命运之力（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "458-A",
+          "level": "A",
+          "heading": "A级：决战时刻",
+          "path": "n458.htm",
+          "lines": [
+            34,
+            42
+          ],
+          "price": "A+7200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "希望之力（双特性）、指引打击（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n459.htm",
+      "name": "异变魔眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "操控",
+        "耐力",
+        "风度"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "459-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "失去魔导书",
+        "属性组合变化",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": "S级须ST选开并开启三阶基因锁。属性栏的操纵按人物卡操控归类。",
+      "requirement": null,
+      "routes": {
+        "异变魔眼": [
+          "459-D",
+          "459-C",
+          "459-B",
+          "459-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "459-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n459.htm",
+          "lines": [
+            7,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "操纵+2 耐力+2 风度+2",
+          "fixed": {
+            "操控": 2,
+            "耐力": 2,
+            "风度": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "他人即自我（三特性）、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "459-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n459.htm",
+          "lines": [
+            17,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "操纵+3 耐力+3",
+          "fixed": {
+            "操控": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "异变存在（双特性）、心灵启示、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "459-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n459.htm",
+          "lines": [
+            27,
+            36
+          ],
+          "price": "B+3600",
+          "attributes": "操纵+4 耐力+4",
+          "fixed": {
+            "操控": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "死无葬身之地（双特性）、映射的自身，加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "459-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n459.htm",
+          "lines": [
+            37,
+            47
+          ],
+          "price": "A+7200",
+          "attributes": "操纵+6 耐力+6",
+          "fixed": {
+            "操控": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "取出疯石（三特性）、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null,
+      "originalOnly": [
+        "他人所塑造的自我"
+      ]
+    },
+    {
+      "id": "n460.htm",
+      "name": "赤子之眸",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "460-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "信仰限制",
+        "黑暗视觉",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "赤子之眸": [
+          "460-D",
+          "460-C",
+          "460-B",
+          "460-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "460-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n460.htm",
+          "lines": [
+            5,
+            14
+          ],
+          "price": "D+600",
+          "attributes": "决心+2 耐力+2",
+          "fixed": {
+            "决心": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "赤子之心（三正一负），清澈之眸，加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "460-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n460.htm",
+          "lines": [
+            15,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": "决心+3 耐力+3",
+          "fixed": {
+            "决心": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无暇琉璃（双特性），加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "460-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n460.htm",
+          "lines": [
+            24,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": "决心+4 耐力+4",
+          "fixed": {
+            "决心": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "心固不灭，无暇琉璃-提升，加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "460-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n460.htm",
+          "lines": [
+            33,
+            40
+          ],
+          "price": "A+7200",
+          "attributes": "决心+6",
+          "fixed": {
+            "决心": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "我思，故我在（三特性），加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n461.htm",
+      "name": "贰魔祸眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "D",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知"
+      ],
+      "allocation": "单属性",
+      "firstAttributeNode": "461-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "诅咒射线",
+        "黑暗生物",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "贰魔祸眼": [
+          "461-D"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "461-D",
+          "level": "D",
+          "heading": "贰魔祸眼",
+          "path": "n461.htm",
+          "lines": [
+            1,
+            17
+          ],
+          "price": "D+600",
+          "attributes": "感知+2",
+          "fixed": {
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "贰祸（三特性）、诅咒射线（三特性）、超凡洞察（二特性）、黑暗生物（负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n462.htm",
+      "name": "天眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "破幻",
+        "远见"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "天眼": [
+          "462-D",
+          "462-C",
+          "462-B",
+          "462-A",
+          "462-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "462-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n462.htm",
+          "lines": [
+            5,
+            13
+          ],
+          "price": "D+600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "开眼（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "462-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n462.htm",
+          "lines": [
+            14,
+            22
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "破幻（三特性）、远见（双特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "462-B",
+          "level": "B",
+          "heading": "B级：",
+          "path": "n462.htm",
+          "lines": [
+            23,
+            31
+          ],
+          "price": "B+3600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "远见（提升双特性）、 神光（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "462-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n462.htm",
+          "lines": [
+            32,
+            40
+          ],
+          "price": "A+7200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "洞察之力（双特性）、现形（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "462-S",
+          "level": "S",
+          "heading": "S级：",
+          "path": "n462.htm",
+          "lines": [
+            41,
+            48
+          ],
+          "price": "S+14400",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "远见（三特性）、监天地（二特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n463.htm",
+      "name": "羿之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "敏捷",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "463-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "弓箭",
+        "额外攻击",
+        "视距提升",
+        "失去魔导书",
+        "含选开规则",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "羿之瞳": [
+          "463-D",
+          "463-C",
+          "463-B",
+          "463-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "463-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n463.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "敏捷+2 耐力+2",
+          "fixed": {
+            "敏捷": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "千里眼（三特性）、远射、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术给予的属性加值为洞察",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "463-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n463.htm",
+          "lines": [
+            17,
+            26
+          ],
+          "price": "C+1200",
+          "attributes": "敏捷+3 耐力+3",
+          "fixed": {
+            "敏捷": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "千里眼—提升（双特性）、远视、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术给予的属性加值为洞察",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "463-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n463.htm",
+          "lines": [
+            27,
+            35
+          ],
+          "price": "B+3600",
+          "attributes": "敏捷+4 耐力+4",
+          "fixed": {
+            "敏捷": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无双射日（三特性）、加值转换、失去魔导书（负特性）",
+          "conversion": "本瞳术给予的属性加值为洞察",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "463-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n463.htm",
+          "lines": [
+            36,
+            43
+          ],
+          "price": "A+7200",
+          "attributes": "敏捷+6 耐力+6",
+          "fixed": {
+            "敏捷": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "神射（双特性）、破晓、加值转换、失去魔导书（负特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n464.htm",
+      "name": "赤红眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心"
+      ],
+      "allocation": "单属性",
+      "firstAttributeNode": "464-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "赤之力"
+      ],
+      "skillTree": true,
+      "tags": [
+        "愤怒",
+        "自动开启",
+        "人类限制",
+        "失去修真位",
+        "失去魔导书",
+        "含负特性",
+        "属性组合变化"
+      ],
+      "summary": null,
+      "note": "失去修真位及魔导书位。非人类血统会失去赤红眼并锁定瞳术位。",
+      "requirement": "触发过恶德：愤怒",
+      "routes": {
+        "赤红眼": [
+          "464-D",
+          "464-C",
+          "464-B",
+          "464-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "464-D",
+          "level": "D",
+          "heading": "D级:",
+          "path": "n464.htm",
+          "lines": [
+            6,
+            19
+          ],
+          "price": "D+600",
+          "attributes": "决心+4",
+          "fixed": {
+            "决心": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "赤之力",
+          "skills": "开启赤红眼D级技能树",
+          "traits": "其力似火（三特性）、其源于心（三负性）、加值转换、单属性上限突破",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "464-C",
+          "level": "C",
+          "heading": "C级:",
+          "path": "n464.htm",
+          "lines": [
+            20,
+            29
+          ],
+          "price": "C+1200",
+          "attributes": "决心+6",
+          "fixed": {
+            "决心": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "怒视无垠（二特性）、无可抑制（正负特性）、死硬之意、加值转换、单属性上限突破、其源于心（双负性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "464-B",
+          "level": "B",
+          "heading": "B级:",
+          "path": "n464.htm",
+          "lines": [
+            30,
+            38
+          ],
+          "price": "B+3600",
+          "attributes": "决心+8",
+          "fixed": {
+            "决心": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "壮火（双特性）、怒视无垠-提升、加值转换、单属性上限突破、其源于心（双负性）",
+          "conversion": "本瞳术加值转换为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "464-A",
+          "level": "A",
+          "heading": "A级:",
+          "path": "n464.htm",
+          "lines": [
+            39,
+            53
+          ],
+          "price": "A+7200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启赤红眼A级技能树",
+          "traits": "不死心（四特性）、不尽意（二特性）、其源于心（双负性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": 54
+    },
+    {
+      "id": "n465.htm",
+      "name": "决意之瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心",
+        "沉着"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "465-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "信仰限制",
+        "黑暗视觉",
+        "灵感视觉",
+        "含负特性"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "决意之瞳": [
+          "465-D",
+          "465-C",
+          "465-B",
+          "465-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "465-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n465.htm",
+          "lines": [
+            5,
+            15
+          ],
+          "price": "D+600",
+          "attributes": "决心+2 沉着+2",
+          "fixed": {
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "赤焱之心（三正一负）、慧之瞳（二特性）、加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "465-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n465.htm",
+          "lines": [
+            16,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": "决心+3 沉着+3",
+          "fixed": {
+            "决心": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "决意之心（双特性），加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "465-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n465.htm",
+          "lines": [
+            24,
+            32
+          ],
+          "price": "B+3600",
+          "attributes": "决心+4 沉着+4",
+          "fixed": {
+            "决心": 4,
+            "沉着": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "心火不屈、决心之意-提升、加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        },
+        {
+          "id": "465-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n465.htm",
+          "lines": [
+            33,
+            40
+          ],
+          "price": "A+7200",
+          "attributes": "决心+6 沉着+6",
+          "fixed": {
+            "决心": 6,
+            "沉着": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "破散迷惘（二特性），加值转换",
+          "conversion": "本瞳术提供的属性为洞察加值。",
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n466.htm",
+      "name": "守望之眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "锁定",
+        "内视"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": "感知3",
+      "routes": {
+        "守望之眼": [
+          "466-D",
+          "466-C",
+          "466-B",
+          "466-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "466-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n466.htm",
+          "lines": [
+            6,
+            14
+          ],
+          "price": "D+600",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "高处守望（六特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "466-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n466.htm",
+          "lines": [
+            15,
+            22
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无意间的感触（五特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "466-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n466.htm",
+          "lines": [
+            23,
+            30
+          ],
+          "price": "B+2400",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级技能树",
+          "traits": "锁定（四特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        },
+        {
+          "id": "466-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n466.htm",
+          "lines": [
+            31,
+            39
+          ],
+          "price": "A+4800",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "内视（二特性）、见缝插针（三特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": 40
+    },
+    {
+      "id": "n467.htm",
+      "name": "六眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "B",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "盲视",
+        "看破变形",
+        "透视",
+        "法术增幅"
+      ],
+      "summary": null,
+      "note": null,
+      "requirement": null,
+      "routes": {
+        "六眼": [
+          "467-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "467-B",
+          "level": "B",
+          "heading": "六眼",
+          "path": "n467.htm",
+          "lines": [
+            1,
+            11
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "全知洞察（三特性）、精准调控（四特性）、术式解构",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "原文"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    },
+    {
+      "id": "n468.htm",
+      "name": "预知眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "预知",
+        "过热刻度"
+      ],
+      "summary": null,
+      "note": "过热为刻度，达到上限后本场战斗不能再使用预知眼。",
+      "requirement": null,
+      "routes": {
+        "预知眼": [
+          "468-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "468-C",
+          "level": "C",
+          "heading": "预知眼",
+          "path": "n468.htm",
+          "lines": [
+            1,
+            23
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "预知眼（八特性）",
+          "conversion": null,
+          "requirement": null,
+          "optional": false,
+          "priceSource": "瞳术默认"
+        }
+      ],
+      "references": [],
+      "skillStart": null
+    }
+  ],
+  "review": [],
+  "references": [
+    {
+      "path": "n407.htm",
+      "reason": "永久瞳术固化为附加兑换，需已有可开关瞳术。"
+    }
+  ]
+}

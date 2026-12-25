@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技法图鉴 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="book.svg"><link rel="stylesheet" href="atlas.css">
+<link rel="preload" href="books/rm31/abilities.json" as="fetch" crossorigin>
+<style>
+main{grid-template-columns:22% 35% 43%}section{border-inline:1px solid var(--line)}
+#facets{overflow:auto;padding:0 14px 50px}
+#facets details details{padding-left:10px;border:0;border-left:2px solid #ccb891}
+#facets details details summary{color:#715839}
+.band{display:block;margin:7px 2px 2px}
+.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px}
+#facets .matrix button{padding:5px 1px}
+.matrix i{display:block}
+.red{--bg:#f6ded7;--fg:#803a2a}
+.blue{--bg:#dceaf7;--fg:#254f77}
+.gold{--bg:#fae9ba;--fg:#765019}
+.green{--bg:#daeee3;--fg:#215c48}
+.purple{--bg:#ebe1f7;--fg:#5b3883}
+.options button:not(.on),.tag[class]{background:var(--bg);color:var(--fg)}
+.options button:not(.on){border-color:var(--fg,#d8c8ab)}
+.options button:hover{box-shadow:inset 0 0 0 1px currentColor}
+#facets .options{max-height:none}
+.tools .row,.actions,#chips{flex-wrap:wrap}
+.tools select{max-width:42%}
+.tools .extraSwitch{display:flex;align-items:center;gap:8px;margin:5px 0 0;padding:5px 2px;cursor:pointer;font-size:13px;font-weight:600}
+#includeExtras{appearance:none;flex:none;box-sizing:border-box;width:34px;height:20px;margin:0;padding:0;border:1px solid #938267;border-radius:12px;background:#d5cab6;cursor:pointer}
+#includeExtras:before{content:"";display:block;width:14px;height:14px;margin:2px;border-radius:50%;background:white;box-shadow:0 1px 3px #39290966}
+#includeExtras:checked{background:var(--red);border-color:var(--red)}
+#includeExtras:checked:before{transform:translateX(14px)}
+#includeExtras:focus-visible{outline:2px solid #24685a;outline-offset:2px}
+.extraSwitch small{margin-left:auto;font-weight:normal}
+#costHint:not([hidden]){display:block;margin-bottom:4px}
+.hit{display:block;text-align:left;width:100%;padding:7px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.hit b,.activeText{color:var(--red)}.hit span{display:block;white-space:pre-line}
+.tag{display:inline-block;font-size:12px;margin:2px;padding:1px 6px;border-radius:4px;background:#e5e9f4;color:#445879}
+.support{background:#dcece3;color:#23604d}.combat{background:#f3e1d7;color:#954428}
+.activeText{background:#ffedbf;box-decoration-break:clone}
+#toc{max-height:24vh;overflow:auto}#toc button{font-size:13px}
+#toc .match{border-bottom:2px solid #b88846}
+.tag[class]{background:var(--bg,#e5e9f4);color:var(--fg,#445879)}.tag.combat{--bg:#f3e1d7;--fg:#954428}
+#editor label{display:block;margin-bottom:6px}#editor input,#editor textarea{width:100%}
+#reader .reading{scroll-padding:18px}
+@media(max-width:1050px){main{grid-template-columns:1fr}header small{display:none}nav{font-size:13px}nav>*{padding:12px 5px}}
+</style></head><body>
+<header><div class="brand">无限典籍</div><nav><a href="search.html">典籍检索</a><a href="atlas.html">物品图鉴</a><a href="enhancements.html">本源图鉴</a><strong>技法图鉴</strong><a href="character.html">人物卡</a></nav><small>RM3.1 热更版</small></header>
+<div class="toolbar"><div id="cats"></div><div class="search"><input type="search" id="q" placeholder="搜索名称、效果或标签，空格组合，-词排除"></div><button id="filtersBtn">筛选</button></div>
+<main><aside><div class="row top"><b>筛选条件</b><button id="negative">排除</button><button id="reset">重置</button><button id="done">完成</button></div><div id="facets"></div></aside>
+<section><div class="tools"><div class="row"><select id="status" aria-label="收藏与忽略"><option>全部能力</option><option>收藏主体</option><option>收藏子能力</option><option>已忽略</option></select><select id="hero" aria-label="角色适配"><option value="">不使用人物卡</option></select><small id="count"></small></div>
+<div class="row"><div id="modes"></div><select id="fit" hidden><option value="">显示前提</option><option value="possible">隐藏数值不足</option><option>数值满足</option><option>需核对</option><option>未注明前提</option></select></div>
+<label class="extraSwitch"><input type="checkbox" role="switch" id="includeExtras" autocomplete="off" aria-label="显示附属技能与物品">显示附属技能与物品<small id="extraState"></small></label>
+<small id="costHint" hidden>按从零兑换估算，计入已识别的前置。支线筛选仍按原等级。</small>
+<div id="chips"></div></div>
+<div id="list">正在读取 RM3.1 技法图鉴…</div></section>
+<article id="reader"></article></main>
+<dialog id="editor"><form id="editForm"><h2>编辑子能力</h2><label>摘要<textarea id="note" rows="3"></textarea></label><div id="fields"></div><small>标签用空格分隔。仅保存到本机，原文保持不变。</small><div class="row"><button type="button" id="restore">恢复默认</button><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog>
+<script src="terms.js"></script><script src="assess.js"></script><script src="ability-split.js"></script><script src="ability-tags.js"></script><script src="ability-traits.js"></script>
+<script src="audit-titles.js"></script><script src="audit-schools.js"></script><script src="audit-arts.js"></script>
+<link rel="stylesheet" href="favorites.css"><script src="favorites.js"></script><script src="abilities.js"></script></body></html>

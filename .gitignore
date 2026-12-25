@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+dist/
+android/out/
+*.keystore
+*.jks
+.env*
+*.apk
+*.idsig
+*-check.png

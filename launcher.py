@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+# launcher.py - 启动本地服务器并打开浏览器，用于 TRPG 典籍检索
+
+import os
+import json
+from urllib.parse import unquote
+from bookshelf import library, install
+import sys
+import webbrowser
+import threading
+import socket
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+# 配置
+PORT = 0                    # 0 表示自动选择空闲端口
+DEFAULT_PORT_RANGE = (8000, 8100)
+
+def get_free_port(start=8000, end=8100):
+    """获取一个空闲端口"""
+    for port in range(start, end):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(('localhost', port)) != 0:
+                return port
+    return 8080  # 保底端口
+
+# 自定义处理器，支持更多 MIME 类型，并禁止目录列表
+class QuietHTTPHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        # 静默日志，避免控制台刷屏
+        pass
+
+    def end_headers(self):
+        # 添加禁用缓存的头（便于调试，可选）
+        if self.path.startswith('/books/'):
+            self.send_header("Content-Security-Policy","sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' 'self'")
+        self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
+        super().end_headers()
+
+    def reply(self, data, status=200):
+        body = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header('Content-Type','application/json')
+        self.send_header('Content-Length',str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        host = '127.0.0.1:' + str(self.server.server_port)
+        if (self.path != '/import' or self.headers.get('Origin') != 'http://' + host
+                or self.headers.get('Host') != host or not self.headers.get('X-Book')):
+            return self.send_error(403)
+        try:
+            size = int(self.headers.get('Content-Length',0))
+            if not 0 < size <= 256*1024**2:
+                raise ValueError('文件大小需在 256 MB 以内')
+            self.reply(install(self.rfile.read(size), unquote(self.headers['X-Book'])[:120]))
+        except ValueError as exc:
+            self.reply(dict(error=str(exc)),400)
+        except Exception:
+            self.reply(dict(error='导入失败，请检查文件、解压工具和目录写入权限'),400)
+
+    def do_GET(self):
+        if self.path == '/library':
+            return self.reply(library())
+        # 如果是根路径，重定向到 search.html
+        if self.path == '/':
+            self.path = '/search.html'
+        return super().do_GET()
+
+class LibraryServer(HTTPServer):
+    # Allow the browser to queue parallel script requests while serving a large book.
+    request_queue_size = 64
+
+
+def start_server(port):
+    handler = QuietHTTPHandler
+    server = LibraryServer(('127.0.0.1', port), handler)
+    print(f"✅ 服务器已启动: http://127.0.0.1:{port}")
+    print(f"📁 工作目录: {os.getcwd()}")
+    print("⏹️  按 Ctrl+C 关闭服务器")
+    server.serve_forever()
+
+def main():
+    os.chdir(os.path.dirname(os.path.abspath(sys.executable if getattr(sys,'frozen',False) else __file__)))
+    sys.stdout.reconfigure(encoding='utf-8')
+    # 检查必要文件是否存在
+    if not os.path.exists('search.html'):
+        print("❌ 未找到 search.html，请确保脚本运行在包含 search.html 的目录下")
+        sys.exit(1)
+    if not os.path.exists('htm'):
+        print("⚠️ 警告：未找到 htm 文件夹，原文预览可能失败")
+    if not os.path.exists('index.json'):
+        print("⚠️ 警告：未找到 index.json，请先运行 generate_index.py 生成索引")
+
+    # 获取一个空闲端口
+    port = get_free_port(*DEFAULT_PORT_RANGE)
+    
+    # 启动服务器线程
+    server_thread = threading.Thread(target=start_server, args=(port,), daemon=True)
+    server_thread.start()
+    
+    # 打开浏览器
+    url = f"http://127.0.0.1:{port}"
+    webbrowser.open(url)
+    print(f"🚀 浏览器已经打开，地址: {url}")
+    print("✨ 关闭此命令行窗口即可停止服务")
+    
+    try:
+        # 保持主线程运行，直到用户按 Ctrl+C
+        while True:
+            import time
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\n🛑 服务已停止")
+
+if __name__ == '__main__':
+    main()

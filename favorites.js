@@ -1,0 +1,139 @@
+const Favorites=(()=>{
+ const key='trpg.rm31.favorites.v1',types={item:'物品',origin:'本源',art:'技法'};
+ const read=k=>JSON.parse(localStorage.getItem(k)||'null');
+ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+ function load(){
+  const old=read(key);if(old)return old;
+  const a=read('trpg.rm31.atlas.v1')||{},b=read('trpg.rm31.abilities.v1')||{};
+  const groups=(a.folders||[]).map(f=>f.name),entries={};
+  for(const id of a.stars||[])entries['item:'+id]={groups:(a.folders||[]).filter(f=>f.ids.includes(id)).map(f=>f.name)};
+  for(const [id,names] of Object.entries(b.stars||{})){
+   entries['art:'+id]={groups:names};
+   for(const name of names)if(!groups.includes(name))groups.push(name)
+  }
+  return {groups,entries,priority:null}
+ }
+ let state=load(),sync=()=>{},target=null;
+ const el=id=>document.getElementById(id);
+ const drawer=document.createElement('dialog');drawer.id='sharedShelf';
+ const picker=document.createElement('dialog');picker.id='folders';
+ const preview=document.createElement('dialog');preview.id='savedReading';
+ for(const box of [drawer,picker,preview]){box.className='favPanel';document.body.append(box);box.addEventListener('click',e=>e.stopPropagation())}
+ const open=document.createElement('button');open.id='favOpen';open.innerHTML='★ <span>收藏夹</span>';open.title='共享收藏夹';open.setAttribute('aria-label','共享收藏夹');
+ document.querySelector('header').append(open);
+ const notice=document.createElement('div');notice.id='favNotice';notice.setAttribute('role','status');notice.hidden=true;document.body.append(notice);
+ let hideNotice;
+ function tell(text){
+  (document.querySelector('dialog[open]#reader')||document.body).append(notice);
+  notice.textContent=text;notice.hidden=false;clearTimeout(hideNotice);hideNotice=setTimeout(()=>notice.hidden=true,1700)
+ }
+ const close='<form method="dialog"><button class="primary">关闭</button></form>';
+ drawer.innerHTML='<div class="favHead"><b>共享收藏夹</b>'+close+'</div><input id="savedSearch" type="search" placeholder="搜索三个图鉴的收藏"><div id="savedGroups"></div>';
+ picker.innerHTML='<div class="favHead"><b>收藏分组</b><form method="dialog"><button class="primary">完成</button></form></div><p id="folderItem"></p><form id="newFolder"><input required maxlength="30" id="folderName" placeholder="新分组名称"><button>新建</button></form><div id="folderList"></div><small>可多选，移出全部分组后仍保留收藏。</small>';
+ preview.innerHTML='<div class="favHead"><b></b>'+close+'</div><div class="favText"></div>';
+ const cache=new Map(),requests={};
+ function remember(id,name,text){cache.set(id,{name,text})}
+ function resolve(type){
+  if(!requests[type])requests[type]=fetch('books/rm31/'+(type==='item'?'atlas':type==='art'?'abilities':'index')+'.json').then(r=>r.json()).then(data=>{
+   if(type==='origin'){for(const x of data.files)remember('page:'+x.path,x.title,x.content);return}
+   for(const p of data.pages){
+    if(type==='item'){for(const b of p.blocks)if(b.id)remember('item:'+b.id,b.name,b.text)}
+    else{
+     remember('art:'+p.path,p.title,p.content);
+     for(const a of p.parts)remember('art:'+p.path+'#'+a.start,p.title+' · '+a.name,p.content.slice(a.start,a.end))
+    }
+   }
+  }).catch(()=>{delete requests[type]});
+  return requests[type]
+ }
+ function name(id){return state.entries[id]?.name||cache.get(id)?.name||id.split(':')[1]}
+ function buttons(type,id,title,compact=false,path=''){
+  const ref=type+':'+id,on=!!state.entries[ref];
+  return '<span class="favPair" data-ref="'+esc(ref)+'" data-title="'+esc(title)+'" data-path="'+esc(path)+'"><button type="button" data-act="star" data-star="'+esc(id)+'" title="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'">'+(on?'★':'☆')+(compact?'':on?' 已收藏':' 收藏')+'</button><button type="button" data-act="folders" title="收藏分组">收藏分组</button></span>'
+ }
+ function refresh(){
+  sync(state);
+  for(const pair of document.querySelectorAll('.favPair')){
+   const btn=pair.firstElementChild,on=!!state.entries[pair.dataset.ref],compact=btn.textContent.length===1;
+   btn.textContent=(on?'★':'☆')+(compact?'':on?' 已收藏':' 收藏');btn.title=on?'取消收藏':'收藏';btn.setAttribute('aria-pressed',on)
+  }
+  if(drawer.open)draw();
+  if(picker.open)groups()
+ }
+ function change(fn){
+  state=load();fn();
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{state=load();alert('收藏保存失败，请检查浏览器存储空间。')}
+  refresh()
+ }
+ function groupTitle(g,i){
+  return '<div class="favHead"><b>'+esc(g)+'</b><button data-priority="'+i+'" aria-pressed="'+(state.priority===g)+'">'+(state.priority===g?'★ 优先置入':'设为优先')+'</button><button data-rename="'+i+'">改名</button><button data-remove="'+i+'">删除</button></div>'
+ }
+ function draw(){
+  const q=el('savedSearch').value.trim().toLowerCase(),all=Object.keys(state.entries).reverse();
+  el('savedGroups').innerHTML=[...state.groups,null].map((g,i)=>{
+   const rows=all.filter(id=>(g===null?!state.entries[id].groups.length:state.entries[id].groups.includes(g))&&name(id).toLowerCase().includes(q));
+   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(id=>'<div class="favRow"><button data-read="'+esc(id)+'"><small>'+types[id.split(':')[0]]+'</small> '+esc(name(id))+'</button><button data-move="'+esc(id)+'">分组</button><button data-drop="'+esc(id)+'" title="取消收藏">★</button></div>').join('')||'<small>暂无条目</small>')+'</section>'
+  }).join('')+'<button id="addSavedGroup">＋ 新建收藏夹</button>'
+ }
+ function groups(){
+  el('folderList').innerHTML=state.groups.map((g,i)=>'<label><input type="checkbox" data-folder="'+i+'" '+(state.entries[target.ref]?.groups.includes(g)?'checked':'')+'> '+esc(g)+'</label>').join('')
+ }
+ function choose(t){
+  target=t;el('folderItem').textContent=t.title;el('folderName').value='';groups();picker.showModal()
+ }
+ function add(g){
+  const entry=state.entries[target.ref]??={name:target.title,path:target.path,groups:[]};
+  if(g&&!entry.groups.includes(g))entry.groups.push(g)
+ }
+ function create(value,assign){
+  const g=value?.trim();if(!g)return;
+  change(()=>{if(state.groups.includes(g)||g.length>30)return alert('名称重复或超过 30 字');state.groups.push(g);if(assign)add(g)})
+ }
+ el('newFolder').onsubmit=e=>{e.preventDefault();create(el('folderName').value,true);el('folderName').value=''};
+ picker.onchange=e=>{
+  const g=state.groups[e.target.dataset.folder];if(!g)return;
+  change(()=>{if(e.target.checked)add(g);else if(state.entries[target.ref])state.entries[target.ref].groups=state.entries[target.ref].groups.filter(x=>x!==g)})
+ };
+ document.addEventListener('click',e=>{
+  const pair=e.target.closest('.favPair');if(!pair)return;
+  e.stopPropagation();target={...pair.dataset};
+  if(e.target.closest('[data-act="folders"]'))return choose(target);
+  if(e.target.closest('[data-act="star"]')){
+   change(()=>{if(state.entries[target.ref])delete state.entries[target.ref];else add(state.priority)});
+   tell(state.entries[target.ref]?'已收藏至「'+(state.priority||'未分组')+'」':'已取消收藏')
+  }
+ },true);
+ open.onclick=async()=>{
+  state=load();draw();drawer.showModal();
+  await Promise.all([...new Set(Object.keys(state.entries).filter(id=>!state.entries[id].name&&!cache.has(id)).map(id=>id.split(':')[0]))].map(resolve));draw()
+ };
+ el('savedSearch').oninput=draw;
+ drawer.onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='addSavedGroup')return create(prompt('新收藏夹名称'),false);
+  if(d.move)return choose({ref:d.move,title:name(d.move),path:state.entries[d.move].path});
+  if(d.drop)return change(()=>delete state.entries[d.drop]);
+  if(d.read){
+   const id=d.read,entry=state.entries[id],type=id.split(':')[0];
+   preview.querySelector('b').textContent=name(id);const area=preview.querySelector('.favText');area.textContent='正在读取…';preview.showModal();
+   if(!cache.has(id))await resolve(type);
+   if(!preview.open||!state.entries[id])return;
+   area.textContent=cache.get(id)?.text||cache.get('page:'+entry.path)?.text||'未能读取原文，请用典籍启动器打开。';area.scrollTop=0;return
+  }
+  const i=d.priority??d.rename??d.remove;if(i==null)return;
+  const g=state.groups[i];
+  if(d.priority!=null)return change(()=>state.priority=state.priority===g?null:g);
+  const next=d.rename!=null?prompt('新的分组名',g)?.trim():null;
+  if(d.rename!=null&&!next||d.remove!=null&&!confirm('删除分组「'+g+'」？所有收藏都会保留。'))return;
+  change(()=>{
+   if(next&&(next.length>30||state.groups.includes(next)))return alert('名称重复或超过 30 字');
+   state.groups=state.groups.map(x=>x===g?next:x).filter(Boolean);
+   for(const entry of Object.values(state.entries))entry.groups=entry.groups.map(x=>x===g?next:x).filter(Boolean);
+   if(state.priority===g)state.priority=next
+  })
+ };
+ window.addEventListener('storage',e=>{if(e.key===key){state=load();refresh()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted){state=load();refresh()}});
+ return {buttons,remember,connect(fn){sync=fn;sync(state,true)}}
+})();

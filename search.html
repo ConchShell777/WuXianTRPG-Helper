@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRPG 典籍检索 · 秘典通览</title><link rel="icon" type="image/svg+xml" href="book.svg">
+<script>if(!matchMedia('(max-width:800px),(pointer:coarse) and (max-width:1100px)').matches){
+ const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap";document.head.append(fonts)
+}</script>
+<style>
+
+
+:root {
+  --ink:      #1a1510;
+  --parch:    #f5edd8;
+  --parch2:   #ede2c8;
+  --parch3:   #e3d5b5;
+  --gold:     #b8922a;
+  --gold2:    #d4a843;
+  --crimson:  #8b1a1a;
+  --crimson2: #c0392b;
+  --sepia:    #6b5a3e;
+  --sepia2:   #9a8060;
+  --sepia3:   #c4a97a;
+  --text:     #2d2318;
+  --text2:    #5a4a32;
+  --text3:    #8a7a60;
+  --border:   #c8b48a;
+  --border2:  #e0cfa0;
+  --shadow:   rgba(90,60,20,.18);
+  --hl-bg:    rgba(184,146,42,.22);
+  --hl-border:rgba(184,146,42,.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+  background: var(--parch2);
+  color: var(--text);
+  font-family: 'Noto Serif SC', serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* HEADER */
+header {
+  background: var(--ink);
+  background-image: linear-gradient(135deg, #1a1510 0%, #2d2015 50%, #1a1510 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 0 20px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold2);
+  letter-spacing: .15em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.logo span { color: var(--sepia3); font-weight: 400; font-size: .8em; }
+
+.search-wrap {
+  flex: 1;
+  max-width: 520px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon { position:absolute; left:11px; color:var(--sepia3); pointer-events:none; flex-shrink:0; }
+#searchInput {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(200,180,138,.3);
+  border-radius: 6px;
+  padding: 7px 36px 7px 34px;
+  font-size: .88rem;
+  color: var(--parch);
+  font-family: 'Noto Serif SC', serif;
+  outline: none;
+  transition: border-color .2s;
+}
+#searchInput::placeholder { color: rgba(196,169,122,.4); }
+#searchInput:focus { border-color: rgba(212,168,67,.55); }
+#searchInput:disabled { opacity: .5; }
+.clear-btn {
+  position:absolute; right:8px;
+  background:none; border:none;
+  color:var(--sepia3); cursor:pointer;
+  font-size:.95rem; opacity:.6; display:none; padding:2px 4px;
+}
+.clear-btn:hover { opacity:1; }
+
+.header-right { margin-left:auto; display:flex; align-items:center; gap:12px; flex-shrink:0; }
+#indexInfo { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--sepia3); white-space:nowrap; }
+.btn-load-idx {
+  padding:5px 13px; background:transparent; border:1px solid var(--gold);
+  border-radius:4px; color:var(--gold2); font-size:.72rem;
+  font-family:'Cinzel',serif; letter-spacing:.05em; cursor:pointer;
+  transition:background .15s; white-space:nowrap;
+}
+.btn-load-idx:hover { background:rgba(184,146,42,.12); }
+#fileInput { display:none; }
+@media(max-width:1100px){#indexInfo{display:none}.header-right{gap:5px}.btn-load-idx{padding:5px 8px}}
+
+/* BODY */
+.body { display:flex; flex:1; overflow:hidden; }
+
+/* RESIZE HANDLE */
+.rh {
+  width:5px; background:transparent; cursor:col-resize; flex-shrink:0;
+  transition:background .15s; z-index:10;
+  position: relative;
+}
+.rh:hover, .rh.dragging { background:rgba(184,146,42,.5); }
+body.resizing {
+  user-select: none;
+  cursor: col-resize;
+}
+
+/* LEFT PANEL */
+.panel-left {
+  width: 260px; 
+  min-width: 140px;
+  border-right: 1px solid var(--border);
+  display:flex; flex-direction:column;
+  background: linear-gradient(180deg,#f0e6cc,#ebe0be);
+  flex-shrink:0;
+  overflow: hidden;
+}
+.pl-head {
+  padding:10px 14px 9px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.pl-head h2 { font-family:'Cinzel',serif; font-size:.65rem; letter-spacing:.12em; color:var(--sepia); text-transform:uppercase; }
+.tree-actions { display:flex; gap:5px; }
+.tree-btn {
+  padding:2px 7px; border:1px solid var(--border); border-radius:3px;
+  background:transparent; color:var(--sepia); font-size:.65rem;
+  cursor:pointer; font-family:'Noto Sans SC',sans-serif; transition:background .1s;
+}
+.tree-btn:hover { background:var(--parch3); }
+.tree-wrap { flex:1; overflow-y:auto; padding:4px 0 12px; min-height: 80px; }
+.tree-wrap::-webkit-scrollbar{width:3px;}
+.tree-wrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* 收藏夹模块 */
+.favorites-wrap {
+  flex-shrink: 0;
+  max-height: 40%;
+  border-top: 1px solid var(--border);
+  background: rgba(235, 220, 190, 0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fav-head {
+  padding: 8px 12px 6px;
+  font-family: 'Cinzel', serif;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  color: var(--sepia);
+  background: rgba(200, 180, 138, 0.2);
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fav-head span:first-child::before { content: "⭐ "; font-size: .8rem; }
+.fav-clear {
+  background: none;
+  border: none;
+  font-size: .6rem;
+  color: var(--sepia2);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.fav-clear:hover { background: rgba(139,26,26,.1); color: var(--crimson); }
+#favList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 8px 12px;
+}
+#favList::-webkit-scrollbar { width: 3px; }
+#favList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.fav-group { margin-bottom: 12px; }
+.fav-group-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  color: var(--crimson);
+  background: rgba(139,26,26,.08);
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+.fav-items { list-style: none; margin-left: 6px; }
+.fav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 0;
+  border-bottom: 1px dotted var(--border2);
+  cursor: pointer;
+  font-size: .73rem;
+  transition: background .1s;
+}
+.fav-item:hover { background: rgba(184,146,42,.1); }
+.fav-item-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text2);
+}
+.fav-item-title:hover { color: var(--crimson); }
+.fav-del {
+  background: none;
+  border: none;
+  color: var(--sepia3);
+  font-size: .7rem;
+  cursor: pointer;
+  padding: 0 4px;
+  opacity: 0;
+  transition: opacity .1s;
+}
+.fav-item:hover .fav-del { opacity: 0.7; }
+.fav-del:hover { opacity: 1 !important; color: var(--crimson); }
+.empty-fav {
+  text-align: center;
+  font-size: .7rem;
+  color: var(--sepia2);
+  padding: 20px 8px;
+  font-style: italic;
+}
+
+/* MIDDLE PANEL */
+.panel-mid {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.mid-head {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border2);
+  background: rgba(240,230,200,.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink:0;
+}
+.mid-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem;
+  color: var(--sepia);
+}
+.sort-row { display: flex; gap: 5px; }
+.sort-btn {
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--sepia);
+  font-size: .62rem;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+}
+.sort-btn.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.results-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px 7px 14px;
+}
+.results-list::-webkit-scrollbar { width: 3px; }
+.results-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* RIGHT PANEL */
+.panel-right {
+  width: 38%;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #fffdf6;
+}
+.vw-head {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(240,230,200,.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink:0;
+}
+.vw-title {
+  flex: 1;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vw-cnt { font-family:'JetBrains Mono',monospace; font-size:.63rem; color:var(--sepia2); white-space:nowrap; }
+.vw-nav { display: flex; gap: 4px; }
+.vw-btn {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--sepia);
+  font-size: .65rem;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+.vw-btn:hover { background: var(--parch3); }
+.vw-btn.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.vw-btn.primary:hover { background: var(--crimson2); }
+.vw-btn.fav-btn { background: transparent; border-color: var(--gold); color: var(--gold); }
+.vw-btn.fav-btn.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.vw-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 36px;
+  position: relative;
+}
+.vw-body::-webkit-scrollbar { width: 4px; }
+.vw-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* 公共组件样式 */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--sepia2);
+}
+.state-box .si { font-size: 2.2rem; opacity: .35; }
+.state-box p { font-size: .78rem; line-height: 1.7; }
+
+.result-card {
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  margin-bottom: 5px;
+  background: rgba(255,250,240,.75);
+  cursor: pointer;
+  transition: all .12s;
+}
+.result-card:hover { border-color: var(--gold); background: rgba(255,252,244,.95); box-shadow: 0 2px 8px var(--shadow); }
+.result-card.active { border-color: var(--crimson); background: #fffaf4; }
+.rc-head { padding: 8px 11px 6px; display: flex; gap: 7px; align-items: flex-start; }
+.rc-icon { font-size: .8rem; opacity: .7; }
+.rc-body { flex: 1; min-width: 0; }
+.rc-title { font-size: .85rem; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+.rc-title mark { background: var(--hl-bg); color: var(--gold); padding: 0 1px; border-radius: 2px; }
+.rc-dir { font-family: monospace; font-size: .6rem; color: var(--sepia2); }
+.rc-snippet {
+  padding: 0 11px 8px;
+  font-size: .76rem;
+  color: var(--text2);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;          /* 标准属性，消除警告 */
+  overflow: hidden;
+}
+.rc-snippet mark { background: var(--hl-bg); border-bottom: 1px solid var(--hl-border); padding: 0 1px; }
+
+#viewerContent { font-family: 'Noto Serif SC', serif; font-size: .86rem; line-height: 1.9; color: var(--text); }
+#viewerContent table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+#viewerContent td, #viewerContent th { border: 1px solid var(--border); padding: 4px 9px; font-size: .79rem; }
+#viewerContent th { background: var(--parch3); }
+.hl-match { background: var(--hl-bg); border-bottom: 1.5px solid var(--hl-border); border-radius: 2px; padding: 0 1px; }
+.hl-match.hl-cur { background: rgba(184,146,42,.45); border-bottom-color: var(--gold); box-shadow: 0 0 0 1px rgba(184,146,42,.4); }
+.vw-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; color: var(--sepia2); text-align: center; }
+.deco { position: absolute; bottom: 18px; right: 18px; font-size: 2rem; opacity: .06; color: var(--gold); font-family: 'Cinzel', serif; pointer-events: none; }
+
+/* 树形目录样式 */
+.tn-row, .tn-entry { display: flex; align-items: center; }
+.tn-row { cursor: pointer; border-left: 2px solid transparent; padding-right: 8px; }
+.tn-row:hover { background: rgba(184,146,42,.07); }
+.tn-indent { display: flex; flex-shrink: 0; }
+.tn-guide { width: 16px; flex-shrink: 0; position: relative; }
+.tn-guide::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border); opacity: .5; }
+.tn-guide.last::after { content: ''; position: absolute; left: 7px; top: 50%; width: 8px; height: 1px; background: var(--border); opacity: .5; }
+.tn-toggle { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: .55rem; transition: transform .1s; }
+.tn-row.open > .tn-toggle { transform: rotate(90deg); }
+.tn-check { width: 11px; height: 11px; border: 1.5px solid var(--border); border-radius: 2px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; }
+.tn-row.chk > .tn-check { background: var(--gold); border-color: var(--gold); }
+.tn-row.half > .tn-check { background: rgba(184,146,42,.4); }
+.tn-icon { font-size: .72rem; margin-right: 3px; }
+.tn-label { font-size: .74rem; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-count { font-family: monospace; font-size: .58rem; color: var(--sepia2); margin-left: 4px; }
+.tn-children { display: none; margin-left: 16px; }
+.tn.open > .tn-children { display: block; }
+.tn-entry { cursor: pointer; padding-right: 8px; border-left: 2px solid transparent; }
+.tn-entry:hover { background: rgba(139,26,26,.06); }
+.tn-entry.active { background: rgba(139,26,26,.09); border-left-color: var(--crimson); }
+.tn-entry.active .tn-label { color: var(--crimson); font-weight: 500; }
+
+#treeWrap .tn-entry.matched .tn-label{background:#f6dc8e;color:#603b12;border-radius:3px}
+#treeWrap .tn-entry.ignored .tn-label{color:#898782;font-weight:400}
+.ignoreBtn,#ignoredBox button{flex:none;cursor:pointer;font:13px sans-serif;color:#75543c;background:#fff9eb;border:1px solid var(--border);padding:5px 8px;border-radius:5px}
+.ignoreBtn{min-width:70px}
+.result-card.pendingIgnore .rc-title{color:#878787;text-decoration:line-through}
+.result-card.pendingIgnore .rc-title mark{color:inherit;background:transparent}
+.ignoreBtn:hover,#ignoredBox button:hover{color:var(--crimson);border-color:var(--crimson)}
+#ignoredBox{flex:none;border-top:1px solid var(--border);font-size:13px;color:var(--sepia);background:#f6eddc}
+#ignoredBox summary{cursor:pointer;padding:9px 12px}
+
+#ignoredList{max-height:20vh;overflow:auto;padding:0 10px 6px}
+#ignoredList>div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:5px 0;border-top:1px solid var(--border2);overflow-wrap:anywhere}
+#ignoredBox{position:relative}
+#ignoredBox[open] summary{padding-right:84px;min-height:38px}
+#ignoredBox #clearIgnored{position:absolute;top:5px;right:7px;color:var(--crimson);margin:0}
+#ignoredBox:not([open]) #clearIgnored{display:none}
+@media(pointer:coarse){#ignoredBox[open] summary{min-height:48px}}
+#ignoredBox button:disabled{opacity:.5;cursor:default}
+#pL:has(#ignoredBox[open]) .favorites-wrap{max-height:19%}
+@media(pointer:coarse){.ignoreBtn,#ignoredBox button{min-height:38px}#ignoredBox summary{padding:12px;font-size:15px}}
+</style>
+<link rel="stylesheet" href="mobile.css"></head>
+<body>
+<div id="mobileLibrary">
+<section id="shelfPage"><small>无限 TRPG</small><h1>选择规则书</h1><div id="volumes"></div></section>
+<section id="morePage"><h1>更多</h1><label>阅读字号<select id="fontSize"><option value="15">小</option><option value="17">标准</option><option value="20">大</option><option value="23">特大</option></select></label><button id="manageBooks">管理与导入规则书</button><small>阅读进度和人物卡保存在当前浏览器中。请定期在人物卡页导出备份。</small></section></div>
+<div id="readerBar"><button id="backShelf">‹ 书架</button><strong id="readerName"></strong></div>
+
+<header>
+  <div class="logo">Codex <span>/ TRPG 典籍</span></div>
+  <div class="search-wrap">
+    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="searchInput" type="text" placeholder="搜索称号、流派、物品内容… (多个词必须同时包含)" oninput="onInput()" onkeydown="onKey(event)" disabled>
+    <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+  </div>
+  <div class="header-right">
+    <a class="btn-load-idx" href="atlas.html" style="text-decoration:none">物品图鉴</a><a class="btn-load-idx" href="enhancements.html" style="text-decoration:none">本源图鉴</a><a href="abilities.html" class="btn-load-idx" style="text-decoration:none">技法图鉴</a><a class="btn-load-idx" href="character.html" style="text-decoration:none">人物卡</a><span id="indexInfo">未加载索引</span>
+    <button class="btn-load-idx" onclick="document.getElementById('fileInput').click()">📂 加载索引</button>
+    <input type="file" id="fileInput" accept=".json" onchange="handleManualLoad(event)">
+  </div>
+</header>
+
+<div class="body">
+  <div class="panel-left" id="pL">
+    <div class="pl-head" style="flex-wrap:wrap;gap:5px"><strong id="bookName" style="width:100%;font-size:13px;color:var(--sepia);overflow-wrap:anywhere"></strong><h2>典籍目录</h2><button class="tree-btn" onclick="document.getElementById('bookPicker').showModal()">切换规则书</button><div class="tree-actions"><button class="tree-btn" onclick="checkAll()">全选</button><button class="tree-btn" onclick="uncheckAll()">清空</button></div></div>
+    <div class="tree-wrap" id="treeWrap"><div class="state-box"><div class="si">📜</div><p>加载索引后<br>目录显示于此</p></div></div>
+    <div class="favorites-wrap"><div class="fav-head"><span>收藏夹</span><button class="fav-clear" id="clearAllFav">✖ 清空</button></div><div id="favList" class="fav-list"><div class="empty-fav">⭐ 暂无收藏<br>点击右侧 ☆ 按钮添加</div></div></div>
+    <details id="ignoredBox"><summary>查看忽略条目（<span id="ignoreCount">0</span>）</summary>
+    <button id="clearIgnored" disabled>一键清空</button><div id="ignoredList"></div></details>
+  </div>
+  <div class="rh" id="rh1"></div>
+  <div class="panel-mid" id="pM">
+    <div class="mid-head"><span class="mid-label" id="midLabel">— 条目 —</span><div class="sort-row"><button class="sort-btn active" id="sRel" onclick="setSort('rel')">相关度</button><button class="sort-btn" id="sAlpha" onclick="setSort('alpha')">字母序</button></div></div>
+    <div class="results-list" id="resultsList"><div class="state-box"><div class="si">⚔️</div><p>等待索引加载<br>自动读取根目录下 index.json</p></div></div>
+  </div>
+  <div class="rh" id="rh2"></div>
+  <div class="panel-right" id="pR">
+    <div class="vw-head"><span class="vw-title" id="vwTitle">— 未选择条目 —</span><span class="vw-cnt" id="vwCnt"></span><div class="vw-nav"><button class="vw-btn" id="btnPrev" onclick="navHL(-1)" style="display:none">▲ 上一处</button><button class="vw-btn" id="btnNext" onclick="navHL(1)" style="display:none">▼ 下一处</button><button class="vw-btn fav-btn" id="favBtn" onclick="toggleFavoriteFromViewer()" style="display:none">☆ 收藏</button><button class="vw-btn primary" id="btnOpen" onclick="openCurrent()" style="display:none">↗ 原文</button></div></div>
+    <div class="vw-body" id="vwBody"><div class="vw-empty"><div class="ve-icon">📖</div><p>从目录或搜索结果<br>选择一个条目查看</p></div><div class="deco">❧</div></div>
+  </div>
+</div>
+
+<style>
+#bookPicker{margin:auto;padding:24px;width:min(390px,92vw);background:#faf4e5;color:#52371e;border:1px solid var(--gold);border-radius:10px}
+#bookPicker::backdrop{background:#24190988}
+#bookList{display:grid;gap:8px;margin:18px 0;max-height:48vh;overflow:auto}
+#bookPicker button{padding:9px;font-size:14px;text-align:left;overflow-wrap:anywhere}
+#bookList button:disabled{background:#eee0bc;color:#694610;cursor:default}
+#importBtn{width:100%;background:#694610;color:white;text-align:center!important}
+#bookStatus{font-size:12px;margin-top:10px}
+</style>
+<dialog id="bookPicker">
+<button class="tree-btn" style="float:right" onclick="this.closest('dialog').close()">关闭</button>
+<h3>切换规则书</h3><div id="bookList"></div>
+<input type="file" id="chmFile" accept=".chm" hidden>
+<button class="tree-btn" id="importBtn" onclick="document.getElementById('chmFile').click()">＋ 一键导入 CHM 规则书</button>
+<p id="bookStatus" role="status">请选择可信来源的文件。导入完成后自动切换，重复导入会打开已有版本。</p>
+</dialog>
+<script src="mobile.js"></script><script src="library.js"></script><style>
+.rule-term{cursor:help;text-decoration:underline dotted #967233;text-underline-offset:3px}
+.rule-term:hover,.rule-term:focus-visible{background:#ead9af;color:#62400a}
+.term-popup{margin:auto;width:min(420px,92vw);max-height:75vh;overflow:auto;padding:22px;background:#faf4e5;color:#52371e;border:1px solid var(--gold);border-radius:9px;line-height:1.75}
+.term-popup::backdrop{background:#271c1138}
+.term-popup form{float:right}
+.term-popup p{margin:14px 0}
+.term-popup a{font-size:13px;color:#815d24}
+</style><script src="terms.js"></script>
+<script>
+// ----------------------------- 全局状态 -----------------------------
+let INDEX = [], DIRS = {}, checkedDirs = new Set();
+let sortMode = 'rel', currentPath = null;
+let hlNodes = [], hlIdx = -1;
+let TREE_ROOT = null;
+let favoritesSet = new Set();
+let ignored=new Set(), treeEntries=[]
+const ignoredKey=()=> 'trpg.ignored.'+activeBook
+// 当前查询中刚忽略的结果保留原位，直到搜索词改变。
+const pendingIgnore=new Set()
+let resultQuery=''
+function loadIgnored(){
+  pendingIgnore.clear()
+  try{ignored=new Set(JSON.parse(localStorage.getItem(ignoredKey())||'[]'))}
+  catch{ignored=new Set()}
+  treeEntries=[...document.querySelectorAll('#treeWrap .tn-entry')]
+  renderIgnored()
+}
+function renderIgnored(){
+  const list=document.getElementById('ignoredList')
+  const frag=document.createDocumentFragment()
+  let count=0
+  for(const f of INDEX){
+    if(!ignored.has(f.path))continue
+    count++
+    const row=document.createElement('div'),title=document.createElement('span'),btn=document.createElement('button')
+    title.textContent=f.title||N(f.path)
+    title.title=f.dir
+    btn.textContent='取消忽略'
+    btn.onclick=()=>{ignored.delete(f.path);pendingIgnore.delete(f.path);updateIgnored()}
+    row.append(title,btn);frag.append(row)
+  }
+  list.replaceChildren(frag)
+  document.getElementById('ignoreCount').textContent=count
+  document.getElementById('clearIgnored').disabled=!count
+  if(!count)list.textContent='暂无忽略条目'
+}
+function updateIgnored(refresh=true){
+  localStorage.setItem(ignoredKey(),JSON.stringify([...ignored]))
+  renderIgnored()
+  if(refresh)doSearch()
+}
+function ignoreResult(event,button){
+  event.stopPropagation()
+  const path=button.dataset.path
+  const hide=!ignored.has(path)
+  for(const set of [ignored,pendingIgnore])hide?set.add(path):set.delete(path)
+  button.closest('.result-card').classList.toggle('pendingIgnore',hide)
+  button.textContent=hide?'取消忽略':'忽略'
+  for(const el of treeEntries){
+    if(el.dataset.path!==path)continue
+    el.classList.toggle('ignored',hide)
+    el.classList.toggle('matched',!hide&&!!resultQuery)
+  }
+  updateIgnored(false)
+}
+document.getElementById('clearIgnored').onclick=()=>{
+  if(confirm('确定清空本书的忽略列表？所有被忽略的条目将重新参与搜索。')){
+    pendingIgnore.clear()
+    ignored.clear()
+    updateIgnored()
+  }
+}
+
+
+// 收藏夹持久化
+function loadFavorites() { try { const stored = localStorage.getItem(favKey()); if (stored) favoritesSet = new Set(JSON.parse(stored)); else favoritesSet.clear(); } catch(e) { favoritesSet.clear(); } }
+function saveFavorites() { localStorage.setItem(favKey(), JSON.stringify(Array.from(favoritesSet))); }
+function toggleFavorite(path, title, dir) { favoritesSet.has(path) ? favoritesSet.delete(path) : favoritesSet.add(path); saveFavorites(); renderFavorites(); updateFavButtonState(); }
+function toggleFavoriteFromViewer() { if (currentPath) { const entry = INDEX.find(f => f.path === currentPath); if (entry) toggleFavorite(currentPath, entry.title, entry.dir); } }
+function updateFavButtonState() { const btn = document.getElementById('favBtn'); if (!currentPath) { btn.style.display = 'none'; return; } btn.style.display = ''; const isFav = favoritesSet.has(currentPath); btn.innerHTML = isFav ? '★ 已收藏' : '☆ 收藏'; btn.classList.toggle('active', isFav); }
+function clearAllFavorites() { if (confirm('清空所有收藏？')) { favoritesSet.clear(); saveFavorites(); renderFavorites(); updateFavButtonState(); } }
+function renderFavorites() {
+  const count=document.getElementById('favoriteCount')
+  if(count)count.textContent=INDEX.filter(f=>favoritesSet.has(f.path)).length
+  const container = document.getElementById('favList'); if (!container) return;
+  if (favoritesSet.size === 0) { container.innerHTML = '<div class="empty-fav">⭐ 暂无收藏<br>点击右侧 ☆ 按钮添加</div>'; return; }
+  const valid = []; favoritesSet.forEach(p => { const e = INDEX.find(f => f.path === p); if (e) valid.push({ path: p, title: e.title || N(p), dir: e.dir }); else favoritesSet.delete(p); });
+  if (valid.length !== favoritesSet.size) saveFavorites();
+  if (!valid.length) { container.innerHTML = '<div class="empty-fav">⭐ 暂无收藏</div>'; return; }
+  const groups = new Map();
+  valid.forEach(item => { const d = item.dir || '根目录'; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(item); });
+  for (let arr of groups.values()) arr.sort((a,b) => a.title.localeCompare(b.title, 'zh'));
+  let html = '';
+  [...groups.keys()].sort().forEach(dir => {
+    html += `<div class="fav-group"><div class="fav-group-title">📁 ${E(dir)}</div><ul class="fav-items">`;
+    groups.get(dir).forEach(item => { html += `<li class="fav-item" data-path="${A(item.path)}"><span class="fav-item-title">${E(item.title)}</span><button class="fav-del" data-path="${A(item.path)}">✕</button></li>`; });
+    html += `</ul></div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.fav-item').forEach(li => {
+    const p = li.getAttribute('data-path');
+    li.addEventListener('click', (e) => { if (e.target.classList.contains('fav-del')) { e.stopPropagation(); if (p) { favoritesSet.delete(p); saveFavorites(); renderFavorites(); if (currentPath === p) updateFavButtonState(); } } else if (p) viewFile(p); });
+  });
+}
+
+// ----------------------------- 面板宽度拖拽 (平滑+灵活限制) -----------------------------
+function initResize(handleId, targetPanelId, direction, minWidth = 140, maxWidth = 600) {
+  const handle = document.getElementById(handleId);
+  const target = document.getElementById(targetPanelId);
+  if (!handle || !target) return;
+  handle.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = target.offsetWidth;
+    document.body.classList.add('resizing');
+    const onMouseMove = (moveEvent) => {
+      moveEvent.preventDefault();
+      let delta = (direction === 'left') ? (moveEvent.clientX - startX) : (startX - moveEvent.clientX);
+      let newWidth = startWidth + delta;
+      const maxPossible = window.innerWidth - 300;
+      const finalMax = Math.min(maxWidth, maxPossible);
+      newWidth = Math.min(finalMax, Math.max(minWidth, newWidth));
+      target.style.width = newWidth + 'px';
+    };
+    const onMouseUp = () => {
+      document.body.classList.remove('resizing');
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    };
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+  });
+}
+function fixPanelInitWidth() {
+  const rightPanel = document.getElementById('pR');
+  if (rightPanel && rightPanel.style.width === '' && rightPanel.offsetWidth > 0) {
+    rightPanel.style.width = rightPanel.offsetWidth + 'px';
+  }
+}
+window.addEventListener('load', () => { fixPanelInitWidth(); });
+initResize('rh1', 'pL', 'left', 140, 500);
+initResize('rh2', 'pR', 'right', 220, 900);
+
+// ----------------------------- 索引加载 (自动+手动，优先fetch，支持nwjs) -----------------------------
+function initIndexFromData(data) {
+  let filesArr = Array.isArray(data) ? data : (data.files || []);
+  if (!filesArr.length) throw new Error('索引文件无有效条目');
+  INDEX = filesArr;
+  DIRS = Object.create(null);
+  INDEX.forEach(f => { if (!DIRS[f.dir]) DIRS[f.dir] = []; DIRS[f.dir].push(f); });
+  checkedDirs = new Set(Object.keys(DIRS));
+  buildAndRenderTree();
+  loadIgnored();
+  document.getElementById('searchInput').disabled = false;
+  document.getElementById('indexInfo').textContent = `${INDEX.length} 条 已加载`;
+  loadFavorites();
+  renderFavorites();
+  doSearch();resumeReading();
+}
+function showLoadError() {
+  document.getElementById('indexInfo').textContent = '未找到 index.json';
+  document.getElementById('treeWrap').innerHTML = `<div class="state-box"><div class="si">⚠️</div><p>根目录下未找到 index.json<br>请使用「加载索引」手动导入</p></div>`;
+  document.getElementById('searchInput').disabled = true;
+  document.getElementById('resultsList').innerHTML = `<div class="state-box"><div class="si">📂</div><p>尚未加载典籍索引<br>点击上方按钮导入 index.json</p></div>`;
+}
+function autoLoadIndex() {
+  // 方法1: fetch
+  fetch('./index.json')
+    .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+    .then(data => { initIndexFromData(data); })
+    .catch(err => {
+      console.warn('fetch 失败，尝试 nwjs fs:', err);
+      // 方法2: nwjs 环境
+      if (typeof window !== 'undefined' && window.require) {
+        try {
+          const fs = window.require('fs');
+          const path = window.require('path');
+          const indexPath = path.join(process.cwd(), 'index.json');
+          fs.readFile(indexPath, 'utf8', (err2, content) => {
+            if (err2) throw err2;
+            const data = JSON.parse(content);
+            initIndexFromData(data);
+          });
+        } catch (e) {
+          console.error('nwjs fs 读取失败', e);
+          showLoadError();
+        }
+      } else {
+        showLoadError();
+      }
+    });
+}
+function handleManualLoad(evt) {
+  const file = evt.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      initIndexFromData(data);
+      evt.target.value = '';
+    } catch(err) { alert('解析失败：' + err.message); }
+  };
+  r.readAsText(file, 'utf-8');
+}
+
+// ----------------------------- 树形渲染 (完整) -----------------------------
+function buildTreeFromDirs() {
+  const root = { name: '', fullPath: '', children: Object.create(null), files: [] };
+  Object.keys(DIRS).sort().forEach(dirPath => {
+    const parts = dirPath === '（根目录）' ? ['（根目录）'] : dirPath.split('/');
+    let node = root, acc = '';
+    parts.forEach(part => { acc = acc ? acc + '/' + part : part; if (!node.children[part]) node.children[part] = { name: part, fullPath: acc, children: Object.create(null), files: [] }; node = node.children[part]; });
+    DIRS[dirPath].forEach(f => node.files.push(f));
+  });
+  return root;
+}
+const tick = `<svg width="8" height="8" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+function buildAndRenderTree() {
+  TREE_ROOT = buildTreeFromDirs();
+  document.getElementById('treeWrap').innerHTML = renderTreeNode(TREE_ROOT, 0, true);
+}
+function renderTreeNode(node, depth, isRoot) {
+  if (isRoot) return Object.values(node.children).map(c => renderTreeNode(c, depth, false)).join('');
+  const hasChildren = Object.keys(node.children).length > 0;
+  const totalFiles = countFiles(node);
+  const id = 'tn_' + X(node.fullPath);
+  const allDirs = getAllDirs(node);
+  const checked = allDirs.filter(d => checkedDirs.has(d)).length;
+  const chkClass = checked === 0 ? '' : checked === allDirs.length ? 'chk' : 'half';
+  let indent = ''; for (let i=0;i<depth;i++) indent += `<span class="tn-guide"></span>`;
+  const toggle = (hasChildren || node.files.length) ? `<span class="tn-toggle">▶</span>` : `<span class="tn-toggle leaf">·</span>`;
+  let html = `<div class="tn" id="${id}"><div class="tn-row ${chkClass}" onclick="tnRowClick('${A(node.fullPath)}',event)"><span class="tn-indent">${indent}</span>${toggle}<span class="tn-check">${chkClass==='chk'?tick:chkClass==='half'?'<span style="width:6px;height:1.5px;background:var(--gold);display:block"></span>':''}</span><span class="tn-icon">📁</span><span class="tn-label">${E(node.name)}</span><span class="tn-count">${totalFiles}</span></div><div class="tn-children">`;
+  Object.values(node.children).forEach(c => { html += renderTreeNode(c, depth+1, false); });
+  if (node.files.length) {
+    node.files.forEach(f => {
+      let ind = ''; for(let i=0;i<=depth;i++) ind += `<span class="tn-guide"></span>`;
+      html += `<div class="tn-entry" data-path="${E(f.path)}" id="ei${X(f.path)}" onclick="viewFile('${A(f.path)}')"><span class="tn-indent">${ind}<span class="tn-guide last"></span></span><span class="tn-toggle leaf" style="opacity:.2">◈</span><span class="tn-check" style="visibility:hidden"></span><span class="tn-icon">📄</span><span class="tn-label">${E(f.title||N(f.path))}</span></div>`;
+    });
+  }
+  html += `</div></div>`;
+  return html;
+}
+function countFiles(node) { let c = node.files.length; Object.values(node.children).forEach(ch => c += countFiles(ch)); return c; }
+function getAllDirs(node) { let dirs = []; if (DIRS[node.fullPath]) dirs.push(node.fullPath); Object.values(node.children).forEach(ch => dirs = dirs.concat(getAllDirs(ch))); return dirs; }
+function tnRowClick(fullPath, evt) {
+  if (evt.target.closest('.tn-check')) {
+    const node = findTreeNode(TREE_ROOT, fullPath);
+    const all = getAllDirs(node);
+    const allChecked = all.every(d => checkedDirs.has(d));
+    all.forEach(d => allChecked ? checkedDirs.delete(d) : checkedDirs.add(d));
+    refreshCheckStates();
+    doSearch();
+  } else {
+    const el = document.getElementById('tn_'+X(fullPath));
+    el.classList.toggle('open');
+    el.querySelector(':scope > .tn-row').classList.toggle('open');
+  }
+}
+function findTreeNode(root, fp) { if (root.fullPath === fp) return root; for (let c of Object.values(root.children)) { const f = findTreeNode(c, fp); if (f) return f; } return null; }
+function refreshCheckStates() {
+  document.querySelectorAll('.tn-row').forEach(row => {
+    const tn = row.closest('.tn'); if (!tn) return;
+    const fp = decodeXId(tn.id.slice(3)); if (!fp) return;
+    const node = findTreeNode(TREE_ROOT, fp); if (!node) return;
+    const all = getAllDirs(node); if (!all.length) return;
+    const checked = all.filter(d => checkedDirs.has(d)).length;
+    row.classList.remove('chk', 'half');
+    const chkSpan = row.querySelector('.tn-check');
+    if (checked === all.length) { row.classList.add('chk'); chkSpan.innerHTML = tick; }
+    else if (checked > 0) { row.classList.add('half'); chkSpan.innerHTML = '<span style="width:6px;height:1.5px;background:var(--gold);display:block"></span>'; }
+    else chkSpan.innerHTML = '';
+  });
+}
+const _xCache = {};
+function decodeXId(xid) { if (_xCache[xid]) return _xCache[xid]; function walk(n) { _xCache[X(n.fullPath)] = n.fullPath; Object.values(n.children).forEach(walk); } if (TREE_ROOT) walk(TREE_ROOT); return _xCache[xid] || null; }
+function checkAll() { checkedDirs = new Set(Object.keys(DIRS)); refreshCheckStates(); doSearch(); }
+function uncheckAll() { checkedDirs.clear(); refreshCheckStates(); doSearch(); }
+
+// 搜索 AND 逻辑
+function pool() { return INDEX.filter(f => checkedDirs.has(f.dir)); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const kws = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  if(resultQuery!==q){pendingIgnore.clear();resultQuery=q}
+  let filtered = pool().filter(f=>!ignored.has(f.path)||pendingIgnore.has(f.path));
+  if (kws.length) filtered = filtered.filter(f => { const tl = (f.title||'').toLowerCase(), pl = (f.path||'').toLowerCase(), cl = (f.content||'').toLowerCase(); return kws.every(k => tl.includes(k) || pl.includes(k) || cl.includes(k)); });
+  const hits=new Set(kws.length?filtered.map(f=>f.path):[])
+  for(const el of treeEntries){
+    const path=el.dataset.path
+    el.classList.toggle('ignored',ignored.has(path))
+    el.classList.toggle('matched',hits.has(path)&&!ignored.has(path))
+  }
+  const scored = filtered.map(f => {
+    let score = 0; const tl = (f.title||'').toLowerCase(), cl = (f.content||'').toLowerCase();
+    for (let k of kws) { if (tl.includes(k)) score += 10; if (cl.includes(k)) score += (cl.split(k).length-1)*0.6; }
+    let snippet = '';
+    if (f.content && kws.length) { let best = -1; for(let k of kws) { let idx = cl.indexOf(k); if(idx>=0 && (best<0 || idx<best)) best=idx; } if(best>=0) snippet = (best>50?'…':'') + f.content.slice(Math.max(0,best-50), Math.min(f.content.length,best+160)) + (best+160<f.content.length?'…':''); }
+    return { score, f, snippet };
+  });
+  if (sortMode === 'rel') scored.sort((a,b)=>b.score - a.score);
+  else scored.sort((a,b)=>(a.f.title||'').localeCompare(b.f.title||'', 'zh'));
+  const listDiv = document.getElementById('resultsList');
+  const total = scored.length;
+  document.getElementById('midLabel').textContent = kws.length ? `${total} 个条目 (同时包含 ${kws.map(s=>'“'+s+'”').join('、')})` : `${total} 个条目`;
+  if (!total) { listDiv.innerHTML = `<div class="state-box"><div class="si">🔍</div><p>未找到同时包含所有关键词的条目</p></div>`; return; }
+  listDiv.innerHTML = scored.slice(0,400).map(r => card(r.f, kws, r.snippet)).join('');
+}
+function card(f, kws, snippet) {
+  const title = kws.length ? hlText(E(f.title||N(f.path)),kws) : E(f.title||N(f.path));
+  const snip = snippet && kws.length ? hlText(E(snippet),kws) : '';
+  return `<div class="result-card${pendingIgnore.has(f.path)?' pendingIgnore':''}${currentPath===f.path?' active':''}" id="rc${X(f.path)}" onclick="viewFile('${A(f.path)}')"><div class="rc-head"><span class="rc-icon">📄</span><div class="rc-body"><div class="rc-title">${title}</div><div class="rc-dir">📁 ${E(f.dir)}</div></div><button class="ignoreBtn" data-path="${E(f.path)}" onclick="ignoreResult(event,this)">${pendingIgnore.has(f.path)?'取消忽略':'忽略'}</button></div>${snip?`<div class="rc-snippet">${snip}</div>`:''}</div>`;
+}
+function setSort(m) { sortMode=m; document.getElementById('sRel').classList.toggle('active',m==='rel'); document.getElementById('sAlpha').classList.toggle('active',m==='alpha'); doSearch(); }
+function onInput() { const val = document.getElementById('searchInput').value; document.getElementById('clearBtn').style.display = val?'block':'none'; doSearch(); }
+function clearSearch() { document.getElementById('searchInput').value = ''; document.getElementById('clearBtn').style.display = 'none'; doSearch(); }
+function onKey(e) { if (e.key === 'Escape') clearSearch(); }
+
+// 查看文件 (fetch + 高亮 + 编码嗅探)
+function viewFile(path,y=null) {
+  const entry = INDEX.find(f=>f.path===path); if(!entry) return;
+  if(readyBook){loadedPath='';if(y===null)closePane()}
+  currentPath = path;
+  document.querySelectorAll('.result-card.active,.tn-entry.active').forEach(el=>el.classList.remove('active'));
+  const rc=document.getElementById('rc'+X(path)); if(rc){rc.classList.add('active');rc.scrollIntoView({block:'nearest'});}
+  const ei=document.getElementById('ei'+X(path)); if(ei){ei.classList.add('active');ei.scrollIntoView({block:'nearest'});}
+  document.getElementById('vwTitle').textContent = entry.title || N(path);
+  document.getElementById('btnOpen').style.display = '';
+  updateFavButtonState();
+  const bodyDiv = document.getElementById('vwBody');
+  const q = document.getElementById('searchInput').value.trim();
+  const kws = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  bodyDiv.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--sepia2);font-size:.8rem;gap:8px"><span style="animation:spin 1s linear infinite;display:inline-block">⟳</span> 加载典籍原文…</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+  hlNodes=[]; hlIdx=-1; updateNav();
+  fetch(path).then(r=>{ if(!r.ok) throw r.status; return r.arrayBuffer(); }).then(buf=>{
+    const enc = sniffEncoding(buf);
+    const html = new TextDecoder(enc).decode(buf);
+    const doc = new DOMParser().parseFromString(html,'text/html');
+        if(currentPath!==path) return;
+    doc.querySelectorAll('script,iframe,object,embed,form,style,link,base,svg,math,meta').forEach(el=>el.remove());
+    doc.body.querySelectorAll('*').forEach(el=>{
+      for(const a of [...el.attributes]){
+        if(!['style','align','color','size','face','width','height','colspan','rowspan','alt','border','bgcolor'].includes(a.name)
+           && !(a.name==='src' && el.tagName==='IMG' && /^[^:/\\]+(?:\/[^:/\\]+)*$/i.test(a.value))) el.removeAttribute(a.name);
+      }
+    });
+    const base = path.includes('/') ? path.slice(0,path.lastIndexOf('/')+1) : '';
+    doc.querySelectorAll('[src]').forEach(el=>{ const s=el.getAttribute('src'); if(s&&!s.startsWith('http')&&!s.startsWith('data:')&&!s.startsWith('//')) el.setAttribute('src',base+s); });
+    bodyDiv.innerHTML = `<div id="viewerContent">${doc.body?doc.body.innerHTML:html}</div><div class="deco">❧</div>`;
+    if(activeBook==='rm31') linkRuleTerms(document.getElementById('viewerContent'),INDEX);
+    injectHL(document.getElementById('viewerContent'),kws);
+    updateNav(); if(hlNodes.length){hlIdx=0;activateHL();}finishReading(path,y);
+  }).catch(err=>{
+    if(currentPath!==path)return;
+    const fb = entry.content || '（原文无法加载，仅索引摘要）';
+    bodyDiv.innerHTML = `<div id="viewerContent"><p style="color:var(--sepia2);font-size:.72rem;margin-bottom:12px;padding:7px 10px;background:rgba(184,146,42,.07);border-radius:4px;border-left:3px solid var(--gold)">⚠ 无法加载原文（${err}），显示索引摘要</p><p>${kws.length?hlText(E(fb),kws):E(fb)}</p></div><div class="deco">❧</div>`;
+    if(activeBook==='rm31') linkRuleTerms(document.getElementById('viewerContent'),INDEX);
+    injectHL(document.getElementById('viewerContent'),kws);
+    updateNav(); if(hlNodes.length){hlIdx=0;activateHL();}finishReading(path,y);
+  });
+}
+function injectHL(root,kws) { if(!kws.length) return; const pattern = new RegExp('('+kws.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'); const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n){ const p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT; const tag=p.tagName.toLowerCase(); if(['script','style'].includes(tag)||p.classList.contains('hl-match')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; } }); const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode); nodes.forEach(node=>{ const txt=node.nodeValue; if(!pattern.test(txt)) return; pattern.lastIndex=0; const frag=document.createDocumentFragment(); let last=0,m; while((m=pattern.exec(txt))!==null){ if(m.index>last) frag.appendChild(document.createTextNode(txt.slice(last,m.index))); const sp=document.createElement('span'); sp.className='hl-match'; sp.textContent=m[0]; frag.appendChild(sp); hlNodes.push(sp); last=m.index+m[0].length; } if(last<txt.length) frag.appendChild(document.createTextNode(txt.slice(last))); node.parentNode.replaceChild(frag,node); }); }
+function updateNav(){ const cnt=document.getElementById('vwCnt'); const prev=document.getElementById('btnPrev'); const next=document.getElementById('btnNext'); if(!hlNodes.length){cnt.textContent='';prev.style.display='none';next.style.display='none';} else{cnt.textContent=`${hlIdx+1}/${hlNodes.length}`;prev.style.display='';next.style.display='';} }
+function activateHL(){ hlNodes.forEach((n,i)=>n.classList.toggle('hl-cur',i===hlIdx)); if(hlNodes[hlIdx]) hlNodes[hlIdx].scrollIntoView({behavior:readyBook?'instant':'smooth',block:'center'}); updateNav(); }
+function navHL(d){ if(!hlNodes.length) return; hlIdx=(hlIdx+d+hlNodes.length)%hlNodes.length; activateHL(); }
+function openCurrent(){ if(currentPath) window.open(currentPath,'_blank'); }
+function sniffEncoding(buf) { const bytes=new Uint8Array(buf); if(bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF) return 'utf-8'; if(bytes[0]===0xFF&&bytes[1]===0xFE) return 'utf-16le'; if(bytes[0]===0xFE&&bytes[1]===0xFF) return 'utf-16be'; const head=new TextDecoder('ascii',{fatal:false}).decode(bytes.slice(0,2048)); const m1=head.match(/charset\s*=\s*["']?\s*([\w-]+)/i); if(m1){ const cs=m1[1].toLowerCase(); if(cs.includes('utf-8')) return 'utf-8'; if(cs.includes('gbk')||cs.includes('gb2312')) return 'gb18030'; if(cs.includes('big5')) return 'big5'; return cs; } let gbkScore=0,utf8Score=0; for(let i=0;i<Math.min(bytes.length,4096);i++){ const b=bytes[i]; if(b>=0x81&&b<=0xFE){ const next=bytes[i+1]; if(next!==undefined&&((next>=0x40&&next<=0x7E)||(next>=0x80&&next<=0xFE))){ gbkScore++; i++; } } if((b&0xE0)===0xC0){ const n=bytes[i+1]; if(n!==undefined&&(n&0xC0)===0x80){ utf8Score++; i++; } } if((b&0xF0)===0xE0){ const n1=bytes[i+1],n2=bytes[i+2]; if(n1!==undefined&&n2!==undefined&&(n1&0xC0)===0x80&&(n2&0xC0)===0x80){ utf8Score+=2; i+=2; } } } return utf8Score>=gbkScore?'utf-8':'gbk'; }
+function hlText(text,kws){ if(!kws.length) return text; const re=new RegExp('('+kws.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'); return text.replace(re,'<mark>$1</mark>'); }
+function N(p){ return p?p.split(/[/\\]/).pop():''; }
+function X(s){ return String(s).replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g,'_'); }
+function A(s){ return E(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function E(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+document.getElementById('clearAllFav')?.addEventListener('click', clearAllFavorites);
+loadFavorites();
+startLibrary();
+</script>
+</body>
+</html>
+
+
+
+
+

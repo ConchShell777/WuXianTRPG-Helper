@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../"><title>本源图鉴 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="book.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#362e26;background:#f5efe3;font:15px/1.65 "Microsoft Yahei",sans-serif}main{max-width:1180px;margin:auto;padding:24px}h1{font:700 28px serif;margin:0 0 20px}small,summary,p{color:#776651;font-size:13px}h1 small{letter-spacing:1px}section{display:grid;grid-template-columns:252px 1fr;gap:20px}aside,article{padding:18px;border:1px solid #ded2bb;background:#fffaf0;border-radius:9px;min-width:0}aside{align-self:start;position:sticky;top:12px;max-height:96vh;overflow:auto}label,summary,button{cursor:pointer}button,input,select{color:inherit;background:transparent;border:1px solid #d7c7ac;font:inherit;padding:6px;border-radius:5px}button:hover,a{color:#85391f}button[aria-pressed=true]{background:#833e26;color:white;border-color:#833e26}#attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;grid-auto-flow:column;grid-template-rows:repeat(3,1fr);margin:10px 0}select,#q{width:100%;margin:4px 0}nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}#count{margin-left:auto}#list{display:grid;gap:10px}h2{font:700 20px/1.5 serif;margin:0 0 4px}p{margin:5px 0}.hint{display:block;color:#863b26;background:#f6e6d6;padding:4px 8px;margin-bottom:8px}.branch{color:#35655d;font-size:14px}article a{float:right;font-size:13px}summary{border-top:1px solid #e1d7c5;padding-top:6px;margin-top:10px}#more{margin-top:12px;width:100%}article{overflow-wrap:anywhere}#results{min-width:0}
+@media(max-width:700px){section{display:block}aside{position:static;margin-bottom:12px;max-height:none}main{padding:12px}article{padding:12px}}
+.effect{--fg:#695221;--bg:#f4ead0}.guard{--fg:#33547a;--bg:#e1ebf5}.attack{--fg:#893c23;--bg:#f9e4d7}.heal{--fg:#285c46;--bg:#e0eee0}.move{--fg:#17605e;--bg:#dceeed}.sense{--fg:#57538b;--bg:#e9e8f6}.other{--fg:#724072;--bg:#f3e4f1}.cost{--fg:#8c2e39;--bg:#f9e1e2}
+.pill{padding:3px 7px;line-height:1.5;background:var(--bg);color:var(--fg);font-size:13px;border:1px solid transparent;margin:2px 4px 2px 0;overflow-wrap:anywhere}
+.pill:hover,.pill[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:white}
+.terms{max-height:185px;overflow:auto;margin-top:6px;scrollbar-width:thin}
+.terms small{font-size:11px;color:inherit;opacity:.84}
+.filter{width:100%;font-size:13px}.caption{font-weight:bold;color:#493521;font-size:15px}
+.synopsis{color:#392d23;line-height:1.8;font-size:15px;margin:10px 0}
+.warning{color:#8c2e39;font-size:13px}.warning b{padding-right:6px}
+#active{margin:6px 0}#active button{font-size:13px;margin:2px}
+.searchbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.searchbar #q{flex:1;min-width:145px}
+.searchbar label{font-size:13px;color:#67523e}
+.legend{padding:4px 0}aside summary{font-weight:bold}#clear{width:100%}
+#ranks,#extraRanks{display:flex;gap:5px;flex-wrap:wrap}#ranks button,#extraRanks button{flex:1;min-width:35px}#extraRanks{margin:8px 0}.stage{border-left:3px solid #ccba98;padding-left:12px;margin:14px 0}.stage.hit{border-color:#327665}.stage strong{color:#844426}.stage .synopsis{margin:4px 0}.stage small{margin-left:8px}
+body{background:#f3ecdc}header{background:#30261e;box-shadow:inset 0 -2px #bd9851;color:#fdf3db;display:flex;align-items:center;padding:0 22px;font:14px/1.6 "Microsoft Yahei",sans-serif}
+header a,header strong{color:inherit;text-decoration:none;padding:17px 14px}header strong,header a:hover{color:#ffe3a6;box-shadow:inset 0 -3px #edbf6b;background:#fff1}header b{color:#e0c695;letter-spacing:3px;font-size:18px;margin-right:36px}header small{margin-left:auto;color:#e0c695}
+main{max-width:1280px}section{grid-template-columns:276px minmax(0,1fr)}#cats{margin:0 0 10px}#cats button{padding:5px 16px}
+#filters{display:none}
+dialog{width:min(900px,94vw);padding:0;border:1px solid #c7af88;border-radius:10px;background:#fffaf0;color:inherit}dialog::backdrop{background:#20170eb0}
+dialog form{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid #dfd4bd;gap:10px}dialog form button{flex:none}#bookText{padding:12px 24px;max-height:73dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.9}#bookText mark{background:#f5e6c5;color:inherit}body:has(dialog[open]){overflow:hidden}
+.source{float:right;margin-left:6px;font-size:12px;color:#85442a;padding:2px 6px}.stage{display:flow-root}
+@media(max-width:760px){header{padding:0;justify-content:space-evenly}header b,header small{display:none}header a,header strong{padding:13px 4px;font-size:13px}section{display:block}main{padding:12px}aside{position:static;max-height:62dvh;overflow:auto;margin-bottom:12px}#filters{display:block;width:100%;margin-bottom:10px}#filters[aria-expanded=false]+section aside{display:none}#cats button{font-size:13px;padding:5px 7px}#cats{gap:4px}#count{font-size:12px}article{padding:12px}#bookText{padding:12px}}
+
+body{font:14px/1.6 "Microsoft Yahei",sans-serif;color:#3c3026}
+.brand,.bar b,h2,#sourceTitle{font-family:Georgia,"Songti SC",SimSun,serif}
+.brand{display:flex;align-items:center;gap:6px;color:#eed39a;font-weight:bold;font-size:20px;letter-spacing:2px;margin-right:36px}
+.toolbar,.bar{display:flex;align-items:center;gap:6px;background:#fbf5e7;border-bottom:1px solid #dfd4bd;padding:12px 18px}
+.toolbar{justify-content:space-between}#cats{margin:0}#cats button{border:none;font-weight:bold;padding:7px 14px}
+.searchbar{width:42%;background:#fffdf6;border:1px solid #ccb891;border-radius:7px;padding:2px 8px}
+#q{border:none;margin:0}select,input.filter{background:#fffdf6}
+.bar{background:#f8f0df;padding:10px 14px}.bar b,#sourceTitle{font-size:17px;margin-right:auto;overflow-wrap:anywhere}
+.bar button{width:auto!important;flex:none;border:0;color:#863925}button:hover{background-color:#b98a3020}
+button[aria-pressed=true]{background:#863925;color:white}
+#reading,#results,#scroller,aside,#pane{min-height:0;min-width:0}
+#reading{display:flex;flex-direction:column;height:100%}
+#bookText{flex:1;min-height:0;font-size:16px;padding:22px clamp(16px,2vw,38px) 32px}
+#facets,#scroller,#bookText{scrollbar-width:thin;scrollbar-color:#c8b89a transparent}
+#facets{padding:14px}#facets>div{margin:9px 0}
+#active:empty{display:none}#active{margin:0;padding:6px 12px;background:#f8f0df;max-height:20vh;overflow:auto}
+#list{display:block}#list>p{padding:16px}article{padding:13px 16px;border:0;border-bottom:1px solid #dfd4bd;border-radius:0;cursor:pointer;background:#fcf8ee}
+article:hover{background:#f6eedb}article.selected{box-shadow:inset 4px 0 #863925;background:#f3e7cf}
+h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsis{font-size:14px;line-height:1.7}.pill{font-size:12px}
+.grip{cursor:col-resize;background:#efe5ce;border-inline:1px solid #dfd4bd;touch-action:none}.grip:hover{background:#ceac72}
+@media(min-width:1051px){
+ body{height:100dvh;display:flex;flex-direction:column}main{flex:1;min-height:0;max-width:none;padding:0;margin:0}
+ section{height:100%;grid-template-columns:clamp(216px,var(--left,22%),32%) 6px minmax(0,1fr) 6px clamp(300px,var(--right,43%),calc(100% - clamp(216px,var(--left,22%),32%) - 330px));gap:0}
+ aside,#results{display:flex;flex-direction:column}aside{position:static;align-self:stretch;max-height:none;padding:0;border:0;border-radius:0;background:#f4eddd}
+ #facets,#scroller{flex:1;overflow:auto}#results{background:#fcf8ee}#pane{background:#fffaf0}
+ #bookText{max-height:none}#close{display:none}
+}
+@media(max-width:1050px){
+ .brand,#pane,.grip{display:none}header{padding:0 8px}header a,header strong{padding:12px 6px}
+ section{grid-template-columns:240px minmax(0,1fr);gap:8px}aside{padding:0}main{padding:8px}
+ .toolbar{flex-wrap:wrap;padding:8px}.searchbar{width:100%}#cats{width:100%}#cats button{font-size:13px;padding:6px 8px}#reading{height:82dvh}
+}
+.resultBar{min-height:52px;flex:none}.resultBar #count{margin:0;color:#863925;font-size:16px;font-weight:bold;font-variant-numeric:tabular-nums}
+
+.choices{border:0;margin:10px 0 12px;padding:0;min-width:0}
+.choices legend{font-weight:bold;padding:0;margin-bottom:5px}
+.choices>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.choices label{display:flex;align-items:center;gap:3px;padding:4px 1px;font-size:13px;border-radius:4px;white-space:nowrap}
+.choices label:has(:checked){color:#863925;background:#eedfc8;font-weight:bold}
+.choices input{accent-color:#863925;margin:0;flex:none}
+#facets>.poolRow{display:flex;gap:5px;margin:3px 0 10px}
+.poolRow select{flex:1;min-width:0;width:0;font-size:13px;padding:6px 2px}
+.poolRow #poolGroup{flex:1.12}
+#facets{container-type:inline-size}
+@container(max-width:222px){.choices label{font-size:12px;gap:2px}#form>div{grid-template-columns:repeat(2,1fr)}.poolRow select{font-size:12px}}
+</style>
+<body><header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 7 36 11 33 27 20 38 7 27Z M20 7 7 27H33Z M20 7V2 M7 27 4 29 M33 27 36 29"/></svg>无限典籍</div>
+<a href="search.html">典籍检索</a><a href="atlas.html">物品图鉴</a><strong>本源图鉴</strong><a href="abilities.html">技法图鉴</a><a href="character.html">人物卡</a><small>RM3.1 热更版</small></header>
+<div class="toolbar"><nav id="cats"></nav>
+<div class="searchbar"><input type="search" id="q" placeholder="查名称、分支或所属系列" aria-label="搜索"><label><input type="checkbox" id="deep"> 含摘要、标签与特性</label></div>
+</div><main><button id="filters" aria-expanded="false">展开筛选 · RM3.1</button>
+<section><aside><div class="bar"><b>条件筛选</b><button id="clear">重置</button></div><div id="facets"><b>属性加值</b> <small>同时满足</small><div id="attrs"></div>
+<label><input type="checkbox" id="cond" checked> 包含穿戴后生效</label>
+<div><fieldset class="choices" id="form"><legend>强化形式</legend><div><label><input type="radio" name="form" value="" checked>不限</label><label><input type="radio" name="form" value="成长">成长</label><label><input type="radio" name="form" value="一次性">一次性</label><label><input type="radio" name="form" value="独立项目">独立项目</label><label><input type="radio" name="form" value="部件">部件</label><label><input type="radio" name="form" value="单项">单项</label></div></fieldset>
+<b>支线等级</b> <small>可多选，匹配任一级</small><div id="ranks"></div>
+<details><summary>特殊支线与纯点数</summary><div id="extraRanks"></div></details>
+<select aria-label="血统分类" id="race" hidden><option value="">全部血统分类</option><option>人类</option><option>非人类</option><option>黑暗生物</option><option>光明生物</option></select>
+<fieldset class="choices" id="conversion"><legend>加值转换</legend><div><label><input type="radio" name="conversion" value="" checked>不限</label><label><input type="radio" name="conversion" value="有转换">有转换</label><label><input type="radio" name="conversion" value="无转换">无转换</label><label><input type="radio" name="conversion" value="常规转换">常规</label><label><input type="radio" name="conversion" value="特殊转换">特殊</label><label><input type="radio" name="conversion" value="不适用">不适用</label></div></fieldset>
+<b>能量池</b><div class="poolRow"><select id="poolGroup" aria-label="能量池分类"><option value="">全部分类</option><option>东方</option><option>西方</option><option>东西方通用</option><option>特殊能量池</option><option>专属能量池</option></select>
+<select id="pool" aria-label="能量池"><option value="">全部能量池</option><option value="*">有明确能量池</option></select></div>
+<fieldset class="choices" id="skills"><legend>技能树</legend><div><label><input type="radio" name="skills" value="" checked>不限</label><label><input type="radio" name="skills" value="yes">有</label><label><input type="radio" name="skills" value="no">明确无</label></div></fieldset>
+<details><summary>属性分配形式</summary><select id="allocation" aria-label="属性分配形式"><option value="">不限分配形式</option></select></details></div>
+<details open><summary class="caption">功能效果</summary>
+<small>按通用效果筛选。查专属特性名时，请用名称搜索并勾选「含摘要、标签与特性」。</small>
+<select id="effectMode" aria-label="功能效果匹配方式"><option value="all">同时满足</option><option value="any">满足任一</option></select>
+<input class="filter" id="findEffect" type="search" placeholder="查找效果标签" aria-label="查找效果标签"><div id="effects" class="terms"></div></details>
+<details><summary class="caption">负面特性与限制</summary>
+<select id="costMode" aria-label="负面特性匹配方式"><option value="exclude">排除所选限制</option><option value="include">包含任一所选限制</option></select>
+<input class="filter" id="findCost" type="search" placeholder="查找负面标签" aria-label="查找负面标签"><div id="costs" class="terms"></div>
+<label><input type="checkbox" id="withCost"> 只看有负面标记的强化</label></details>
+<p>默认展开 D、C 级。点击「本级原文」核对效果和限制。未标负面不代表没有代价。</p>
+<p>属性按路线各级汇总。选开项目以原文为准。标有“默认”的价格来自同级模板。</p></div></aside><div class="grip" data-side="left"></div>
+<div id="results"><div class="bar resultBar"><b>筛选结果</b><span id="count" role="status"></span></div><div id="active"></div><div id="scroller"><div id="list"></div><button id="more">加载更多</button></div></div><div class="grip" data-side="right"></div>
+<div id="pane"><div id="reading"><div class="bar"><strong id="sourceTitle"></strong><span id="originFav"></span><button id="top">回到顶部</button><button id="close">关闭</button></div><div id="bookText" tabindex="0"></div></div></div>
+</section></main><dialog id="reader" aria-labelledby="sourceTitle"></dialog>
+<link rel="stylesheet" href="favorites.css"><script src="favorites.js"></script><script src="enhancement-data.js"></script>
+<script>
+const {cards,tones,pages}=enhancementData;
+const wanted={effects:new Set(),costs:new Set()};
+const $=id=>document.getElementById(id);
+let cat='',limit=40;
+const chosen=new Set(),ranks=new Set();
+for(const rank of ['D','C','B','A','S','DD','CC','BB','AA','SSS','无支线']){
+ const btn=document.createElement('button');btn.textContent=rank;
+ btn.onclick=()=>{if(!ranks.delete(rank))ranks.add(rank);btn.setAttribute('aria-pressed',ranks.has(rank));render()};
+ $(rank.length===1?'ranks':'extraRanks').append(btn)
+}
+const stages=c=>c.nodes.filter(n=>n.stageRank);
+const eligible=c=>stages(c).filter(n=>!ranks.size||ranks.has(n.stageRank));
+function tags(c,key){
+ const arr=eligible(c).flatMap(n=>n[key]);
+ return new Set(ranks.size?arr:arr.concat(c[key]))
+}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+$('filters').onclick=()=>{
+ const open=$('filters').getAttribute('aria-expanded')!=='true';
+ $('filters').setAttribute('aria-expanded',open);
+ $('filters').textContent=(open?'收起筛选':'展开筛选')+' · RM3.1'
+};
+const absent=v=>!!v&&/^无(?:技能树|能量池|[。.,，\s]|$)/.test(v.trim());
+const specified=v=>v&&!absent(v)&&!['未注明','见下'].includes(v.trim());
+// RM3.1 生命、意志力与能量池 (n762) and 资源部分/能量池.
+const poolGroups={
+ '东方':'佛力 真元力 剑气 真气 龙气 浩然之气 炁 神通力 道力 内力 查克拉 气血 罡气',
+ '西方':'灵能 斗气 魔力',
+ '东西方通用':'气 念力 死气之火 妖力 精神力',
+ '特殊能量池':'耻力 犯二能量 杀气 波纹能量 星辰力 范 元气 法力 霸气 灵力 启示'
+};
+const dedicated='专属能量池';
+const groupOf=new Map(Object.entries(poolGroups).flatMap(([group,names])=>names.split(' ').map(name=>[name,group])));
+function poolNames(n){
+ const raw=n.pool?.trim();
+ if(n.id==='1778-1')return ['气血','妖力','炁'];
+ if(n.id==='1778-7')return ['真元力'];
+ if(n.id==='1246-3')return ['血魔力'];
+ if(n.id==='1246-6')return ['启示'];
+ if(!specified(raw)||['?无','特殊','相关能量','怒气（特殊，并不真正属于能量）'].includes(raw))return [];
+ if(raw.startsWith('修炼浑天宝鉴'))return ['罡气'];
+ if(raw.startsWith('水晶分支-'))return ['魔力'];
+ return [raw.replace(/^(魔力|妖力|念力)池$/,'$1')];
+}
+const present=new Set();
+for(const c of cards)for(const n of stages(c)){
+ n.poolNames=poolNames(n);
+ for(const name of n.poolNames)present.add(name)
+}
+function updatePoolOptions(){
+ const group=$('poolGroup').value,select=$('pool');
+ select.replaceChildren(new Option(group?'该类全部':'全部池名',''));
+ if(!group)select.add(new Option('有明确能量池','*'));
+ for(const [name,kind] of groupOf)if(present.has(name)&&(!group||group===kind))select.add(new Option(name,name));
+ if(!group)select.add(new Option(dedicated,dedicated));
+ select.hidden=group===dedicated
+}
+function poolMatch(n,group,value){
+ return n.poolNames.some(name=>{
+  const kind=groupOf.get(name)||dedicated;
+  return (!group||group===kind)&&(!value||value==='*'||(value===dedicated?kind===dedicated:name===value))
+ })
+}
+$('poolGroup').oninput=updatePoolOptions;
+updatePoolOptions();
+function originButtons(c,compact=false){
+ const path=c.nodes[0].path;
+ Favorites.remember('origin:'+c.id,c.name,[...new Set(c.nodes.map(n=>n.path))].map(k=>pages[k]).join('\n'));
+ return Favorites.buttons('origin',c.id,c.name,compact,path)
+}
+function sourceLink(n,label){
+ return '<button class="source" data-page="'+esc(n.path)+'" data-lines="'+(label==='完整原文'?'':n.lines.join(','))+'">'+label+'</button>'
+}
+const wide=matchMedia('(min-width:1051px)');
+let selected='';
+function layout(){
+ if($('reader').open)$('reader').close();
+ $(wide.matches?'pane':'reader').append($('reading'));
+ if(wide.matches)syncReading()
+}
+$('close').onclick=()=>$('reader').close();
+$('top').onclick=()=>$('bookText').scrollTop=0;
+wide.addEventListener('change',layout);
+for(const grip of document.querySelectorAll('.grip')){
+ grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId);
+ grip.onpointermove=e=>{
+  if(!grip.hasPointerCapture(e.pointerId))return;
+  const left=grip.dataset.side==='left',other=$(left?'pane':'facets').offsetWidth;
+  const width=Math.max(left?216:300,Math.min(left?e.clientX:innerWidth-e.clientX,innerWidth-other-338));
+  document.documentElement.style.setProperty('--'+grip.dataset.side,width/innerWidth*100+'%')
+ }
+}
+function syncReading(){
+ const rows=[...$('list').querySelectorAll('article')];
+ const row=rows.find(x=>x.dataset.id===selected)||rows[0];
+ if(!row){$('originFav').replaceChildren();$('sourceTitle').textContent='强化原文';$('bookText').textContent='没有符合条件的强化';return}
+ if(wide.matches)readSource(row.querySelector('[data-page]'));
+ else if(selected===row.dataset.id)row.classList.add('selected')
+}
+$('list').onclick=e=>{
+ const row=e.target.closest('article');if(!row)return;
+ const btn=e.target.closest('[data-page]');
+ if(!btn&&e.target.closest('details,button,a'))return;
+ readSource(btn||row.querySelector('[data-page]'))
+};
+function readSource(btn){
+ const row=btn.closest('article');
+ $('list').querySelector('.selected')?.classList.remove('selected');
+ row.classList.add('selected');selected=row.dataset.id;
+ const path=btn.dataset.page,lines=pages[path].split('\n'),[a,b]=btn.dataset.lines.split(',').map(Number);
+ const box=$('bookText');
+ $('originFav').innerHTML=originButtons(cards[+selected]);
+ $('sourceTitle').textContent=btn.closest('article').querySelector('h2').textContent+' · RM3.1';
+ box.replaceChildren();
+ if(a){
+  const mark=document.createElement('mark');mark.textContent=lines.slice(a-1,b).join('\n');
+  box.append(lines.slice(0,a-1).join('\n')+'\n',mark,'\n'+lines.slice(b).join('\n'))
+ }else box.textContent=pages[path];
+ if(!wide.matches)$('reader').showModal();box.scrollTop=0;
+ if(a)box.scrollTop=box.querySelector('mark').getBoundingClientRect().top-box.getBoundingClientRect().top-15
+}
+layout();
+function options(id,field){
+ for(const v of new Set(cards.map(c=>c[field]).filter(Boolean)))$(id).add(new Option(v,v))
+}
+options('allocation','allocation');
+function matching(c,attrs,race,conditional){
+ const cond=conditional?(c.conditional||[]):[];
+ const branches=(c.branches||[]).filter(b=>!race||!b.bloodClass||b.bloodClass===race);
+ if(race&&!(c.identityClasses||c.bloodClasses||[]).includes(race))return null;
+ const need=attrs.filter(a=>!cond.includes(a));
+ if(!need.every(a=>c.attributes.includes(a)))return null;
+ if(!branches.length||!need.length)return [];
+ if(c.branchMode){
+  const hits=branches.filter(b=>need.some(a=>b.attributes.includes(a)));
+  if(c.branchMode==='按级选择'){
+   const levels=[...new Set(branches.map(b=>b.level))];
+   const can=(i,left)=>!left.length||i<levels.length&&branches.some(b=>b.level===levels[i]&&can(i+1,left.filter(a=>!b.attributes.includes(a))));
+   if(!can(0,need))return null
+  }
+  return hits.map(b=>b.level+' · '+b.name)
+ }
+ const hits=branches.filter(b=>need.every(a=>b.attributes.includes(a)));
+ if(!hits.length)return null;
+ return hits.length===branches.length?[]:hits.map(b=>b.name)
+}
+function routeView(card,labels,race,q,omit){
+ const options=card.branches||[], nodes=card.nodes;
+ if(!options.length)return {card,labels};
+ const searchRoute=q&&![card.name,card.parent].some(x=>x?.toLowerCase().includes(q))&&options.some(x=>x.name.toLowerCase().includes(q));
+ const allowed=options.filter(x=>(!race||!x.bloodClass||race===x.bloodClass)&&
+   (!labels.length||labels.includes(x.name)||labels.includes(x.level+' · '+x.name))&&
+   (!searchRoute||x.name.toLowerCase().includes(q)));
+ const denied=new Set();
+ if(omit&&wanted.costs.size)for(const n of eligible(card)){
+   if(n.routes&&n.drawbacks.some(t=>wanted.costs.has(t)))for(const name of n.routes)denied.add(name)
+ }
+ const routes=allowed.filter(x=>!denied.has(x.name));
+ if(!routes.length)return null;
+ const names=routes.map(x=>x.name);
+ const selected=nodes.filter(n=>!n.routes||n.routes.some(name=>names.includes(name)));
+ if(!selected.length)return null;
+ const collect=key=>[...new Set([...selected.flatMap(n=>n[key]||[]),...card[key].filter(t=>!nodes.some(n=>n[key]?.includes(t)))])];
+ const scoped={...card,nodes:selected,branches:routes,effects:collect('effects'),drawbacks:collect('drawbacks'),
+   attributes:routes.length===options.length?card.attributes:[...new Set(routes.flatMap(x=>x.attributes))],negativeTraits:card.negativeTraits.filter(t=>selected.some(n=>n.id===t.node))};
+ scoped.hasDrawback=!!(scoped.drawbacks.length||scoped.negativeTraits.length);
+ return {card:scoped,labels:names.length<options.length?names:labels}
+}
+function pill(key,t,n){
+ const cls=key==='costs'?'cost':'effect '+tones[t];
+ return '<button type="button" data-group="'+key+'" data-tag="'+encodeURIComponent(t)+'" class="pill '+cls+'" aria-pressed="'+wanted[key].has(t)+'">'+esc(t)+(n==null?'':' <small>'+n+'</small>')+'</button>'
+}
+function paintTags(key,query){
+ const counts=new Map(),term=$(query).value.trim();
+ for(const c of cards)if(!cat||c.category===cat){
+  for(const t of tags(c,key==='effects'?'effects':'drawbacks'))if(t.includes(term))counts.set(t,1+(counts.get(t)||0))
+ }
+ const box=$(key),top=box.scrollTop;
+ box.innerHTML=[...counts].sort((a,b)=>b[1]-a[1]).map(([t,n])=>pill(key,t,n)).join('')||'<small>本类无匹配标签</small>';
+ box.scrollTop=top
+}
+function noteView(c,hits){
+ const all=stages(c),visible=new Set(hits);
+ if(!visible.size)for(const n of all)if(['D','C'].includes(n.stageRank))visible.add(n);
+ if(!visible.size)visible.add(all[0]);
+ const block=n=>'<div class="stage'+(hits.includes(n)?' hit':'')+'">'+sourceLink(n,'本级原文')+'<strong>'+esc(n.stageRank)+'</strong><small>'+esc([n.routes?.length===1?n.routes[0]+'分支':n.heading!==n.stageRank+'级'?n.heading:'',n.routes?n.attributes:'',n.price,(n.id==='1778-1'?'三选一 · ':n.pool?.startsWith('水晶分支-')?'仅水晶分支 · ':'')+(n.poolNames?.map(name=>name+' · '+(groupOf.get(name)||dedicated)).join(' / ')||'')].filter(Boolean).join(' · '))+'</small><p class="synopsis">'+esc(n.summary)+'</p>'+n.effects.map(t=>pill('effects',t)).join('')+n.drawbacks.map(t=>pill('costs',t)).join('')+'</div>';
+ const rest=all.filter(n=>!visible.has(n));
+ const extra=['effects','drawbacks'].map(k=>c[k].filter(t=>!all.some(n=>n[k].includes(t))).map(t=>pill(k==='effects'?k:'costs',t)).join('')).join('');
+ return all.filter(n=>visible.has(n)).map(block).join('')+
+ (rest.length?'<details><summary>其他阶段 · '+esc([...new Set(rest.map(n=>n.stageRank))].join(' / '))+'</summary>'+rest.map(block).join('')+'</details>':'')+
+ (extra?'<div><small>整卡标签 · 未定位阶段 </small>'+extra+'</div>':'')+
+ (all.length>1||c.negativeTraits.length?'<details><summary>强化总览与原书负面标记</summary>'+esc(all.length>1?c.summary:'')+'<p>'+esc(c.negativeTraits.map(t=>[t.level,t.trait].join(' ')).join('、'))+'</p></details>':'')
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-tag]');if(!button)return;
+ const k=button.dataset.group,t=decodeURIComponent(button.dataset.tag);
+ if(!wanted[k].delete(t))wanted[k].add(t);
+ render();if(!wide.matches)$('results').scrollIntoView({block:'start'})
+});
+function render(reset=true){
+ const checked=id=>$(id).querySelector(':checked').value;
+ const form=checked('form'),cv=checked('conversion'),skillValue=checked('skills');
+ if(reset)limit=40;
+ paintTags('effects','findEffect');paintTags('costs','findCost');
+ const omit=$('costMode').value==='exclude';
+ $('active').innerHTML=Object.entries(wanted).map(([k,terms])=>[...terms].map(t=>'<button data-group="'+k+'" data-tag="'+encodeURIComponent(t)+'">'+(k==='costs'?(omit?'排除 · ':'限制 · '):'效果 · ')+esc(t)+' ×</button>').join('')).join('');
+ $('race').hidden=cat!=='血统';
+ const race=$('race').hidden?'':$('race').value, q=$('q').value.trim().toLowerCase();
+ let count=0,html='';
+ for(const original of cards){
+  let c=original;
+  if(cat&&c.category!==cat||form&&form!==c.form||$('allocation').value&&$('allocation').value!==c.allocation)continue;
+
+  if(cv&&(cv==='有转换'?!['常规转换','特殊转换'].includes(c.conversion):cv!==c.conversion))continue;
+  let b=matching(c,[...chosen],race,$('cond').checked);
+  if(!b)continue;
+  const view=routeView(c,b,race,q,omit);
+  if(!view)continue;
+  c=view.card;b=view.labels;
+  let pool=eligible(c);
+  // Enforce rank-specific attributes only for fully itemized alternative stages.
+  if(ranks.size&&chosen.size&&c.branches?.length&&!c.branchMode&&pool.some(n=>n.routes)&&
+     pool.every(n=>n.routes?n.attributes&&n.attributes.includes('+'):!n.attributes||n.attributes==='无')){
+   const valid=c.branches.filter(x=>[...chosen].every(a=>pool.some(n=>n.routes?.includes(x.name)&&n.attributes.includes(a))));
+   if(!valid.length)continue;
+   if(valid.length<c.branches.length){
+    b=valid.map(x=>x.name);
+    c=routeView(c,b,race,q,omit).card;
+    pool=eligible(c)
+   }
+  }
+  const group=$('poolGroup').value,poolValue=$('pool').value;
+  if(group||poolValue){pool=pool.filter(n=>poolMatch(n,group,poolValue));if(!pool.length)continue}
+  if(skillValue&&!pool.some(n=>skillValue==='yes'?specified(n.skills):absent(n.skills)))continue;
+  const includeCost=wanted.costs.size&&!omit;
+  const match=x=>(!wanted.effects.size||[...wanted.effects][$('effectMode').value==='all'?'every':'some'](t=>x.effects.includes(t)))&&
+   (!includeCost||[...wanted.costs].some(t=>x.drawbacks.includes(t)))&&(!$('withCost').checked||x.drawbacks.length||x.hasDrawback);
+  if(omit&&[...wanted.costs].some(t=>tags(c,'drawbacks').has(t)))continue;
+  const filtering=group||poolValue||ranks.size||wanted.effects.size||includeCost||$('withCost').checked;
+  let hits=filtering?pool.filter(match):[];
+  if(filtering&&!hits.length){
+   if(group||poolValue||ranks.size||!match(c))continue;
+   // Whole-card labels have no stage evidence. Never combine separate stage hits.
+   if([...wanted.effects].some(t=>pool.some(n=>n.effects.includes(t))))continue;
+  }
+  if(q){
+   const contains=v=>v&&v.toLowerCase().includes(q);
+   if(![c.name,c.parent,...(c.branches||[]).map(b=>b.name)].some(contains)){
+    if(!$('deep').checked)continue;
+    const found=(filtering?hits:pool).filter(n=>[n.summary,n.traits,n.pool,...n.poolNames,...n.effects,...n.drawbacks].some(contains));
+    if(found.length)hits=found;
+    else if(ranks.size||c.branches?.length||![c.summary,...c.effects,...c.drawbacks].some(contains))continue;
+   }
+  }
+  if(hits.some(n=>n.routes)&&hits.every(n=>n.routes||!n.effects.length&&!n.hasDrawback)){
+   const names=new Set(hits.flatMap(n=>n.routes||[]));
+   b=c.branches.filter(x=>names.has(x.name)).map(x=>x.name);
+   const narrowed=routeView(c,b,race,q,omit);
+   if(!narrowed)continue;
+   if(b.length===original.branches.length)b=[];
+   c=narrowed.card;
+  }
+  if(!group&&!poolValue&&chosen.size&&c.branches?.length&&!wanted.effects.size&&!includeCost&&!$('withCost').checked){
+   const precise=pool.filter(n=>n.routes&&[...chosen].some(a=>n.attributes?.includes(a)));
+   if(precise.length){
+    const first=new Set();
+    for(const a of chosen)for(const name of c.branches.map(x=>x.name)){
+     const start=precise.find(n=>n.routes.includes(name)&&n.attributes.includes(a));
+     if(start)first.add(start)
+    }
+    hits=pool.filter(n=>first.has(n)||(!ranks.size&&['D','C'].includes(n.stageRank)))
+   }
+  }
+  if(!hits.length&&b.length){
+   const relevant=pool.filter(n=>n.routes?.some(name=>b.includes(name)));
+   if(relevant.length)hits=pool.filter(n=>['D','C'].includes(n.stageRank)||n.stageRank===relevant[0].stageRank)
+  }
+  if(++count>limit)continue;
+  const tip=race&&c.identityHint?'<strong class="hint">'+esc(c.identityHint)+'</strong>':'';
+  const label=b.length===1?' · '+b[0]+'分支':'';
+  const unique=a=>[...new Set(a)].join('　');
+  const prices=unique(c.nodes.map(x=>(x.price||'未注明')+(x.priceSource?.endsWith('默认')?'（默认）':'')));
+  html+='<article data-id="'+cards.indexOf(original)+'">'+tip+originButtons(original,true)+sourceLink(c.nodes[0],'完整原文')+'<h2>'+esc(c.name+label)+'</h2>'+
+    (b.length>1?'<div class="branch">匹配分支　'+esc(b.join('、'))+'</div>':'')+
+    '<small>'+esc([c.category,c.bloodClass,c.parent,c.form,c.bonus&&c.bonus+'加值',c.conversion==='特殊转换'?'特殊转换':''].filter(Boolean).join(' · '))+'</small>'+
+    '<div>'+esc(c.attributes.join('、')||c.allocation)+esc(c.conditional?.length?'　穿戴后 · '+c.conditional.join('、'):'')+'</div>'+
+    noteView(c,hits)+'<p>'+esc(prices)+'</p><details><summary>查看各级属性、价格与特性</summary>'+esc(c.note)+c.nodes.map(x=>'<p>'+sourceLink(x,'原文')+esc([x.heading,x.price,x.attributes,x.pool,x.skills].filter(Boolean).join('　'))+'<br>'+esc(x.traits)+'</p>').join('')+'</details></article>'
+ }
+ $('count').textContent=count+' 项';$('list').innerHTML=html||'<p>没有符合条件的强化</p>';$('more').hidden=count<=limit;
+ if(reset){$('scroller').scrollTop=0;syncReading()}else for(const row of $('list').children)row.classList.toggle('selected',row.dataset.id===selected)
+}
+for(const a of '力量 敏捷 耐力 智力 感知 决心 风度 操控 沉着'.split(' ')){
+ const btn=document.createElement('button');btn.textContent=a;btn.onclick=()=>{if(!chosen.delete(a))chosen.add(a);btn.setAttribute('aria-pressed',chosen.has(a));render()};$('attrs').append(btn)
+}
+for(const k of ['','血统','改造','瞳术','修真']){
+ const btn=document.createElement('button');btn.textContent=k||'全部';btn.onclick=()=>{cat=k;for(const b of $('cats').querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn);render()};$('cats').append(btn)
+}
+$('more').onclick=()=>{limit+=40;render(false)};
+$('clear').onclick=()=>{chosen.clear();ranks.clear();for(const btn of document.querySelectorAll('#ranks button,#extraRanks button'))btn.setAttribute('aria-pressed',false);wanted.effects.clear();wanted.costs.clear();for(const b of $('attrs').children)b.setAttribute('aria-pressed',false);for(const s of document.querySelectorAll('select'))s.selectedIndex=0;for(const r of document.querySelectorAll('.choices input[value=""]'))r.checked=true;updatePoolOptions();$('cond').checked=true;$('deep').checked=$('withCost').checked=false;$('q').value=$('findEffect').value=$('findCost').value='';$('cats').firstChild.click()};
+document.oninput=e=>{if(e.target.id==='findCost')paintTags('costs','findCost');else if(e.target.id==='findEffect')paintTags('effects','findEffect');else render()};$('clear').click()
+</script></body></html>

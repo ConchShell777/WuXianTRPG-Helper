@@ -1,0 +1,2186 @@
+{
+  "version": "RM3.1",
+  "sample": true,
+  "cards": [
+    {
+      "id": "n2045.htm",
+      "name": "新人类",
+      "category": "血统",
+      "directory": "资源部分/血统/人类/特异本质",
+      "essence": "特异本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": "人类",
+      "human": true,
+      "attributes": [
+        "敏捷",
+        "智力",
+        "决心",
+        "沉着"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "2045-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "精神力"
+      ],
+      "skillTree": false,
+      "tags": [
+        "驾驶",
+        "危险感知",
+        "心灵链接",
+        "地球重力限制"
+      ],
+      "summary": "提升机械载具驾驶能力，B级获得心灵链接。地球重力圈中耐力相关检定受到2DP内在减值。",
+      "note": null,
+      "routes": {
+        "新人类": [
+          "2045-D",
+          "2045-C",
+          "2045-B",
+          "2045-A"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "2045-D",
+          "level": "D",
+          "heading": "D：",
+          "path": "n2045.htm",
+          "lines": [
+            6,
+            15
+          ],
+          "price": null,
+          "attributes": "敏捷+2，智力+1，决心+1，沉着+1",
+          "fixed": {
+            "敏捷": 2,
+            "智力": 1,
+            "决心": 1,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "精神力",
+          "skills": "无",
+          "traits": "驾驶天赋（双特性），NEWTYPE危险感知，地球适应性（负特性）",
+          "conversion": null
+        },
+        {
+          "id": "2045-C",
+          "level": "C",
+          "heading": "C：",
+          "path": "n2045.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": null,
+          "attributes": "敏捷+3，智力+3，决心+1，沉着+1",
+          "fixed": {
+            "敏捷": 3,
+            "智力": 3,
+            "决心": 1,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "驾驶天赋，NEWTYPE危险感知（提升特性）",
+          "conversion": null
+        },
+        {
+          "id": "2045-B",
+          "level": "B",
+          "heading": "B：",
+          "path": "n2045.htm",
+          "lines": [
+            25,
+            32
+          ],
+          "price": null,
+          "attributes": "敏捷+4，智力+4，决心+2，沉着+1",
+          "fixed": {
+            "敏捷": 4,
+            "智力": 4,
+            "决心": 2,
+            "沉着": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "驾驶天赋（双特性），NEWTYPE心灵链接",
+          "conversion": null
+        },
+        {
+          "id": "2045-A",
+          "level": "A",
+          "heading": "A：",
+          "path": "n2045.htm",
+          "lines": [
+            33,
+            39
+          ],
+          "price": null,
+          "attributes": "敏捷+6，智力+6，决心+2，沉着+2",
+          "fixed": {
+            "敏捷": 6,
+            "智力": 6,
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "完美精神力掌握，驾驶天赋（提升双特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n262.htm",
+      "name": "夜行神龙",
+      "category": "血统",
+      "directory": "资源部分/血统/非人类/魔幻本质/其他生物",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": "非人类",
+      "human": false,
+      "attributes": [
+        "力量",
+        "耐力",
+        "敏捷"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "262-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "天生防御",
+        "天生武器",
+        "滑翔",
+        "飞行",
+        "石化沉眠"
+      ],
+      "summary": "D级获得天生防御、利爪和滑翔飞翼，C级获得飞翔。阳光直射可能触发石化沉眠。",
+      "note": null,
+      "routes": {
+        "夜行神龙": [
+          "262-D",
+          "262-C",
+          "262-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "262-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n262.htm",
+          "lines": [
+            4,
+            15
+          ],
+          "price": null,
+          "attributes": "力量+2，耐力+2，敏捷+2",
+          "fixed": {
+            "力量": 2,
+            "耐力": 2,
+            "敏捷": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "坚韧皮肤，利爪，滑翔飞翼，石化沉眠（正负特性）",
+          "conversion": null
+        },
+        {
+          "id": "262-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n262.htm",
+          "lines": [
+            16,
+            25
+          ],
+          "price": null,
+          "attributes": "力量+3，耐力+3，敏捷+2",
+          "fixed": {
+            "力量": 3,
+            "耐力": 3,
+            "敏捷": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "抗魔之躯，飞翔",
+          "conversion": null
+        },
+        {
+          "id": "262-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n262.htm",
+          "lines": [
+            26,
+            32
+          ],
+          "price": null,
+          "attributes": "力量+4，耐力+4，敏捷+3",
+          "fixed": {
+            "力量": 4,
+            "耐力": 4,
+            "敏捷": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "神之石像（三特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n1489.htm",
+      "name": "牛魔",
+      "category": "血统",
+      "directory": "资源部分/血统/黑暗生物/妖怪",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": "黑暗生物",
+      "human": false,
+      "attributes": [
+        "力量",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "1489-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "妖力"
+      ],
+      "skillTree": false,
+      "tags": [
+        "体积提升",
+        "天生武器",
+        "装备限制",
+        "复活",
+        "属性组合变化"
+      ],
+      "summary": "体积增加，获得角和蹄，失去鞋袜位。A级百战复生每部影片一次，死亡后下一轮满血复活。S级新增决心。",
+      "note": "百战复生触发后的永久加值单独保留在效果中。",
+      "routes": {
+        "牛魔": [
+          "1489-D",
+          "1489-C",
+          "1489-B",
+          "1489-A",
+          "1489-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1489-D",
+          "level": "D",
+          "heading": "D级：应征入伍",
+          "path": "n1489.htm",
+          "lines": [
+            5,
+            13
+          ],
+          "price": null,
+          "attributes": "力量+2 耐力+2",
+          "fixed": {
+            "力量": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "妖力",
+          "skills": null,
+          "traits": "非人身躯（五正二负特性）牛妖（正负特性）",
+          "conversion": null
+        },
+        {
+          "id": "1489-C",
+          "level": "C",
+          "heading": "C级：陷阵先锋",
+          "path": "n1489.htm",
+          "lines": [
+            14,
+            21
+          ],
+          "price": null,
+          "attributes": "力量+3  耐力+3",
+          "fixed": {
+            "力量": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "沛然巨力 披盔挂甲（二特性）",
+          "conversion": null
+        },
+        {
+          "id": "1489-B",
+          "level": "B",
+          "heading": "B级：赤眼巨兽",
+          "path": "n1489.htm",
+          "lines": [
+            22,
+            28
+          ],
+          "price": null,
+          "attributes": "力量+4 耐力+4",
+          "fixed": {
+            "力量": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "赤眼之怒（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "1489-A",
+          "level": "A",
+          "heading": "A级：不死牛魔",
+          "path": "n1489.htm",
+          "lines": [
+            29,
+            36
+          ],
+          "price": null,
+          "attributes": "力量+6 耐力+6",
+          "fixed": {
+            "力量": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "践踏血路（双特性）百战复生（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "1489-S",
+          "level": "S",
+          "heading": "s级：大圣",
+          "path": "n1489.htm",
+          "lines": [
+            37,
+            43
+          ],
+          "price": null,
+          "attributes": "力量+8 耐力+8 决心+8",
+          "fixed": {
+            "力量": 8,
+            "耐力": 8,
+            "决心": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "大圣之威（双特性）擎天巨牛（双特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n989.htm",
+      "name": "米迦勒",
+      "category": "血统",
+      "directory": "资源部分/血统/光明生物/天使之尘",
+      "essence": null,
+      "form": "成长",
+      "rank": null,
+      "bloodClass": "光明生物",
+      "human": false,
+      "attributes": [],
+      "allocation": "自由分配",
+      "firstAttributeNode": "989-D",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "天使降临",
+        "信仰限制",
+        "每日祈祷"
+      ],
+      "summary": "每级自由分配属性，各有单项上限。每天须祈祷至少半小时，否则失去天使降临。",
+      "note": "天使之尘的分支，另见 n988.htm 总纲。",
+      "routes": {
+        "米迦勒": [
+          "989-D",
+          "989-C",
+          "989-B",
+          "989-A",
+          "989-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "989-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n989.htm",
+          "lines": [
+            4,
+            22
+          ],
+          "price": "D+600",
+          "attributes": "7点属性自由分配（单属性上限不能超过2）",
+          "fixed": {},
+          "free": 7,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "属性自由分配，天使之羽，天使降临（双特性），信徒（负特性），光明生物（负特性）",
+          "conversion": null
+        },
+        {
+          "id": "989-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n989.htm",
+          "lines": [
+            23,
+            41
+          ],
+          "price": "C+1200",
+          "attributes": "6点属性自由分配（单属性上限不能超过3）",
+          "fixed": {},
+          "free": 6,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，强化-天使降临，天使祝福",
+          "conversion": null
+        },
+        {
+          "id": "989-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n989.htm",
+          "lines": [
+            42,
+            56
+          ],
+          "price": "B+3600",
+          "attributes": "11点属性自由分配（单属性上限不能超过4）",
+          "fixed": {},
+          "free": 11,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，强化-天使之羽，强化-天使降临。",
+          "conversion": null
+        },
+        {
+          "id": "989-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n989.htm",
+          "lines": [
+            57,
+            80
+          ],
+          "price": "A+7200",
+          "attributes": "12点属性自由分配，最高不超过6",
+          "fixed": {},
+          "free": 12,
+          "cap": 6,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，强化-天使之羽，强化-天使降临，至高之力",
+          "conversion": null
+        },
+        {
+          "id": "989-S",
+          "level": "S",
+          "heading": "S级：",
+          "path": "n989.htm",
+          "lines": [
+            81,
+            96
+          ],
+          "price": "S+14400",
+          "attributes": "29点属性自由分配，最高不超过8",
+          "fixed": {},
+          "free": 29,
+          "cap": 8,
+          "pool": null,
+          "skills": "无",
+          "traits": "属性自由分配，强化-天使之羽，强化-天使降临",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n1729.htm",
+      "name": "天赋英豪",
+      "category": "血统",
+      "directory": "资源部分/血统/一次性血统",
+      "essence": "特异本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": "人类",
+      "human": true,
+      "attributes": [
+        "力量",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "多属性",
+      "firstAttributeNode": "1729-C",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "移动加速",
+        "武器改造",
+        "攻击限制"
+      ],
+      "summary": "仍视为人类。基础移动速度增加10米，非力量攻击检定受到6DP内在减值。",
+      "note": null,
+      "routes": {
+        "天赋英豪": [
+          "1729-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1729-C",
+          "level": "C",
+          "heading": "天赋英豪",
+          "path": "n1729.htm",
+          "lines": [
+            1,
+            11
+          ],
+          "price": "C+1200",
+          "attributes": "力量+3，耐力+3，决心+2",
+          "fixed": {
+            "力量": 3,
+            "耐力": 3,
+            "决心": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "蛮勇（三特性），粗放（负特性），飞毛腿（双特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n1055.htm",
+      "name": "基因哲学重构",
+      "category": "改造",
+      "directory": "资源部分/改造/科技本质改造",
+      "essence": "科技本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "决心",
+        "沉着",
+        "感知"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "1055-D",
+      "bonus": "增强",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "思维模板",
+        "行为限制",
+        "需ST审核",
+        "属性组合变化"
+      ],
+      "summary": "兑换前需提交思想纲领供ST审核。提升决心、沉着，S级新增感知。",
+      "note": null,
+      "routes": {
+        "基因哲学重构": [
+          "1055-D",
+          "1055-C",
+          "1055-B",
+          "1055-A",
+          "1055-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1055-D",
+          "level": "D",
+          "heading": "D级：",
+          "path": "n1055.htm",
+          "lines": [
+            10,
+            24
+          ],
+          "price": "D+1000",
+          "attributes": "决心+2，沉着+2",
+          "fixed": {
+            "决心": 2,
+            "沉着": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "思维模板（五特性）",
+          "conversion": "本改造提供的属性加值是增强加值。"
+        },
+        {
+          "id": "1055-C",
+          "level": "C",
+          "heading": "C级：",
+          "path": "n1055.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "C+2000",
+          "attributes": "决心+3，沉着+3",
+          "fixed": {
+            "决心": 3,
+            "沉着": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-思维模板（三特性），加值转换",
+          "conversion": "本改造提供的属性加值是增强加值。"
+        },
+        {
+          "id": "1055-B",
+          "level": "B",
+          "heading": "B级：",
+          "path": "n1055.htm",
+          "lines": [
+            34,
+            42
+          ],
+          "price": "B+4000",
+          "attributes": "决心+4，沉着+4",
+          "fixed": {
+            "决心": 4,
+            "沉着": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "提升-思维模板（三特性），加值转换",
+          "conversion": "本改造提供的属性加值是增强加值。"
+        },
+        {
+          "id": "1055-A",
+          "level": "A",
+          "heading": "A级：",
+          "path": "n1055.htm",
+          "lines": [
+            43,
+            51
+          ],
+          "price": "A+8000",
+          "attributes": "决心+6，沉着+6",
+          "fixed": {
+            "决心": 6,
+            "沉着": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "基因哲学重构（三特性），加值转换",
+          "conversion": "本改造提供的属性加值是增强加值。"
+        },
+        {
+          "id": "1055-S",
+          "level": "S",
+          "heading": "S级：",
+          "path": "n1055.htm",
+          "lines": [
+            52,
+            64
+          ],
+          "price": "S+16000",
+          "attributes": "感知+8，决心+8，沉着+8",
+          "fixed": {
+            "感知": 8,
+            "决心": 8,
+            "沉着": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "基因哲学重构（三特性），加值转换",
+          "conversion": "本改造提供的属性加值是增强加值。"
+        }
+      ]
+    },
+    {
+      "id": "n1138.htm",
+      "name": "精金虎骨",
+      "category": "改造",
+      "directory": "资源部分/改造/一次性改造",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "力量",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "1138-C",
+      "bonus": "器械",
+      "conversion": "特殊转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "硬度",
+        "部位攻击免疫",
+        "天生武器",
+        "禁止洗点",
+        "特殊转换·器械"
+      ],
+      "summary": "身体获得6点硬度，免疫部位攻击，天生武器获得精金特性，已有精金则伤害提高2点。禁止洗点。",
+      "note": null,
+      "routes": {
+        "精金虎骨": [
+          "1138-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1138-C",
+          "level": "C",
+          "heading": "精金虎骨",
+          "path": "n1138.htm",
+          "lines": [
+            1,
+            12
+          ],
+          "price": "C+2000",
+          "attributes": "力量+3 耐力+3",
+          "fixed": {
+            "力量": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": null,
+          "traits": "精金虎骨（六特性） 加值转换、禁止洗点（负特性）",
+          "conversion": "本级改造提供的属性加值变为器械加值。"
+        }
+      ]
+    },
+    {
+      "id": "n1145.htm",
+      "name": "崩裂基因",
+      "category": "改造",
+      "directory": "资源部分/改造/一次性改造",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "自由分配",
+      "firstAttributeNode": "1145-C",
+      "bonus": "内在",
+      "conversion": "无转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "基因锁",
+        "心灵免疫",
+        "禁止洗点"
+      ],
+      "summary": "解锁检定可进行三次取较好结果，解锁结果再加2。开启基因锁无法获得超凡表现，禁止洗点。",
+      "note": null,
+      "routes": {
+        "崩裂基因": [
+          "1145-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1145-C",
+          "level": "C",
+          "heading": "崩裂基因",
+          "path": "n1145.htm",
+          "lines": [
+            1,
+            12
+          ],
+          "price": "C+2000",
+          "attributes": "6点属性自由分配",
+          "fixed": {},
+          "free": 6,
+          "cap": null,
+          "pool": "无",
+          "skills": null,
+          "traits": "崩坏基因序列（六特性）、 属性自由分配、无情（正负特性）、剥离损伤",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n444.htm",
+      "name": "天魔真瞳",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "感知",
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "444-D",
+      "bonus": "洞察",
+      "conversion": "常规转换",
+      "pools": [
+        "无"
+      ],
+      "skillTree": false,
+      "tags": [
+        "黑暗视觉",
+        "透视",
+        "真实视觉",
+        "信仰限制",
+        "属性组合变化"
+      ],
+      "summary": "须具备灵体特性或魔髓能量池。获得黑暗视觉和透视，成为无信者，S级获得真实视觉。",
+      "note": null,
+      "routes": {
+        "天魔真瞳": [
+          "444-D",
+          "444-C",
+          "444-B",
+          "444-A",
+          "444-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "444-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n444.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": "D+600",
+          "attributes": "感知+2 耐力+2",
+          "fixed": {
+            "感知": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "无",
+          "traits": "无界感知（四特性）、信仰导向（负特性）、加值转换",
+          "conversion": "本瞳术带来的加值为洞察加值。"
+        },
+        {
+          "id": "444-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n444.htm",
+          "lines": [
+            17,
+            24
+          ],
+          "price": "C+1200",
+          "attributes": "感知+3 耐力+3",
+          "fixed": {
+            "感知": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "天魔感官（双特性）、加值转换",
+          "conversion": null
+        },
+        {
+          "id": "444-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n444.htm",
+          "lines": [
+            25,
+            33
+          ],
+          "price": "B+2400",
+          "attributes": "感知+4 耐力+4",
+          "fixed": {
+            "感知": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "破妄之眼、入微入化、加值转换",
+          "conversion": null
+        },
+        {
+          "id": "444-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n444.htm",
+          "lines": [
+            34,
+            41
+          ],
+          "price": "A+3600",
+          "attributes": "感知+6 耐力+6",
+          "fixed": {
+            "感知": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无拘视界（双特性）、加值转换",
+          "conversion": null
+        },
+        {
+          "id": "444-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n444.htm",
+          "lines": [
+            42,
+            50
+          ],
+          "price": "S+7200",
+          "attributes": "感知+8 决心+8 耐力+8",
+          "fixed": {
+            "感知": 8,
+            "决心": 8,
+            "耐力": 8
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "真实视野（双特性）、加值转换",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n434.htm",
+      "name": "歼灭眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "B",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "耐力",
+        "决心"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "434-B",
+      "bonus": "增强",
+      "conversion": "特殊转换",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "人类前提",
+        "身份改变",
+        "主动开启",
+        "精灵力刻度",
+        "特殊转换·增强"
+      ],
+      "summary": "仅限人类兑换，兑换后变为黑暗生物。开启及维持瞳术消耗精灵力刻度。",
+      "note": "精灵力原文为刻度，不归入能量池。",
+      "routes": {
+        "歼灭眼": [
+          "434-B"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "434-B",
+          "level": "B",
+          "heading": "歼灭眼",
+          "path": "n434.htm",
+          "lines": [
+            1,
+            24
+          ],
+          "price": "B+2400",
+          "attributes": "耐力+4，决心+4",
+          "fixed": {
+            "耐力": 4,
+            "决心": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "吞噬者（正负特性），加值转换，精灵吸收（正负特性），精灵力（四特性）",
+          "conversion": "本瞳术提供的属性加值为增强加值。"
+        }
+      ]
+    },
+    {
+      "id": "n435.htm",
+      "name": "火眼金睛",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "一次性",
+      "rank": "C",
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": null,
+      "skillTree": false,
+      "tags": [
+        "幻觉免疫",
+        "看破变形",
+        "透视"
+      ],
+      "summary": "免疫幻觉，可看破B级以下的幻觉与变形，能透视不超过B级的障碍物。",
+      "note": null,
+      "routes": {
+        "火眼金睛": [
+          "435-C"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "435-C",
+          "level": "C",
+          "heading": "火眼金睛",
+          "path": "n435.htm",
+          "lines": [
+            1,
+            10
+          ],
+          "price": "C+1200",
+          "attributes": "无",
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "火眼金睛（七特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n409.htm",
+      "name": "写轮眼",
+      "category": "瞳术",
+      "directory": "资源部分/瞳术",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [],
+      "allocation": "无属性",
+      "firstAttributeNode": null,
+      "bonus": null,
+      "conversion": "不适用",
+      "pools": [
+        "查克拉"
+      ],
+      "skillTree": true,
+      "tags": [
+        "主动开启",
+        "忍术",
+        "轮回眼"
+      ],
+      "summary": "开启后使用瞳术能力，S级进化为轮回眼。检定的洞察加值不计入常驻属性。",
+      "note": "S级能量池栏写无，开启轮回眼仍需查克拉。保留各级原文。",
+      "routes": {
+        "写轮眼": [
+          "409-D",
+          "409-C",
+          "409-B",
+          "409-A",
+          "409-S"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "409-D",
+          "level": "D",
+          "heading": "D级",
+          "path": "n409.htm",
+          "lines": [
+            6,
+            16
+          ],
+          "price": null,
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "查克拉",
+          "skills": "开启D级写轮眼技能树",
+          "traits": "忍术，洞察眼（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "409-C",
+          "level": "C",
+          "heading": "C级",
+          "path": "n409.htm",
+          "lines": [
+            17,
+            24
+          ],
+          "price": null,
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "409-B",
+          "level": "B",
+          "heading": "B级",
+          "path": "n409.htm",
+          "lines": [
+            25,
+            32
+          ],
+          "price": null,
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "409-A",
+          "level": "A",
+          "heading": "A级",
+          "path": "n409.htm",
+          "lines": [
+            33,
+            41
+          ],
+          "price": null,
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级写轮眼技能树",
+          "traits": "提升-洞察眼（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "409-S",
+          "level": "S",
+          "heading": "S级",
+          "path": "n409.htm",
+          "lines": [
+            42,
+            50
+          ],
+          "price": null,
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "无",
+          "skills": "开启S级轮回眼技能树",
+          "traits": "轮回眼（四特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n1777.htm",
+      "name": "欲与魔行篇",
+      "category": "修真",
+      "directory": "资源部分/修真/东方修真",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "风度",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "1777-2",
+      "bonus": "修行",
+      "conversion": "不适用",
+      "pools": [
+        "炁"
+      ],
+      "skillTree": true,
+      "tags": [
+        "基因锁",
+        "意志力",
+        "心魔",
+        "真元力"
+      ],
+      "summary": "第一层开启D级技能树，偶数层提升风度、耐力。第九层可度过心魔并将炁凝练为真元力。",
+      "note": null,
+      "routes": {
+        "欲与魔行篇": [
+          "1777-1",
+          "1777-2",
+          "1777-3",
+          "1777-4",
+          "1777-5",
+          "1777-6",
+          "1777-7",
+          "1777-8",
+          "1777-9"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "1777-1",
+          "level": "1",
+          "heading": "第一层",
+          "path": "n1777.htm",
+          "lines": [
+            5,
+            12
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": "炁",
+          "skills": "开启D级技能树",
+          "traits": "醒神（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-2",
+          "level": "2",
+          "heading": "第二层",
+          "path": "n1777.htm",
+          "lines": [
+            13,
+            18
+          ],
+          "price": "18XP",
+          "attributes": "风度+2，耐力+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "修身（二特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-3",
+          "level": "3",
+          "heading": "第三层",
+          "path": "n1777.htm",
+          "lines": [
+            19,
+            25
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "神之蕴（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-4",
+          "level": "4",
+          "heading": "第四层",
+          "path": "n1777.htm",
+          "lines": [
+            26,
+            31
+          ],
+          "price": "28XP",
+          "attributes": "风度+3，耐力+3",
+          "fixed": {
+            "风度": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "灵光一闪（二特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-5",
+          "level": "5",
+          "heading": "第五层",
+          "path": "n1777.htm",
+          "lines": [
+            32,
+            39
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "同行（三特性）、提升-醒神",
+          "conversion": null
+        },
+        {
+          "id": "1777-6",
+          "level": "6",
+          "heading": "第六层",
+          "path": "n1777.htm",
+          "lines": [
+            40,
+            46
+          ],
+          "price": "54XP",
+          "attributes": "风度+4，耐力+4",
+          "fixed": {
+            "风度": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "照观己身（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-7",
+          "level": "7",
+          "heading": "第七层",
+          "path": "n1777.htm",
+          "lines": [
+            47,
+            54
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "同心（四特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-8",
+          "level": "8",
+          "heading": "第八层",
+          "path": "n1777.htm",
+          "lines": [
+            55,
+            60
+          ],
+          "price": "88XP",
+          "attributes": "风度+6，耐力+6",
+          "fixed": {
+            "风度": 6,
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "提升—同行（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "1777-9",
+          "level": "9",
+          "heading": "第九层",
+          "path": "n1777.htm",
+          "lines": [
+            61,
+            68
+          ],
+          "price": "S+9600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "无",
+          "traits": "无尽（四特性）",
+          "conversion": null
+        }
+      ]
+    },
+    {
+      "id": "n75.htm",
+      "name": "卡巴拉火剑之路",
+      "category": "修真",
+      "directory": "资源部分/修真/西方修真",
+      "essence": "魔幻本质",
+      "form": "成长",
+      "rank": null,
+      "bloodClass": null,
+      "human": null,
+      "attributes": [
+        "风度",
+        "感知",
+        "耐力"
+      ],
+      "allocation": "双属性",
+      "firstAttributeNode": "736-2",
+      "bonus": "修行",
+      "conversion": "不适用",
+      "pools": [
+        "无"
+      ],
+      "skillTree": true,
+      "tags": [
+        "分支路线",
+        "基因锁",
+        "质点",
+        "属性组合变化"
+      ],
+      "summary": "未失去基因锁方可兑换。第一层后分三柱，温和之柱再分三路，第九层汇合。质点允许有条件转向。",
+      "note": "仅列常规路线。质点同级或下一级转向须按总纲核对，每级至多一次。",
+      "routes": {
+        "慈悲之柱": [
+          "75-1",
+          "736-2",
+          "736-3",
+          "736-4",
+          "736-5",
+          "736-6",
+          "736-7",
+          "736-8",
+          "75-9"
+        ],
+        "严厉之柱": [
+          "75-1",
+          "738-2",
+          "738-3",
+          "738-4",
+          "738-5",
+          "738-6",
+          "738-7",
+          "738-8",
+          "75-9"
+        ],
+        "偏恩之路": [
+          "75-1",
+          "737-2",
+          "737-3",
+          "737-4",
+          "2035-5",
+          "2035-6",
+          "2035-7",
+          "736-8",
+          "75-9"
+        ],
+        "均衡之路": [
+          "75-1",
+          "737-2",
+          "737-3",
+          "737-4",
+          "2036-5",
+          "2036-6",
+          "2036-7",
+          "2036-8",
+          "75-9"
+        ],
+        "形偏之路": [
+          "75-1",
+          "737-2",
+          "737-3",
+          "737-4",
+          "2037-5",
+          "2037-6",
+          "2037-7",
+          "738-8",
+          "75-9"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "75-1",
+          "level": "1",
+          "heading": "第一层：王国（Malkuth）",
+          "path": "n75.htm",
+          "lines": [
+            8,
+            18
+          ],
+          "price": "D+600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启D级卡巴拉火剑之路技能树",
+          "traits": "解惑者-尚达奉（七正三负特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-2",
+          "level": "2",
+          "heading": "第二层",
+          "path": "n736.htm",
+          "lines": [
+            3,
+            9
+          ],
+          "price": "18XP",
+          "attributes": "风度+2 感知+2",
+          "fixed": {
+            "风度": 2,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "通向希望（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "737-2",
+          "level": "2",
+          "heading": "第二层：基盘（Yesod）",
+          "path": "n737.htm",
+          "lines": [
+            1,
+            8
+          ],
+          "price": "18XP",
+          "attributes": "风度+2 耐力+1 感知+1",
+          "fixed": {
+            "风度": 2,
+            "耐力": 1,
+            "感知": 1
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "警戒者-加百列（三正一负特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-2",
+          "level": "2",
+          "heading": "第二层",
+          "path": "n738.htm",
+          "lines": [
+            1,
+            6
+          ],
+          "price": "18XP",
+          "attributes": "风度+2 耐力+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "迎来胜利（双特）",
+          "conversion": null
+        },
+        {
+          "id": "736-3",
+          "level": "3",
+          "heading": "第三层：荣光（Hod）",
+          "path": "n736.htm",
+          "lines": [
+            10,
+            17
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级卡巴拉火剑之路技能树",
+          "traits": "神治愈-拉斐尔（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "737-3",
+          "level": "3",
+          "heading": "第三层",
+          "path": "n737.htm",
+          "lines": [
+            9,
+            15
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级卡巴拉火剑之路技能树",
+          "traits": "源初觉醒（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-3",
+          "level": "3",
+          "heading": "第三层：永恒（Netsah）",
+          "path": "n738.htm",
+          "lines": [
+            7,
+            13
+          ],
+          "price": "C+1200",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启C级卡巴拉火剑之路技能树",
+          "traits": "天之钥-亚纳尔（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-4",
+          "level": "4",
+          "heading": "第四层",
+          "path": "n736.htm",
+          "lines": [
+            18,
+            25
+          ],
+          "price": "28XP",
+          "attributes": "风度+3 感知+3",
+          "fixed": {
+            "风度": 3,
+            "感知": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "真知（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "737-4",
+          "level": "4",
+          "heading": "第四层：美（Tiphareth）",
+          "path": "n737.htm",
+          "lines": [
+            16,
+            25
+          ],
+          "price": "28XP",
+          "attributes": "风度+2 耐力+2 感知+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "树之心-米迦勒（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-4",
+          "level": "4",
+          "heading": "第四层",
+          "path": "n738.htm",
+          "lines": [
+            14,
+            19
+          ],
+          "price": "28XP",
+          "attributes": "风度+3 耐力+3",
+          "fixed": {
+            "风度": 3,
+            "耐力": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "接近火焰（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-5",
+          "level": "5",
+          "heading": "第五层：慈悲（Chesed）",
+          "path": "n736.htm",
+          "lines": [
+            26,
+            33
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级卡巴拉火剑之路技能树",
+          "traits": "授袍人-然德基尔（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-5",
+          "level": "5",
+          "heading": "第五层：严厉（Geburah）",
+          "path": "n738.htm",
+          "lines": [
+            20,
+            26
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级卡巴拉火剑之路技能树",
+          "traits": "仰神者-卡麦尔（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2035-5",
+          "level": "5",
+          "heading": "第五层",
+          "path": "n2035.htm",
+          "lines": [
+            3,
+            15
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级卡巴拉火剑之路技能树",
+          "traits": "我为世界（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2036-5",
+          "level": "5",
+          "heading": "第五层",
+          "path": "n2036.htm",
+          "lines": [
+            3,
+            9
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级卡巴拉火剑之路技能树",
+          "traits": "提升-源初觉醒（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2037-5",
+          "level": "5",
+          "heading": "第五层",
+          "path": "n2037.htm",
+          "lines": [
+            3,
+            14
+          ],
+          "price": "B+2400",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启B级卡巴拉火剑之路技能树",
+          "traits": "内圣外神（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-6",
+          "level": "6",
+          "heading": "第六层",
+          "path": "n736.htm",
+          "lines": [
+            34,
+            39
+          ],
+          "price": "54XP",
+          "attributes": "风度+4 感知+4",
+          "fixed": {
+            "风度": 4,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "恩典（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-6",
+          "level": "6",
+          "heading": "第六层",
+          "path": "n738.htm",
+          "lines": [
+            27,
+            32
+          ],
+          "price": "54XP",
+          "attributes": "风度+4 耐力+4",
+          "fixed": {
+            "风度": 4,
+            "耐力": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "罪痕（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "2035-6",
+          "level": "6",
+          "heading": "第六层",
+          "path": "n2035.htm",
+          "lines": [
+            16,
+            24
+          ],
+          "price": "54XP",
+          "attributes": "风度+2 耐力+2 感知+4",
+          "fixed": {
+            "风度": 2,
+            "耐力": 2,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "提升-我为世界（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "2036-6",
+          "level": "6",
+          "heading": "第六层：知识（Daath）",
+          "path": "n2036.htm",
+          "lines": [
+            10,
+            17
+          ],
+          "price": "54XP",
+          "attributes": "风度+2 耐力+3 感知+3",
+          "fixed": {
+            "风度": 2,
+            "耐力": 3,
+            "感知": 3
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "机械降神（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "2037-6",
+          "level": "6",
+          "heading": "第六层",
+          "path": "n2037.htm",
+          "lines": [
+            15,
+            21
+          ],
+          "price": "54XP",
+          "attributes": "风度+2 耐力+4 感知+2",
+          "fixed": {
+            "风度": 2,
+            "耐力": 4,
+            "感知": 2
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "提升-内圣外神（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-7",
+          "level": "7",
+          "heading": "第七层：智慧（Chhokmah）",
+          "path": "n736.htm",
+          "lines": [
+            40,
+            46
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级卡巴拉火剑之路技能树",
+          "traits": "秘境者-拉结尔（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-7",
+          "level": "7",
+          "heading": "第七层：理解（Binah）",
+          "path": "n738.htm",
+          "lines": [
+            33,
+            39
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级卡巴拉火剑之路技能树",
+          "traits": "圣导师-亚夫结（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2035-7",
+          "level": "7",
+          "heading": "第七层",
+          "path": "n2035.htm",
+          "lines": [
+            25,
+            46
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级卡巴拉火剑之路技能树",
+          "traits": "提升-我为世界（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2036-7",
+          "level": "7",
+          "heading": "第七层",
+          "path": "n2036.htm",
+          "lines": [
+            18,
+            24
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "提升-源初觉醒（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2037-7",
+          "level": "7",
+          "heading": "第七层",
+          "path": "n2037.htm",
+          "lines": [
+            22,
+            30
+          ],
+          "price": "A+4800",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启A级卡巴拉火剑之路技能树",
+          "traits": "提升-内圣外神（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "736-8",
+          "level": "8",
+          "heading": "第八层",
+          "path": "n736.htm",
+          "lines": [
+            47,
+            52
+          ],
+          "price": "88XP",
+          "attributes": "感知+6",
+          "fixed": {
+            "感知": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "真视（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "738-8",
+          "level": "8",
+          "heading": "第八层",
+          "path": "n738.htm",
+          "lines": [
+            40,
+            45
+          ],
+          "price": "88XP",
+          "attributes": "耐力+6",
+          "fixed": {
+            "耐力": 6
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "承受（三特性）",
+          "conversion": null
+        },
+        {
+          "id": "2036-8",
+          "level": "8",
+          "heading": "第八层",
+          "path": "n2036.htm",
+          "lines": [
+            25,
+            30
+          ],
+          "price": "88XP",
+          "attributes": "风度+4 耐力+4 感知+4",
+          "fixed": {
+            "风度": 4,
+            "耐力": 4,
+            "感知": 4
+          },
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": null,
+          "traits": "提升-源初觉醒（双特性）",
+          "conversion": null
+        },
+        {
+          "id": "75-9",
+          "level": "9",
+          "heading": "第九层：至高冠冕（Kether）",
+          "path": "n75.htm",
+          "lines": [
+            19,
+            31
+          ],
+          "price": "S+9600",
+          "attributes": null,
+          "fixed": {},
+          "free": 0,
+          "cap": null,
+          "pool": null,
+          "skills": "开启S级卡巴拉火剑之路技能树",
+          "traits": "原人-以诺（三特性）",
+          "conversion": null
+        }
+      ]
+    }
+  ]
+}

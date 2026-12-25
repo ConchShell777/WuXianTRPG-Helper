@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物卡 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="book.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3ede1;color:#372b24;font:14px/1.65 "Microsoft YaHei",sans-serif}
+header{background:#30251f;color:#ffe8b2;border-bottom:3px solid #be9546}
+.wrap,main{width:min(1120px,94%);margin:auto}
+.wrap,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.wrap{padding:14px 0}a{color:inherit;text-decoration:none}b,h1,h2,h3{font-family:Georgia,SimSun,serif}b{font-size:19px}
+button,select,input,textarea{font:inherit;color:inherit;background:#fffdf7;border:1px solid #d7c7ac;border-radius:5px;padding:7px 11px;min-width:0}
+button,select{cursor:pointer;color:#583f2c}button:hover,input:focus,textarea:focus,select:focus{outline:1px solid #ba954f}
+.on{background:#862f2c;color:white;border-color:#862f2c}
+.push{margin-left:auto}small{font-size:12px;color:#947655}header small{color:#edcf92}
+h1{margin:20px 0 10px;font-size:29px;overflow-wrap:anywhere}h2{font-size:20px;margin:0 0 14px}h3{margin:16px 0 6px;color:#853632}
+nav{margin:16px 0;border-bottom:1px solid #cbb998;gap:0}nav button{background:none;border:0;border-radius:0;padding:11px 16px}
+nav .on{background:none;color:#8c3028;border-bottom:3px solid}
+section,article,.stat{background:#fffcf4;border:1px solid #d9caaf;border-radius:8px;padding:20px;margin-bottom:14px;overflow-wrap:anywhere}
+.grid,.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(103px,1fr));gap:6px}
+.stat{padding:10px;text-align:center;margin:0;color:#866743;font-size:12px}.stat strong{display:block;color:#612b24;font: bold 23px Georgia;margin-top:5px}
+label{display:block;color:#816444;font-size:13px}label input,label textarea,label select{width:100%;display:block;margin-top:4px;font-size:15px;color:#30251f}
+textarea{resize:vertical;min-height:92px}.wide{grid-column:1/-1}
+p{white-space:pre-wrap;margin:3px 0 9px;color:#36281f;font-size:15px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;min-width:515px}th,td{padding:6px;border-bottom:1px solid #ece2ce}td input{width:100%;text-align:center;padding:6px}th{white-space:nowrap;color:#836947}
+summary{cursor:pointer;color:#702c26;font-weight:bold;font-size:16px}summary span{display:inline-block;font-size:13px;font-weight:400;color:#816444;margin-left:12px}details{border-top:1px solid #ebdfc8;padding:13px 0}details p{max-height:55vh;overflow:auto}#q{flex:1;min-width:140px}
+#list{margin-top:14px}main{padding-bottom:70px}
+@media(max-width:620px){section,article{padding:13px}nav button{padding:9px}header small{width:100%}.stats{grid-template-columns:repeat(3,1fr)}}
+
+#life{margin:12px 0;padding:12px 16px}
+.meter{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:8px 0}
+.meter div{background-image:linear-gradient(to right,transparent calc(100% - 1px),#fff9 0)}
+#life i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.tone0{background-color:#477c63}.tone1{background-color:#d29b40}.tone2{background-color:#b64336}.tone3{background-color:#452e46}
+#life details{padding:6px 0 0;margin-top:8px}#life summary{font-size:13px}
+.ledger{table-layout:fixed;min-width:575px;margin:12px 0}.ledger th:first-child{width:34%}.ledger th:last-child{width:80px}
+#balance{background:#f4ebd9;padding:12px;margin-top:14px;line-height:2}
+.stat strong{font-size:19px}
+
+.attrScroll{overflow-x:auto;margin:12px 0;overscroll-behavior-x:contain}
+.attrScroll table{width:max-content;min-width:100%}
+.attrScroll td,.attrScroll th{min-width:123px}
+.attrScroll th:first-child{position:sticky;left:0;background:#fff9ea;box-shadow:2px 0 #e5d6be}
+.attrScroll input{width:104px}
+.attrScroll button{font-size:12px;padding:4px}
+dialog{margin:auto;width:min(385px,94%);padding:24px;border:1px solid #b18c52;border-radius:12px;background:#fffcf4;color:#583f2c}
+dialog::backdrop{background:#21191388}
+dialog label{margin:10px 0}
+dialog select{width:100%}
+#quote{margin:16px 0;color:#862f2c}
+#top.fixed{position:sticky;top:0;z-index:5;background:#f3ede1;padding:4px 0 8px;box-shadow:0 6px 7px -7px #553b23;max-height:65vh;overflow:auto}
+#name{min-width:0;flex:1}
+.red,#warning{color:#b62323;font-size:13px}
+.drop{outline:3px dashed #ae7a28}
+.handle{display:inline-block;width:24px;user-select:none;cursor:grab;font-size:20px}
+.ledger td:first-child input{width:calc(100% - 34px)}
+.ledger .auto{background:#f5ebd6}
+.ledger th:last-child{width:135px}
+.ledger button{padding:5px}
+#dose{width:78px;text-align:center}
+.vitals{margin-top:10px;gap:5px}
+.vitals button{padding:5px 8px}
+button:disabled{opacity:.55;cursor:default}
+
+#top.fixed~nav{position:sticky;top:var(--head);z-index:4;background:#f3ede1}
+#reading{display:flex;align-items:flex-start;gap:16px}
+#page{min-width:0;flex:1}
+#outline{position:sticky;top:var(--offset);overflow:auto;max-height:calc(100vh - var(--offset) - 16px);width:160px;border-left:2px solid #c9ae75}
+#outline button{display:block;background:none;border:none;text-align:left;width:100%;font-weight:bold;overflow-wrap:anywhere}
+#outline .sub{padding-left:24px;font-weight:normal;font-size:13px}
+#outline button:hover{background:#e8ddc6}
+#page :is(h2,h3,label,summary,article){scroll-margin-top:var(--offset)}
+#gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#gauges article{padding:12px;margin:0}
+#gauges input{width:65px}
+#gauges progress{width:100%;accent-color:#357c76}
+.formula,.suggest{margin:8px 0}
+.formula button,.suggest button{padding:4px 8px}
+.addPool{width:100%;border:1px dashed #a07f46}
+[data-pool] h3{margin-top:0}
+[data-pool] textarea{min-height:140px}
+@media(max-width:800px){#gauges{grid-template-columns:1fr}#reading{display:block}#outline{background:#f3ede1;width:100%;white-space:nowrap;z-index:2;position:static;margin-bottom:8px}#outline button{display:inline-block;width:auto}#gauges button{padding:5px}}
+
+textarea{field-sizing:content;overflow-y:hidden;resize:none}
+#page.gear label[data-jump]{font-size:18px;font-weight:600;color:#78372a;min-width:0}
+#page.gear label :is(p,textarea){font-size:15px;font-weight:400}
+#page.single .grid{grid-template-columns:minmax(0,1fr)}
+#layout{float:right}
+.otherFields{padding:10px;background:#f4eddf;border-radius:6px;margin-bottom:8px}
+.otherFields input{width:100%;margin-bottom:8px}
+.otherFields div{max-height:185px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px}
+.otherFields button{padding:4px 8px}
+
+.attrScroll.compact :is(th,td){min-width:64px;padding:7px 9px}
+.compact [data-total],.compact [data-leg]{font-weight:bold;color:#823528;background:#f6eddb}
+.adjustment{border-top:1px solid #ded1ba;padding:14px 0}
+.adjustment h3{margin:0;min-width:120px}
+.adjustment .row{margin:6px 0}
+.adjustment input{width:130px}
+.adjustment input.expression{width:100%;font-size:15px}
+.adjustment details{border:0;padding:4px 0}
+.adjustment summary{font-size:14px}
+.adjustment output{font-weight:bold;color:#862f2c}
+
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.term{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#edf5f7;color:#23566a;border:1px solid #bed6dd;border-radius:6px;max-width:100%;flex-wrap:wrap}
+.term span{overflow-wrap:anywhere}
+.term strong{font-size:18px}
+.term button{font-size:12px;padding:3px 7px;color:inherit;background:transparent;border-color:currentColor}
+.term.bonus{background:#fcf1d8;color:#805617;border-color:#e6ce97}
+.term.bonus input{padding:5px}
+.term.bonus input[type=number]{width:72px}
+.termEditor{padding:10px;background:#edf5f7;border-radius:6px}
+
+.adjustment input.expression{flex:1;width:auto}
+.stickyBalance{position:sticky;top:var(--offset,0px);z-index:3;box-shadow:0 3px 8px #43281417;padding:9px 14px}
+.stickyBalance #balance{margin:0;padding:5px}
+[data-attack] h3{font-size:19px}
+.attackLine{border-top:1px solid #e4d5bb;padding:9px 0}
+.attackLine output{font-weight:bold;color:#862f2c}
+.attackLine input{width:115px;padding:5px}
+.attackLine .term{padding:5px 7px}
+.attackLine .term input[data-piece="formula"]{width:145px}
+.attackMini{display:flex;flex-wrap:wrap;gap:10px}
+.attackMini .attackLine{flex:1;min-width:min(220px,100%)}
+.attackMini .term input{width:85px!important}
+.attackLine .term{max-width:100%}
+.attackLine .term input{max-width:100%}
+.attackLine .term small{color:#9d2923}
+[data-attack] .grid{margin:12px 0}
+.tempControls{display:inline-flex;align-items:center;gap:6px}
+.attrScroll .tempControls button{font-size:14px;line-height:1;width:24px;height:24px;padding:0}
+.compact [data-total]{white-space:nowrap}
+#clearTemp:disabled{opacity:.55}
+
+#specialList{margin:14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#specialList article{padding:12px;margin:0;min-width:0}
+#specialList output{font-weight:bold;color:#862f2c}
+#specialList .row{margin-top:6px}
+#defense .adjustment{scroll-margin-top:var(--offset);padding:8px 0;border:0}
+#defense .adjustment>.row{margin:0}
+#defense .adjustment h3{min-width:100px}
+#defense .terms{margin:5px 0}
+#defense .term{padding:5px 8px}
+.poolEquation{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.poolEquation input{flex:1 1 180px}
+.poolEquation output{font-weight:bold;color:#862f2c;font-size:16px}
+@media(max-width:720px){
+ #specialList{grid-template-columns:1fr}
+
+}
+</style><link rel="stylesheet" href="mobile.css">
+<header><div class="wrap"><a href="search.html">‹ 典籍检索</a><a href="atlas.html">物品图鉴</a><a href="enhancements.html">本源图鉴</a><a href="abilities.html">技法图鉴</a><b>人物卡</b><select id="cards" aria-label="角色"></select><button id="create">＋ 新建</button><button id="backup">导出</button><button id="restore">导入</button><input hidden id="file" type="file" accept=".json"><small class="push" id="status">本机保存</small><button id="mode" class="on"></button></div></header>
+<main><div id="top"><div class="row"><h1 id="name"></h1><small id="warning" role="status"></small><button id="topMode" class="on"></button><button id="pin">固定顶部</button></div><div id="stats" class="stats"></div></div><section id="life"></section><div id="gauges"></div><nav></nav><div id="reading"><aside id="outline"></aside><div id="page"></div></div></main>
+<dialog id="panel"></dialog><script src="mobile.js"></script><script src="huanwu.js"></script><script src="character.js"></script><script src="character-rules.js"></script><script src="character-ledger.js"></script><script src="pool-data.js"></script><script src="character-pools.js"></script><script src="character-adjust.js"></script><script src="character-combat.js"></script><script src="character-defense.js"></script><script src="character-ui.js"></script></html>
+
+
+

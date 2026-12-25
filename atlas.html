@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资源图鉴 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="book.svg"><link rel="stylesheet" href="atlas.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor"><path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 7 36 11 33 27 20 38 7 27Z M20 7 7 27H33Z M20 7V2 M7 27 4 29 M33 27 36 29"/></svg>无限典籍</div>
+<nav><a href="search.html">典籍检索</a><strong>物品图鉴</strong><a href="enhancements.html">本源图鉴</a><a href="abilities.html">技法图鉴</a><a href="character.html">人物卡</a></nav><small>RM3.1 热更版</small></header>
+<div class="toolbar"><div id="cats"></div>
+<div class="search"><select aria-label="搜索范围" id="scope"><option>全文</option><option>名称</option></select><input type="search" id="q" placeholder="搜索物品、效果或标签，空格组合，-词排除" aria-label="搜索物品"></div>
+<button id="filtersBtn">筛选</button></div>
+<main>
+<aside><div class="row top"><b>筛选条件</b><button id="negative" title="开启后，点击条件可排除匹配项" aria-pressed="false">排除</button><button id="reset">重置</button><button id="done">完成</button></div>
+<div id="filterScroll">
+<details id="fitPanel"><summary>角色适配 <small id="fitName">未启用</small></summary>
+<select id="hero" aria-label="选择人物卡"><option value="">不使用人物卡</option></select>
+<select id="fitMode" aria-label="前提匹配状态" disabled><option value="">全部，显示核对结果</option><option value="possible">隐藏已知不满足</option><option>数值满足</option><option>需核对</option><option>数值不足</option><option>未注明前提</option></select>
+<small id="fitHint"></small></details>
+<details class="limits" open><summary>数值与前提</summary>
+<label>奖励点上限<input id="budget" type="number" min="0" placeholder="不限"></label>
+<label>体积上限<input id="maxVolume" type="number" min="0" step="any" placeholder="不限"></label>
+<label>武器伤害下限<input id="minDamage" type="number" min="0" placeholder="不限"></label>
+<small>只比较已标明的数值。奖励点不含支线，伤害不含额外效果。</small>
+<label><input type="checkbox" id="noReq"> 未注明使用前提</label></details>
+<div id="facets"></div></div></aside>
+<div class="grip" data-side="left"></div>
+<section><div class="tools">
+<div class="row"><select id="status" aria-label="浏览状态"><option>全部物品</option><option>我的收藏</option><option>未浏览</option><option>已忽略</option></select><small id="count" aria-live="polite"></small><div id="modes"></div></div>
+<div id="sorts"></div><div id="chips"></div></div>
+<div id="list">正在读取 RM3.1 物品…</div></section>
+<div class="grip" data-side="right"></div>
+<article id="reader"></article>
+</main>
+<dialog id="editor"><form id="edform"><h2>编辑物品</h2>
+<label>摘要<textarea id="summary" rows="5" placeholder="留空沿用原预览"></textarea></label>
+<label>功能标签（空格分隔）<textarea id="tags" rows="2" required></textarea></label>
+<label>物品大类<select id="category"></select></label>
+<label>细分类型<input id="types"></label>
+<label>属性加成<input id="bonus"></label>
+<label>倾向属性<input id="attrs"></label>
+<small>仅保存到当前浏览器，不更改规则书原文。</small>
+<div class="row"><button type="button" id="restore">恢复默认</button><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="terms.js"></script><script src="assess.js"></script><link rel="stylesheet" href="favorites.css"><script src="favorites.js"></script><script src="atlas.js"></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RM3.1 · 物品整理核对</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:0 18px 60px;background:#f7f3e9;color:#3d3024;font:16px/1.7 "Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;background:#f7f3e9;padding:14px 0;border-bottom:2px solid #bd9d66}h1{font:700 22px Georgia,serif;margin:0 0 12px}small{font-size:13px;color:#795f40}
+nav{display:flex;gap:6px;flex-wrap:wrap}input,select,button{font:inherit;background:#fffdf7;color:inherit;border:1px solid #d6c6a7;border-radius:5px;padding:5px 9px}input{flex:1;min-width:155px}button,summary{cursor:pointer}button:hover{background:#f3e5c0}article{padding:16px 0;border-bottom:1px solid #dacdb6}h2{font-size:18px;margin:0}p{white-space:pre-wrap;margin:7px 0;overflow-wrap:anywhere}summary{font-size:14px;color:#855420}details p{background:#fffcf4;padding:16px}article button{font-size:13px;padding:1px 7px;margin:2px 5px 2px 0;color:#2a655c;background:#edf4ee;border:0}#more{margin-top:16px}#count{float:right}
+</style>
+<header><small id="count"></small><h1>RM3.1 · 物品整理核对</h1>
+<nav><input id="q" type="search" placeholder="名称、标签或全文，空格组合"><select id="cat"><option value="">全部分类</option><option>武器</option><option>防具</option><option>辅助物品</option><option>消耗品</option></select>
+<select id="scope"><option value="">全部记录</option><option value="02">本次整理</option><option value="01">第一批</option><option value="00">早期样例</option></select><select id="mode"><option value="">全部预览</option><option>摘要</option><option>原文摘录</option></select><button id="reset">重置</button></nav></header>
+<main></main><button id="more">查看更多</button>
+<script type="application/json" id="data">DATA_HERE</script>
+<script>
+const $=id=>document.getElementById(id),items=JSON.parse($('data').textContent),main=document.querySelector('main')
+let found=[],offset=0
+function add(parent,tag,value){
+ const el=document.createElement(tag);el.textContent=value;parent.append(el);return el
+}
+function more(){
+ for(const b of found.slice(offset,offset+40)){
+  const a=add(main,'article','')
+  add(a,'h2',b.name+'　'+b.price)
+  add(a,'small',b.categoryHint+' · '+b.source+' · '+b.type)
+  add(a,'p',b.preview)
+  for(const tag of b.tags)add(a,'button',tag).onclick=()=>{$('q').value=tag;render()}
+  const d=add(a,'details','');add(d,'summary','核对完整原文');add(d,'p',b.text)
+ }
+ offset+=40;$('more').hidden=offset>=found.length
+}
+function render(){
+ const words=$('q').value.trim().toLowerCase().split(/\s+/)
+ found=items.filter(b=>['cat','scope','mode'].every((id,i)=>!$(id).value||$(id).value===[b.categoryHint,b.batch,b.type][i])&&words.every(w=>b.search.includes(w)))
+ $('count').textContent=found.length+' / '+items.length+' 条'
+ main.replaceChildren();offset=0;more();window.scrollTo(0,0)
+ if(!found.length)add(main,'p','没有匹配的物品，请调整筛选条件。')
+}
+for(const b of items)b.search=[b.name,b.source,b.preview,b.text,...b.tags].join(' ').toLowerCase()
+$('reset').onclick=()=>{document.querySelectorAll('input,select').forEach(e=>e.value='');render()}
+$('more').onclick=more
+document.querySelector('nav').oninput=render
+render()
+</script></html>
