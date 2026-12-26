@@ -404,4 +404,13 @@ for(const k of ['','血统','改造','瞳术','修真']){
 $('more').onclick=()=>{limit+=40;render(false)};
 $('clear').onclick=()=>{chosen.clear();ranks.clear();for(const btn of document.querySelectorAll('#ranks button,#extraRanks button'))btn.setAttribute('aria-pressed',false);wanted.effects.clear();wanted.costs.clear();for(const b of $('attrs').children)b.setAttribute('aria-pressed',false);for(const s of document.querySelectorAll('select'))s.selectedIndex=0;for(const r of document.querySelectorAll('.choices input[value=""]'))r.checked=true;updatePoolOptions();$('cond').checked=true;$('deep').checked=$('withCost').checked=false;$('q').value=$('findEffect').value=$('findCost').value='';$('cats').firstChild.click()};
 document.oninput=e=>{if(e.target.id==='findCost')paintTags('costs','findCost');else if(e.target.id==='findEffect')paintTags('effects','findEffect');else render()};$('clear').click()
+window.keepAtlasQuery(()=>({cat,chosen,ranks,...wanted}),s=>{
+ cat=s.cat
+ for(const [key,set] of Object.entries({chosen,ranks,...wanted}))s[key].forEach(v=>set.add(v))
+ for(const b of document.querySelectorAll('#attrs button,#ranks button,#extraRanks button,#cats button')){
+  const id=b.parentElement.id
+  b.setAttribute('aria-pressed',id==='cats'?b.textContent===(cat||'全部'):(id==='attrs'?chosen:ranks).has(b.textContent))
+ }
+ render()
+},id=>{if(id==='poolGroup')updatePoolOptions()})
 </script></body></html>

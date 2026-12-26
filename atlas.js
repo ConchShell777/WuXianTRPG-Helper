@@ -424,6 +424,14 @@ async function init(){
    b.n=items.length;b.page=p;prepare(b);items.push(b)
   }
  }
+ window.keepAtlasQuery(()=>({category,mode,sort,direction,filters,excluded,allOf,opened,terms,negative:$('negative').classList.contains('on')}),s=>{
+  ;({category,mode,sort,direction}=s)
+  for(const [key,target] of Object.entries({filters,excluded}))target.forEach((set,i)=>s[key][i]?.forEach(v=>set.add(v)))
+  for(const [key,target] of Object.entries({allOf,opened})){target.clear();s[key].forEach(v=>target.add(v))}
+  Object.assign(terms,s.terms)
+  if(s.negative)$('negative').click()
+  chooseHero()
+ })
  render();
  const index=await (await fetch('books/rm31/index.json')).json();
  for(const x of index.files)if(x.dir.startsWith('资源部分/物品'))sources.set(x.path,x.content);

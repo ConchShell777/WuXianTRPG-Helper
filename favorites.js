@@ -198,3 +198,43 @@ document.addEventListener('DOMContentLoaded',()=>{
   panel.addEventListener('touchcancel',finish)
  }
 })
+
+// 每个图鉴在当前窗口中独立保存查询条件。
+window.keepAtlasQuery=function(read,restore,afterField){
+ if(!window.TrpgAndroid&&!matchMedia('(max-width:1050px)').matches)return
+ const key='trpg.query.v1.'+location.pathname
+ const fields=()=>Array.from(document.querySelectorAll('.toolbar input,.toolbar select,aside input,aside select,.tools input,.tools select')).filter(e=>e.id||e.type==='radio')
+ const name=e=>e.type==='radio'?e.name+':'+e.value:e.id
+ const check=e=>/^(radio|checkbox)$/.test(e.type)
+ function save(){
+  const values=Object.fromEntries(fields().map(e=>[name(e),check(e)?e.checked:e.value]))
+  try{sessionStorage.setItem(key,JSON.stringify({values,state:read()},(_,v)=>v instanceof Set||v instanceof Map?[...v]:v))}catch{}
+ }
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(key))
+  if(saved){
+   for(const e of fields()){
+    const v=saved.values[name(e)]
+    if(v===undefined)continue
+    if(check(e))e.checked=v
+    else if(!e.options||Array.from(e.options).some(o=>o.value===v))e.value=v
+    afterField?.(e.id)
+   }
+   restore(saved.state)
+  }
+ }catch(err){console.warn('未能恢复图鉴筛选',err)}
+ window.addEventListener('pagehide',save)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
+}
+window.atlasBack=function(){
+ const dialogs=[...document.querySelectorAll('dialog[open]')]
+ const popup=dialogs.find(d=>d.id!=='reader')||dialogs[0]
+ if(popup){popup.close();return true}
+ if(document.body.classList.contains('filtering')){
+  document.querySelector('#done,#finishFilters').click()
+  return true
+ }
+ const back=document.querySelector('body.readingItem #reader .back')
+ if(back){back.click();return true}
+ return false
+}

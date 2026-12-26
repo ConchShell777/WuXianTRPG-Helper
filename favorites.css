@@ -137,3 +137,7 @@ body>header nav{font:inherit}
  dialog#sharedShelf::backdrop{background:#231a1466}
  @starting-style{dialog#sharedShelf[open]{transform:translateX(100%)}}
 }
+@media(max-width:1050px){
+ .origins #facets>.poolRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+ .origins #facets .poolRow select{width:100%;box-sizing:border-box;min-height:40px;font-size:14px;padding:6px}
+}

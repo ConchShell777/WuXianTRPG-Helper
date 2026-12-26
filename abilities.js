@@ -523,6 +523,12 @@ async function init(){
   $('list').textContent='技法索引未能载入，正在从规则书恢复…';
   buildIndex((await loadBookJSON('index',15000)).files)
  }
+ window.keepAtlasQuery(()=>({cat,mode,negative,selections,all,opened}),s=>{
+  ;({cat,mode,negative}=s)
+  $('negative').classList.toggle('on',negative)
+  s.selections.forEach(([k,v])=>selections.set(k,v))
+  all.clear();opened.clear()
+  s.all.forEach(v=>all.add(v));s.opened.forEach(v=>opened.add(v))
+ })
  apply()
 }
-
