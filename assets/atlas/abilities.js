@@ -41,6 +41,11 @@ function indexPart(p){
   p.tags={...edit.tags,免疫对象:[...new Set([...edit.tags.免疫对象,...moved])],防护程度:edit.tags.防护程度.filter(v=>!moved.includes(v))}
  }
  p.note=edit?.note||'';
+ if(p.features&&!edit?.combined){
+  const sets=[p.tags,...p.features.map(x=>x.tags)];
+  p.tags=Object.fromEntries(groups.map(g=>[g,[...new Set(sets.flatMap(tags=>tags[g]))]]));
+  p.note=[p.note,...p.features.filter(x=>x.note).map(x=>x.name+'：'+x.note)].filter(Boolean).join('\n')
+ }
  p.search=null
 }
 function searchText(p){
@@ -282,6 +287,24 @@ function unlockCosts(parent){
   if(!given)skills.set(a.name.replace(/\([DCBAS]+\+\d+\)$/,''),a)
  }
 }
+// 保留原始段落 ID 以兼容旧收藏和编辑，仅在展示层合并同级特性。
+function groupTitleFeatures(parent){
+ if(parent.type!=='称号')return;
+ const rows=[];
+ for(const part of parent.parts){
+  const level=rows.at(-1);
+  if(part.kind==='trait'&&part.source==='随该级获得'&&level?.kind==='level'&&
+     !level.extra&&!level.hiddenResult&&level.stage===part.stage){
+   (level.features??=[]).push(part);
+   level.end=part.end;
+  }else rows.push(part)
+ }
+ for(const level of rows)if(level.features){
+  level.text=parent.content.slice(level.start,level.end);
+  indexPart(level)
+ }
+ parent.parts=rows
+}
 function visible(a){return !a.hiddenResult&&(!a.extra||$('includeExtras').checked)}
 function build(file,notice=''){
  const [section,type]=file.dir.split('/');
@@ -371,7 +394,10 @@ function apply(){
   if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===3)||status===1&&!db.stars[p.id])continue;
   p.hits=p.parts.filter(a=>{
    if(!visible(a))return false;
-   if(status===2&&!db.stars[a.id]||status>=4&&![db.stars[p.id],db.stars[a.id]].flat().includes($('status').value.slice(7)))return false;
+   if(status===2||status>=4){
+    const saved=[db.stars[a.id],...(a.features||[]).map(f=>db.stars[f.id])];
+    if(status===2?!saved.some(Boolean):![db.stars[p.id],...saved].flat().includes($('status').value.slice(7)))return false
+   }
    if(!tests.every(t=>t(a))||!q.every(w=>w.startsWith('-')?!searchText(a).includes(w.slice(1)):searchText(a).includes(w)))return false;
    a.fit=hero?assess(a.req,hero):null;
    return !hero||!fit||(fit==='possible'?a.fit.state!=='数值不足':a.fit.state===fit)
@@ -437,7 +463,7 @@ function edit(){
  $('editor').showModal()
 }
 function commit(value){
- if(value)db.edits[chosen.id]=value;else delete db.edits[chosen.id];
+ if(value)db.edits[chosen.id]={...value,combined:!!chosen.features};else delete db.edits[chosen.id];
  save();indexPart(chosen);$('editor').close();const y=$('list').scrollTop;draw();$('list').scrollTop=y;reader()
 }
 if(typeof document!=='undefined'){
@@ -525,6 +551,7 @@ async function init(){
   $('list').textContent='技法索引未能载入，正在从规则书恢复…';
   buildIndex((await loadBookJSON('index',15000)).files)
  }
+ pages.forEach(groupTitleFeatures);
  window.keepAtlasQuery(()=>({cat,mode,negative,selections,all,opened}),s=>{
   ;({cat,mode,negative}=s)
   $('negative').classList.toggle('on',negative)
