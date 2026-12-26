@@ -27,7 +27,7 @@ dialog#savedReading{width:min(820px,96vw)}
 @media(max-width:1050px){#favOpen{margin-left:auto!important}header small{display:none}header{gap:4px}}
 @media(max-width:650px){#favOpen span{display:none}#favOpen{padding:4px}header{padding:0 4px}header nav{gap:0;flex:1;justify-content:space-around}header nav>*,header>a,header>strong{font-size:12px;padding:13px 2px}#reading .bar{flex-wrap:wrap}.favPair button{padding:3px;font-size:12px}}
 
-#favNotice{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#38291e;color:#fff5de;border-radius:8px;padding:9px 16px;z-index:110;pointer-events:none;max-width:90vw;overflow-wrap:anywhere}
+#favNotice{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#38291e;color:#fff5de;border-radius:8px;padding:4px 9px;font:12px/1.5 "Microsoft Yahei",sans-serif;z-index:110;pointer-events:none;max-width:90vw;overflow-wrap:anywhere}
 
 /* 手机图鉴共用导航与分类栏 */
 #finishFilters{display:none}
@@ -173,3 +173,9 @@ button.atlasIgnore:hover,button.atlasIgnore[aria-pressed=true]{background:#f6dfd
 .atlasMatch button[data-match]{cursor:pointer;margin:0;padding:5px 2px;border:0;border-radius:5px;font:13px/1.5 "Microsoft Yahei",sans-serif;color:#67543d;background:transparent;white-space:nowrap}
 .atlasMatch button[data-match]:hover{background:#fffaf0}
 .atlasMatch button[data-match][aria-pressed=true]{color:white;background:#863925;font-weight:bold;box-shadow:0 1px 3px #38291e30}
+
+#sharedShelf #favNotice{left:auto;right:min(48vw,230px);transform:translateX(50%);bottom:26px}
+.favPanel .favRow [data-drop]{width:32px;height:32px;padding:0;font-size:19px}
+.favPanel .removedFav [data-read]{text-decoration:line-through;color:#897f70}
+.favPanel .removedFav [data-move]{opacity:.45;cursor:default}
+.favPanel .removedFav [data-drop]{color:#a4650b;background:#ffedc6;font-size:16px}

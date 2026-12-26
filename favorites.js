@@ -24,8 +24,8 @@ const Favorites=(()=>{
  const notice=document.createElement('div');notice.id='favNotice';notice.setAttribute('role','status');notice.hidden=true;document.body.append(notice);
  let hideNotice;
  function tell(text){
-  (document.querySelector('dialog[open]#reader')||document.body).append(notice);
-  notice.textContent=text;notice.hidden=false;clearTimeout(hideNotice);hideNotice=setTimeout(()=>notice.hidden=true,1700)
+  (drawer.open?drawer:document.querySelector('dialog[open]#reader')||document.body).append(notice);
+  notice.textContent=text;notice.hidden=false;clearTimeout(hideNotice);hideNotice=setTimeout(()=>notice.hidden=true,1200)
  }
  const close='<form method="dialog"><button class="primary">关闭</button></form>';
  drawer.innerHTML='<div class="favHead"><b>共享收藏夹</b>'+close+'</div><input id="savedSearch" type="search" placeholder="搜索三个图鉴的收藏"><div id="savedGroups"></div>';
@@ -33,8 +33,13 @@ const Favorites=(()=>{
  preview.innerHTML='<div class="favHead"><b></b>'+close+'</div><div class="favText"></div>';
  const cache=new Map(),requests={};
  const categories=new Map();
+ // Keep the current shelf order and metadata even after removing a saved entry.
+ const removed=new Map();
+ let order=[];
+ function displayed(id){return state.entries[id]||removed.get(id)}
+ drawer.addEventListener('close',()=>{removed.clear();order=[];notice.hidden=true});
  function category(id){
-  const entry=state.entries[id];
+  const entry=displayed(id);
   return entry?.category||categories.get(id)||categories.get('page:'+(entry?.path||id.split(':')[1].split('#')[0]))
  }
  function resourceLabel(id){
@@ -56,7 +61,7 @@ const Favorites=(()=>{
   }).catch(()=>{delete requests[type]});
   return requests[type]
  }
- function name(id){return state.entries[id]?.name||cache.get(id)?.name||id.split(':')[1]}
+ function name(id){return displayed(id)?.name||cache.get(id)?.name||id.split(':')[1]}
  function buttons(type,id,title,compact=false,path='',kind=''){
   const ref=type+':'+id,on=!!state.entries[ref];
   if(kind)categories.set(ref,kind);
@@ -79,11 +84,20 @@ const Favorites=(()=>{
  function groupTitle(g,i){
   return '<div class="favHead"><b>'+esc(g)+'</b><button data-priority="'+i+'" aria-pressed="'+(state.priority===g)+'">'+(state.priority===g?'★ 优先置入':'设为优先')+'</button><button data-rename="'+i+'">改名</button><button data-remove="'+i+'">删除</button></div>'
  }
+ function savedRow(id){
+  const off=!state.entries[id],action=off?'重新收藏':'取消收藏';
+  return '<div class="favRow'+(off?' removedFav':'')+'"><button data-read="'+esc(id)+'"><small>'+esc(resourceLabel(id))+'</small> '+esc(name(id))+'</button>'+
+   '<button data-move="'+esc(id)+'" '+(off?'disabled':'')+'>分组</button>'+
+   '<button data-drop="'+esc(id)+'" title="'+action+'" aria-label="'+action+'">'+(off?'★':'×')+'</button></div>'
+ }
  function draw(){
-  const q=el('savedSearch').value.trim().toLowerCase(),all=Object.keys(state.entries).reverse();
+  const q=el('savedSearch').value.trim().toLowerCase();
+  const known=new Set(order);
+  order=[...Object.keys(state.entries).filter(id=>!known.has(id)).reverse(),...order.filter(displayed)];
+  const all=order;
   el('savedGroups').innerHTML=[...state.groups,null].map((g,i)=>{
-   const rows=all.filter(id=>(g===null?!state.entries[id].groups.length:state.entries[id].groups.includes(g))&&name(id).toLowerCase().includes(q));
-   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(id=>'<div class="favRow"><button data-read="'+esc(id)+'"><small>'+esc(resourceLabel(id))+'</small> '+esc(name(id))+'</button><button data-move="'+esc(id)+'">分组</button><button data-drop="'+esc(id)+'" title="取消收藏">★</button></div>').join('')||'<small>暂无条目</small>')+'</section>'
+   const rows=all.filter(id=>(g===null?!displayed(id).groups.length:displayed(id).groups.includes(g))&&name(id).toLowerCase().includes(q));
+   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(savedRow).join('')||'<small>暂无条目</small>')+'</section>'
   }).join('')+'<button id="addSavedGroup">＋ 新建收藏夹</button>'
  }
  function groups(){
@@ -111,11 +125,11 @@ const Favorites=(()=>{
   if(e.target.closest('[data-act="folders"]'))return choose(target);
   if(e.target.closest('[data-act="star"]')){
    change(()=>{if(state.entries[target.ref])delete state.entries[target.ref];else add(state.priority)});
-   tell(state.entries[target.ref]?'已收藏至「'+(state.priority||'未分组')+'」':'已取消收藏')
+   tell(state.entries[target.ref]?'已收藏':'已取消收藏')
   }
  },true);
  open.onclick=async()=>{
-  state=load();draw();ignoredList();drawer.showModal();
+  removed.clear();order=[];state=load();draw();ignoredList();drawer.showModal();
   await Promise.all([...new Set(Object.keys(state.entries).filter(id=>(!state.entries[id].name&&!cache.has(id))||(!id.startsWith('item:')&&!category(id))).map(id=>id.split(':')[0]))].map(resolve));draw()
  };
  el('savedSearch').oninput=draw;
@@ -124,12 +138,25 @@ const Favorites=(()=>{
   const d=b.dataset;
   if(b.id==='addSavedGroup')return create(prompt('新收藏夹名称'),false);
   if(d.move)return choose({ref:d.move,title:name(d.move),path:state.entries[d.move].path});
-  if(d.drop)return change(()=>delete state.entries[d.drop]);
+  if(d.drop){
+   const id=d.drop,restore=!!removed.get(id)&&!state.entries[id];
+   change(()=>{
+    if(restore){
+     const entry=removed.get(id);
+     state.entries[id]??={...entry,groups:entry.groups.filter(g=>state.groups.includes(g))}
+    }else if(state.entries[id]){
+     removed.set(id,state.entries[id]);delete state.entries[id]
+    }
+   });
+   if(state.entries[id])removed.delete(id);
+   if(!!state.entries[id]===restore)tell(restore?'已收藏':'已取消收藏');
+   return
+  }
   if(d.read){
-   const id=d.read,entry=state.entries[id],type=id.split(':')[0];
+   const id=d.read,entry=displayed(id),type=id.split(':')[0];
    preview.querySelector('b').textContent=name(id);const area=preview.querySelector('.favText');area.textContent='正在读取…';preview.showModal();
    if(!cache.has(id))await resolve(type);
-   if(!preview.open||!state.entries[id])return;
+   if(!preview.open||!displayed(id))return;
    area.textContent=cache.get(id)?.text||cache.get('page:'+entry.path)?.text||'未能读取原文，请用典籍启动器打开。';area.scrollTop=0;return
   }
   const i=d.priority??d.rename??d.remove;if(i==null)return;
@@ -140,7 +167,7 @@ const Favorites=(()=>{
   change(()=>{
    if(next&&(next.length>30||state.groups.includes(next)))return alert('名称重复或超过 30 字');
    state.groups=state.groups.map(x=>x===g?next:x).filter(Boolean);
-   for(const entry of Object.values(state.entries))entry.groups=entry.groups.map(x=>x===g?next:x).filter(Boolean);
+   for(const entry of [...Object.values(state.entries),...removed.values()])entry.groups=entry.groups.map(x=>x===g?next:x).filter(Boolean);
    if(state.priority===g)state.priority=next
   })
  };
