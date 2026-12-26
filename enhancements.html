@@ -90,7 +90,7 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 <details><summary>属性分配形式</summary><select id="allocation" aria-label="属性分配形式"><option value="">不限分配形式</option></select></details></div>
 <details open><summary class="caption">功能效果</summary>
 <small>按通用效果筛选。查专属特性名时，请用名称搜索并勾选「含摘要、标签与特性」。</small>
-<select id="effectMode" aria-label="功能效果匹配方式"><option value="all">同时满足</option><option value="any">满足任一</option></select>
+<div id="effectSwitch"></div><select hidden id="effectMode" aria-label="功能效果匹配方式"><option value="all">同时满足</option><option value="any">满足任一</option></select>
 <input class="filter" id="findEffect" type="search" placeholder="查找效果标签" aria-label="查找效果标签"><div id="effects" class="terms"></div></details>
 <details><summary class="caption">负面特性与限制</summary>
 <select id="costMode" aria-label="负面特性匹配方式"><option value="exclude">排除所选限制</option><option value="include">包含任一所选限制</option></select>
@@ -303,7 +303,14 @@ document.addEventListener('click',e=>{
  render();if(!wide.matches)$('results').scrollIntoView({block:'start'})
 });
 Favorites.onIgnore(()=>render());
+$('effectSwitch').onclick=e=>{
+ const mode=e.target.dataset.match;
+ if(!mode||mode===$('effectMode').value)return;
+ $('effectMode').value=mode;
+ $('effectMode').dispatchEvent(new Event('input',{bubbles:true}))
+};
 function render(reset=true){
+ $('effectSwitch').innerHTML=atlasMatchMode('effects',$('effectMode').value==='all');
  if(reset)Favorites.newQuery();
  const checked=id=>$(id).querySelector(':checked').value;
  const form=checked('form'),cv=checked('conversion'),skillValue=checked('skills');

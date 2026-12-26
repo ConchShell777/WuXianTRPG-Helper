@@ -350,7 +350,7 @@ function filters(){
   }
   const child=g==='战斗方式'?renderGroup(10):g==='免疫对象'?renderGroup(7):'';
   if(!counts.size&&!child)return '';
-  return '<details data-group="'+i+'" '+(opened.has(i)?'open':'')+'><summary>'+displayName(g)+'<small>'+counts.size+'</small></summary>'+btn('all',i,all.has(i)?'同时满足':'满足任一',all.has(i))+'<div class="options">'+html+'</div>'+child+'</details>'
+  return '<details data-group="'+i+'" '+(opened.has(i)?'open':'')+'><summary>'+displayName(g)+'<small>'+counts.size+'</small></summary>'+atlasMatchMode(i,all.has(i))+'<div class="options">'+html+'</div>'+child+'</details>'
  };
  box.innerHTML=[3,8,9,1,0,2,4,5,6,11,12,13,14].map(renderGroup).join('');
  box.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{
@@ -460,7 +460,7 @@ document.addEventListener('click',e=>{
  if(d.mode!=null){mode=+d.mode;page=0;draw()}
  if(d.page!=null){page=+d.page;draw()}
  if(d.pick){if(!selections.delete(d.pick))selections.set(d.pick,!negative);apply()}
- if(d.all!=null){if(!all.delete(+d.all))all.add(+d.all);apply()}
+ if(d.all!=null){if(all.has(+d.all)===(d.match==='all'))return;d.match==='all'?all.add(+d.all):all.delete(+d.all);apply()}
  if(d.open||d.expand){
   const p=pages.find(x=>x.id===(d.expand||d.open.split('#')[0]));
   chosen=p.parts.find(x=>x.id===d.open)||p.hits[0];

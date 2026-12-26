@@ -180,7 +180,7 @@ function options(g,map){
 function drawFilters(counts){
  const container=$('facets'),top=container.scrollTop;
  container.innerHTML=groups.map((name,g)=>'<details '+(opened.has(g)?'open':'')+'><summary data-g="'+g+'">'+name+'<small>'+(filters[g].size?'已选 '+filters[g].size:counts[g].size+' 项')+'</small></summary>'+
- (g>1?'<button class="choice" data-all="'+g+'">'+(allOf.has(g)?'同时满足全部':'满足任意一项')+' ⇄</button>':'')+
+ (g>1?atlasMatchMode(g,allOf.has(g)):'')+
  (counts[g].size>15||terms[g]?'<input aria-label="查找'+name+'" placeholder="查找'+name+'" value="'+esc(terms[g])+'" data-term="'+g+'">':'')+
  '<div class="options">'+(opened.has(g)?options(g,counts[g]):'')+'</div></details>').join('');
  container.scrollTop=top;
@@ -379,7 +379,7 @@ document.addEventListener('click',async ev=>{
   }
   return render()
  }
- if(d.all!=null){const g=+d.all;allOf.has(g)?allOf.delete(g):allOf.add(g);return render()}
+ if(d.all!=null){const g=+d.all;if(allOf.has(g)===(d.match==='all'))return;d.match==='all'?allOf.add(g):allOf.delete(g);return render()}
  if(d.mode!=null){
   if(mode===2){
    const top=$('list').getBoundingClientRect().top;

@@ -168,3 +168,8 @@ button.atlasIgnore:hover,button.atlasIgnore[aria-pressed=true]{background:#f6dfd
 #ignoredQuery{width:65%;padding:7px;margin-right:6px;border:1px solid #dbc9a9;border-radius:5px}
 #ignoredRows .favRow span{flex:1;overflow-wrap:anywhere}
 #restoreIgnored:disabled{opacity:.5}
+
+.atlasMatch{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#e9deca;border-radius:7px;padding:3px;margin:4px 0 9px}
+.atlasMatch button[data-match]{cursor:pointer;margin:0;padding:5px 2px;border:0;border-radius:5px;font:13px/1.5 "Microsoft Yahei",sans-serif;color:#67543d;background:transparent;white-space:nowrap}
+.atlasMatch button[data-match]:hover{background:#fffaf0}
+.atlasMatch button[data-match][aria-pressed=true]{color:white;background:#863925;font-weight:bold;box-shadow:0 1px 3px #38291e30}

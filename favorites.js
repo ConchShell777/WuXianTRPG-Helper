@@ -341,3 +341,8 @@ window.atlasBack=function(){
  if(back){back.click();return true}
  return false
 }
+
+function atlasMatchMode(group,all){
+ return '<div class="atlasMatch" role="group" aria-label="匹配方式">'+
+  ['any','all'].map(mode=>'<button type="button" data-all="'+group+'" data-match="'+mode+'" aria-pressed="'+((mode==='all')===all)+'">'+(mode==='all'?'同时满足':'满足任一')+'</button>').join('')+'</div>'
+}
