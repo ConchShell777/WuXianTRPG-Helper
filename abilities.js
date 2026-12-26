@@ -368,10 +368,10 @@ function apply(){
  }).filter(Boolean);
  results=[];
  for(const p of pages){
-  if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===3)||status===1&&!db.stars[p.id])continue;
+  if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===2)||status===1&&!db.stars[p.id])continue;
   p.hits=p.parts.filter(a=>{
    if(!visible(a))return false;
-   if(status===2&&!db.stars[a.id]||status>=4&&![db.stars[p.id],db.stars[a.id]].flat().includes($('status').value.slice(7)))return false;
+   if(status>=3&&!db.stars[p.id]?.includes($('status').value.slice(7)))return false;
    if(!tests.every(t=>t(a))||!q.every(w=>w.startsWith('-')?!searchText(a).includes(w.slice(1)):searchText(a).includes(w)))return false;
    a.fit=hero?assess(a.req,hero):null;
    return !hero||!fit||(fit==='possible'?a.fit.state!=='数值不足':a.fit.state===fit)
@@ -411,18 +411,18 @@ function reader(){
  const root=$('reader'),a=chosen;
  if(!a){root.innerHTML='';return}
  const p=a.parent,hero=heroes[$('hero').value],fit=hero?assess(a.req,hero):null;
- root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.buttons('art',p.id,p.title,true)+Favorites.ignoreButton('art',p.id,p.title)+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
+ root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.ignoreButton('art',p.id,p.title)+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
  p.parts.map(x=>'<button data-open="'+x.id+'" class="'+(x===a?'on ':'' )+(p.hits.includes(x)?'match':'')+'">'+esc(label(x))+'</button>').join('')+'</details>'+
  '<div class="meta">'+esc(label(a))+'</div>'+(a.breakdown?'<small>'+esc(a.breakdown)+'</small>':'')+(fit?'<small>前提初筛 · '+esc(fit.state+' '+fit.info)+'</small>':'')+'</div>'+
  intro(p)+'<div class="reading"><div class="original">'+esc(p.content.slice(0,a.start))+'<span class="activeText">'+esc(a.text)+'</span>'+esc(p.content.slice(a.end))+'</div></div>'+
- '<div class="actions">'+Favorites.buttons('art',a.id,p.title+' · '+label(a))+btn('edit',1,'编辑摘要与标签')+'<a target="_blank" rel="noopener" href="books/rm31/'+encodeURI(p.path)+'">查看原文 ↗</a></div>';
+ '<div class="actions">'+Favorites.buttons('art',p.id,p.title)+btn('edit',1,'编辑摘要与标签')+'<a target="_blank" rel="noopener" href="books/rm31/'+encodeURI(p.path)+'">查看原文 ↗</a></div>';
  linkRuleTerms(root.querySelector('.original'),rules);
  const r=root.querySelector('.reading');
  r.scrollTop=root.querySelector('.activeText').getBoundingClientRect().top-r.getBoundingClientRect().top-30
 }
 let artGroups=[];
 function statusOptions(){
- const s=$('status'),old=s.value;s.options.length=4;
+ const s=$('status'),old=s.value;s.options.length=3;
  for(const name of artGroups)s.add(new Option('收藏 · '+name,'folder:'+name));
  s.value=old;if(s.selectedIndex<0)s.selectedIndex=0
 }
