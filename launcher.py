@@ -11,6 +11,59 @@ import threading
 import socket
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from uuid import uuid4
+
+
+def valid_favorites(data):
+    def names(values):
+        return isinstance(values, list) and all(isinstance(x, str) for x in values)
+
+    return (isinstance(data, dict) and names(data.get('groups'))
+            and isinstance(data.get('entries'), dict)
+            and all(k.startswith(('item:', 'origin:', 'art:')) and isinstance(v, dict)
+                    and names(v.get('groups')) for k, v in data['entries'].items())
+            and isinstance(data.get('ignored'), dict)
+            and all(isinstance(v, str) for v in data['ignored'].values())
+            and (data.get('priority') is None or data['priority'] in data['groups']))
+
+
+def update_favorites(path, request):
+    # Import browser data only when no file exists. An intentionally emptied file wins.
+    try:
+        current = json.loads(path.read_text(encoding='utf-8-sig'))
+    except FileNotFoundError:
+        current = None
+    else:
+        if not valid_favorites(current) or not isinstance(current.get('revision'), str):
+            raise ValueError('Invalid favorites file')
+    if request.get('action') == 'load' and current is not None:
+        return current, 200
+    data = request.get('data')
+    if not valid_favorites(data):
+        return {'error': '收藏格式错误'}, 400
+    if request.get('action') == 'load':
+        if not any(data[k] for k in ('groups', 'entries', 'ignored')):
+            return dict(data, revision=None), 200
+    elif request.get('action') != 'save':
+        return {'error': '未知操作'}, 400
+    elif request.get('revision') != (current and current['revision']):
+        return {'error': '收藏已变更，请刷新页面后重试'}, 409
+    data['revision'] = uuid4().hex
+    tmp = NamedTemporaryFile('w', encoding='utf-8', dir=path.parent,
+                             prefix='.favorites-', suffix='.tmp', delete=False)
+    try:
+        with tmp:
+            json.dump(data, tmp, ensure_ascii=False, indent=2, allow_nan=False)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        os.replace(tmp.name, path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
+    return data, 200
+
+
 # 配置
 PORT = 0                    # 0 表示自动选择空闲端口
 DEFAULT_PORT_RANGE = (8000, 8100)
@@ -46,8 +99,29 @@ class QuietHTTPHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    favorites_lock = threading.Lock()
+
+    def favorites(self, host):
+        if (self.headers.get('Host') != host or self.headers.get('Origin') != 'http://' + host
+                or self.headers.get('X-TRPG') != 'favorites-v1'):
+            return self.send_error(403)
+        try:
+            size = int(self.headers.get('Content-Length', 0))
+            if not 0 < size <= 16 * 1024**2:
+                return self.send_error(413)
+            request = json.loads(self.rfile.read(size))
+            if not isinstance(request, dict):
+                return self.send_error(400)
+            with self.favorites_lock:
+                data, status = update_favorites(Path(self.directory) / 'favorites.json', request)
+            self.reply(data, status)
+        except (OSError, ValueError, RecursionError):
+            self.reply({'error': '无法读写 favorites.json，原文件未覆盖'}, 500)
+
     def do_POST(self):
         host = '127.0.0.1:' + str(self.server.server_port)
+        if self.path == '/api/favorites':
+            return self.favorites(host)
         if (self.path != '/import' or self.headers.get('Origin') != 'http://' + host
                 or self.headers.get('Host') != host or not self.headers.get('X-Book')):
             return self.send_error(403)

@@ -93,7 +93,7 @@ const Favorites=(()=>{
  }
  function change(fn){
   state=load();fn();
-  try{localStorage.setItem(key,JSON.stringify(state))}catch{state=load();alert('收藏保存失败，请检查浏览器存储空间。')}
+  try{persist(state,loadIgnored(),key)}catch(err){state=load();alert(err.message);refresh();return false}
   refresh()
  }
  function groupTitle(g,i){
@@ -207,6 +207,47 @@ const Favorites=(()=>{
   return data
  }
  let ignored=loadIgnored(),requery=()=>{};
+ // The bundled loopback server commits each action before we update the shared browser cache.
+ // Static hosting and the Android app continue to use browser storage.
+ let disk=null
+ function requestFile(action,data,revision){
+  const xhr=new XMLHttpRequest()
+  xhr.open('POST','/api/favorites',false)
+  xhr.setRequestHeader('X-TRPG','favorites-v1')
+  xhr.setRequestHeader('Content-Type','application/json')
+  xhr.send(JSON.stringify({action,data,revision}))
+  if([404,501,403,405].includes(xhr.status)&&action==='load'&&!disk)return null
+  if(xhr.status!==200)throw Error(xhr.status===409?'另一页面已更新收藏，请刷新后重试。':'无法读写项目中的 favorites.json，请检查文件和启动器。')
+  return JSON.parse(xhr.responseText)
+ }
+ function mirror(){
+  try{
+   localStorage.setItem(key,JSON.stringify(state))
+   localStorage.setItem(ignoreKey,JSON.stringify(ignored))
+   localStorage.setItem(key+'.revision',disk.revision||'')
+  }catch{tell('收藏已写入文件，浏览器缓存空间不足。')}
+ }
+ function persist(next,hidden,changed){
+  if(!disk){
+   if(changed===key)localStorage.setItem(key,JSON.stringify(next))
+   elselocalStorage.setItem(ignoreKey,JSON.stringify(hidden))
+   return
+  }
+  if(!localStorage.getItem(key)||!localStorage.getItem(ignoreKey))throw Error('浏览器缓存已清空，请刷新页面从文件恢复收藏。')
+  const revision=localStorage.getItem(key+'.revision')||disk.revision
+  disk=requestFile('save',{...next,ignored:hidden},revision)
+  state=next;ignored=hidden;mirror()
+ }
+ if(location.hostname==='127.0.0.1'&&!window.TrpgAndroid){
+  try{
+   disk=requestFile('load',{...state,ignored})
+   if(disk){
+    const {revision,ignored:stored,...saved}=disk
+    state=saved;ignored=stored;mirror()
+   }
+  }catch(err){alert(err.message+' 当前仅使用浏览器收藏。')}
+ }
+
  const pending=new Set();
  const ignoredBox=document.createElement('details');
  ignoredBox.id='ignoredShelf';
@@ -236,7 +277,7 @@ const Favorites=(()=>{
   if(!ref){for(const k of Object.keys(next))delete next[k]}
   else if(restore||Object.hasOwn(next,ref))delete next[ref];
   else next[ref]=label;
-  try{localStorage.setItem(ignoreKey,JSON.stringify(next))}catch{return alert('本机存储不足，忽略记录没有保存。')}
+  try{persist(load(),next,ignoreKey)}catch(err){return alert(err.message)}
   ignored=next;ignoredList();
   if(restore){pending.delete(ref);requery();return}
   if(Object.hasOwn(ignored,ref))pending.add(ref);else pending.delete(ref);

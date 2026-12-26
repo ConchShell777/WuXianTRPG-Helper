@@ -26,3 +26,5 @@ android/out/
 /books/rm31/$*
 /books/rm31/*.hhc
 /books/rm31/*.hhk
+/favorites.json
+/.favorites-*.tmp
