@@ -148,10 +148,44 @@ textarea{field-sizing:content;overflow-y:hidden;resize:none}
  #specialList{grid-template-columns:1fr}
 
 }
+/* Character reference panes reserve space instead of covering the form. */
+body{--rail:clamp(280px,21vw,460px)}
+#favOpen{background:#59412d;color:#ffe8b2}
+body:has(#sharedShelf[open]) main{width:min(1120px,calc(100% - 2 * var(--rail) - 32px))}
+dialog.favPanel{color:#463222;background:#fffbef;overflow:auto;overscroll-behavior:contain}
+dialog:is(#sharedShelf,#savedReading){position:fixed;inset:0 0 0 auto;margin:0;width:var(--rail);max-width:none;height:100dvh;max-height:none;z-index:12;padding:0 12px 16px;border-radius:0}
+dialog#savedReading{inset:0 auto 0 0}
+.favHead,.favRow,#newFolder{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 0}
+.favHead b,.favRow button:first-child,#newFolder input{min-width:0;flex:1;overflow-wrap:anywhere}
+.favPanel>.favHead{position:sticky;top:0;background:#fffbef;border-bottom:1px solid #d7c7ac;z-index:1}
+.favPanel button{font-size:13px;padding:4px 6px}
+.favGroup{border:0;margin:12px 0;padding:0}
+.favGroup .favHead{background:#eee1ca;padding:7px}
+.favGroup b{font-size:15px}
+.favRow{border-bottom:1px solid #ebdfcb}
+.favRow button:first-child{text-align:left;border:0;font-size:14px}
+.favRow.removedFav{opacity:.6}
+.favText{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;line-height:1.85;padding:10px 0}
+#savedSearch,#ignoredQuery{width:100%;margin:10px 0}
+#folderList input{display:inline;width:auto}
+#favNotice{position:fixed;bottom:12px;background:#372b24;color:white;padding:8px;z-index:15}
+@media(max-width:1350px){
+ body{--rail:310px}
+ body:has(#sharedShelf[open]) main{width:calc(100% - var(--rail) - 28px);margin-left:14px}
+ dialog#savedReading{inset:auto 0 0 auto;height:54dvh}
+ body:has(#savedReading[open]) #sharedShelf{height:46dvh}
+}
+@media(max-width:950px){
+ body:has(#sharedShelf[open]) main{width:94%;margin:auto;padding-bottom:48dvh}
+ dialog:is(#sharedShelf,#savedReading),body:has(#savedReading[open]) #sharedShelf{inset:auto 0 0 0;height:42dvh;width:100%}
+ body:has(#savedReading[open]) #sharedShelf{visibility:hidden}
+ body:has(#sharedShelf[open]) #top.fixed{max-height:24dvh}
+ html:has(#sharedShelf[open]){scroll-padding-bottom:44dvh}
+}
 </style><link rel="stylesheet" href="mobile.css">
-<header><div class="wrap"><a href="search.html">‹ 典籍检索</a><a href="atlas.html">物品图鉴</a><a href="enhancements.html">本源图鉴</a><a href="abilities.html">技法图鉴</a><b>人物卡</b><select id="cards" aria-label="角色"></select><button id="create">＋ 新建</button><button id="wordExport">导出 Word</button><button id="backup">导出 JSON</button><button id="restore">导入</button><input hidden id="file" type="file" accept=".json"><small class="push" id="status">本机保存</small><button id="mode" class="on"></button></div></header>
+<header><div class="wrap"><a href="search.html">‹ 典籍检索</a><a href="atlas.html">物品图鉴</a><a href="enhancements.html">本源图鉴</a><a href="abilities.html">技法图鉴</a><b>人物卡</b><select id="cards" aria-label="角色"></select><button id="create">＋ 新建</button><button id="wordExport">导出 Word</button><button id="saveFile" title="首次选择本地 JSON 文件，本页再次保存时更新同一文件">保存到文件</button><button id="backup">导出 JSON</button><button id="restore">导入</button><input hidden id="file" type="file" accept=".json"><small class="push" id="status">本机保存</small><button id="mode" class="on"></button></div></header>
 <main><div id="top"><div class="row"><h1 id="name"></h1><small id="warning" role="status"></small><button id="topMode" class="on"></button><button id="pin">固定顶部</button></div><div id="stats" class="stats"></div></div><section id="life"></section><div id="gauges"></div><nav></nav><div id="reading"><aside id="outline"></aside><div id="page"></div></div></main>
-<dialog id="panel"></dialog><script src="mobile.js"></script><script src="huanwu.js"></script><script src="character.js"></script><script src="character-rules.js"></script><script src="character-ledger.js"></script><script src="pool-data.js"></script><script src="character-pools.js"></script><script src="character-adjust.js"></script><script src="character-combat.js"></script><script src="character-defense.js"></script><script src="character-ui.js"></script><script src="character-docx.js"></script></html>
+<dialog id="panel"></dialog><script src="mobile.js"></script><script src="huanwu.js"></script><script src="character.js"></script><script src="character-rules.js"></script><script src="character-ledger.js"></script><script src="pool-data.js"></script><script src="character-pools.js"></script><script src="character-adjust.js"></script><script src="character-combat.js"></script><script src="character-defense.js"></script><script src="character-ui.js"></script><script src="character-docx.js"></script><script src="favorites.js"></script><script src="character-files.js"></script></html>
 
 
 

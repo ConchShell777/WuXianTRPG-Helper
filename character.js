@@ -17,7 +17,7 @@ let card=db.cards[db.i], edit=!localStorage.getItem(key),tab=edit?1:0
 const val=k=>card.fields[k]??''
 const num=k=>Number(val(k))||0
 function save(){
-  try{localStorage.setItem(key,JSON.stringify(db));$('#status').textContent='已保存到本机'}
+  try{localStorage.setItem(key,JSON.stringify(db));$('#status').textContent='已自动保存到浏览器'}
   catch{$('#status').textContent='保存失败，请立即导出备份'}
 }
 // 跑团临时值按本标签页和角色隔离，不写入人物卡或兑换记录。
@@ -217,7 +217,7 @@ $('#file').onchange=async e=>{
   if(data.sessions!==undefined&&(!Array.isArray(data.sessions)||!data.sessions.length||!data.sessions.every(valid)||(data.purchases||[]).some(r=>!Number.isInteger(r.stage)||!data.sessions[r.stage]||(r.item&&(!items.includes(r.item)||!Number.isSafeInteger(r.count)||r.count<1||(!attrs.includes(r.item)&&r.count>15))))))throw Error()
   if(!valid(data.fields)||!Array.isArray(data.skills)||!data.skills.every(valid))throw Error()
   choose(db.cards.push(data)-1,false)
- }catch{alert('请使用本页导出的人物卡 JSON 文件。')}
+ }catch{alert('请使用本页保存或导出的人物卡 JSON 文件。')}
  e.target.value=''
 }
 
