@@ -93,7 +93,7 @@ const folders=saved.folders||[];
 function folderOptions(){
  const select=$('status'),old=select.value;
  select.options.length=4;
- select.add(new Option('收藏 · 未分组','loose'));
+ select.add(new Option('收藏 · 默认收藏夹','loose'));
  folders.forEach(f=>select.add(new Option('收藏 · '+f.name,'group:'+f.name)));
  select.value=old;
  if(select.selectedIndex<0)select.selectedIndex=1

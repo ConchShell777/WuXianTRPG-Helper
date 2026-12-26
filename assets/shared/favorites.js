@@ -30,7 +30,7 @@ const Favorites=(()=>{
  }
  const close='<form method="dialog"><button class="primary">关闭</button></form>';
  drawer.innerHTML='<div class="favHead"><b>共享收藏夹</b>'+close+'</div><input id="savedSearch" type="search" placeholder="搜索三个图鉴的收藏"><div id="savedGroups"></div>';
- picker.innerHTML='<div class="favHead"><b>收藏分组</b><form method="dialog"><button class="primary">完成</button></form></div><p id="folderItem"></p><form id="newFolder"><input required maxlength="30" id="folderName" placeholder="新分组名称"><button>新建</button></form><div id="folderList"></div><small>可多选，移出全部分组后仍保留收藏。</small>';
+ picker.innerHTML='<div class="favHead"><b>收藏分组</b><form method="dialog"><button class="primary">完成</button></form></div><p id="folderItem"></p><form id="newFolder"><input required maxlength="30" id="folderName" placeholder="新分组名称"><button>新建</button></form><div id="folderList"></div><small>可多选，移出全部分组后归入默认收藏夹。</small>';
  preview.innerHTML='<div class="favHead"><b></b>'+close+'</div><div class="favText"></div>';
  const cache=new Map(),requests={};
  const categories=new Map();
@@ -96,8 +96,12 @@ const Favorites=(()=>{
   try{persist(state,loadIgnored(),key)}catch(err){state=load();alert(err.message);refresh();return false}
   refresh()
  }
+ const defaultLabel='默认收藏夹'
  function groupTitle(g,i){
-  return '<div class="favHead"><b>'+esc(g)+'</b><button data-priority="'+i+'" aria-pressed="'+(state.priority===g)+'">'+(state.priority===g?'★ 优先置入':'设为优先')+'</button><button data-rename="'+i+'">改名</button><button data-remove="'+i+'">删除</button></div>'
+  // false explicitly selects the default folder, null means no preference.
+  const isDefault=g===null,active=state.priority===(isDefault?false:g)
+  const actions=isDefault?'':`<button data-rename="${i}">改名</button><button data-remove="${i}">删除</button>`
+  return `<div class="favHead"><b>${esc(g??defaultLabel)}</b><button data-priority="${isDefault?'default':i}" aria-pressed="${active}">${active?'★ 优先置入':'设为优先'}</button>${actions}</div>`
  }
  function savedRow(id){
   const off=!state.entries[id],action=off?'重新收藏':'取消收藏';
@@ -112,7 +116,7 @@ const Favorites=(()=>{
   const all=order;
   el('savedGroups').innerHTML=[...state.groups,null].map((g,i)=>{
    const rows=all.filter(id=>(g===null?!displayed(id).groups.length:displayed(id).groups.includes(g))&&name(id).toLowerCase().includes(q));
-   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(savedRow).join('')||'<small>暂无条目</small>')+'</section>'
+   return '<section class="favGroup">'+groupTitle(g,i)+(rows.map(savedRow).join('')||'<small>暂无条目</small>')+'</section>'
   }).join('')+'<button id="addSavedGroup">＋ 新建收藏夹</button>'
  }
  function groups(){
@@ -127,7 +131,7 @@ const Favorites=(()=>{
  }
  function create(value,assign){
   const g=value?.trim();if(!g)return;
-  change(()=>{if(state.groups.includes(g)||g.length>30)return alert('名称重复或超过 30 字');state.groups.push(g);if(assign)add(g)})
+  change(()=>{if(g===defaultLabel||state.groups.includes(g)||g.length>30)return alert('名称重复或超过 30 字');state.groups.push(g);if(assign)add(g)})
  }
  el('newFolder').onsubmit=e=>{e.preventDefault();create(el('folderName').value,true);el('folderName').value=''};
  picker.onchange=e=>{
@@ -183,12 +187,12 @@ const Favorites=(()=>{
    area.scrollTop=0;preview.scrollTop=0;return
   }
   const i=d.priority??d.rename??d.remove;if(i==null)return;
-  const g=state.groups[i];
+  const g=i==="default"?false:state.groups[i];
   if(d.priority!=null)return change(()=>state.priority=state.priority===g?null:g);
   const next=d.rename!=null?prompt('新的分组名',g)?.trim():null;
   if(d.rename!=null&&!next||d.remove!=null&&!confirm('删除分组「'+g+'」？所有收藏都会保留。'))return;
   change(()=>{
-   if(next&&(next.length>30||state.groups.includes(next)))return alert('名称重复或超过 30 字');
+   if(next&&(next===defaultLabel||next.length>30||state.groups.includes(next)))return alert('名称重复或超过 30 字');
    state.groups=state.groups.map(x=>x===g?next:x).filter(Boolean);
    for(const entry of [...Object.values(state.entries),...removed.values()])entry.groups=entry.groups.map(x=>x===g?next:x).filter(Boolean);
    if(state.priority===g)state.priority=next
