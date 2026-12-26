@@ -46,10 +46,24 @@ const Favorites=(()=>{
   const type=id.split(':')[0];
   return [types[type],type!=='item'&&category(id)].filter(Boolean).join(' · ')
  }
- function remember(id,name,text){cache.set(id,{name,text})}
+ const outlines=new Map();
+ function remember(id,name,text,outline){cache.set(id,{name,text,outline})}
+ function indexOutlines(files){
+  const roots=new Map(files.filter(x=>x.title==='总纲'&&x.dir.startsWith('资源部分/')).map(x=>[x.dir,x]));
+  for(const x of files){
+   const root=roots.get(x.dir);
+   if(root&&root!==x)outlines.set(x.path,{name:x.dir.split('/').pop(),text:root.content})
+  }
+ }
+ function addOutline(area,series){
+  if(!series)return;
+  const box=document.createElement('details'),title=document.createElement('summary');
+  box.className='favOutline';title.textContent=series.name+' · 总纲说明';
+  box.append(title,series.text);area.prepend(box)
+ }
  function resolve(type){
   if(!requests[type])requests[type]=fetch('books/rm31/'+(type==='item'?'atlas':type==='art'?'abilities':'index')+'.json').then(r=>r.json()).then(data=>{
-   if(type==='origin'){for(const x of data.files){remember('page:'+x.path,x.title,x.content);categories.set('page:'+x.path,x.dir.split('/')[1])}return}
+   if(type==='origin'){indexOutlines(data.files);for(const x of data.files){remember('page:'+x.path,x.title,x.content);categories.set('page:'+x.path,x.dir.split('/')[1])}return}
    for(const p of data.pages){
     if(type==='item'){for(const b of p.blocks)if(b.id)remember('item:'+b.id,b.name,b.text)}
     else{
@@ -155,9 +169,16 @@ const Favorites=(()=>{
   if(d.read){
    const id=d.read,entry=displayed(id),type=id.split(':')[0];
    preview.querySelector('b').textContent=name(id);const area=preview.querySelector('.favText');area.textContent='正在读取…';preview.showModal();
+   preview.dataset.reading=id;
    if(!cache.has(id))await resolve(type);
+   if(type==='art'||(type==='origin'&&!cache.get(id)?.outline))await resolve('origin');
+   if(preview.dataset.reading!==id)return;
    if(!preview.open||!displayed(id))return;
-   area.textContent=cache.get(id)?.text||cache.get('page:'+entry.path)?.text||'未能读取原文，请用典籍启动器打开。';area.scrollTop=0;return
+   const path=id.split(':')[1].split('#')[0];
+   const source=cache.get(id)||cache.get('page:'+path)||cache.get('page:'+entry.path);
+   area.textContent=source?.text||'未能读取原文，请用典籍启动器打开。';
+   if(type!=='item')addOutline(area,source?.outline||outlines.get(path)||outlines.get(entry.path));
+   area.scrollTop=0;preview.scrollTop=0;return
   }
   const i=d.priority??d.rename??d.remove;if(i==null)return;
   const g=state.groups[i];

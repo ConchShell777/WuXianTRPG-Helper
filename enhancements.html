@@ -172,9 +172,12 @@ function poolMatch(n,group,value){
 }
 $('poolGroup').oninput=updatePoolOptions;
 updatePoolOptions();
+function mainNode(c){
+ return c.nodes.find(n=>!enhancementData.outlines[n.path])||c.nodes[0]
+}
 function originButtons(c,compact=false){
- const path=c.nodes[0].path;
- Favorites.remember('origin:'+c.id,c.name,[...new Set(c.nodes.map(n=>n.path))].map(k=>pages[k]).join('\n'));
+ const path=mainNode(c).path;
+ Favorites.remember('origin:'+c.id,c.name,[...new Set(c.nodes.map(n=>n.path))].filter(k=>k===path||!enhancementData.outlines[k]).map(k=>pages[k]).join('\n'),seriesByPage.get(path));
  return Favorites.buttons('origin',c.id,c.name,compact,path,c.category)
 }
 function sourceLink(n,label){
@@ -201,7 +204,7 @@ for(const grip of document.querySelectorAll('.grip')){
 }
 const seriesByPage=new Map();
 for(const [path,series] of Object.entries(enhancementData.outlines||{})){
- for(const member of series.members)seriesByPage.set(member,{name:series.name,path})
+ for(const member of series.members)seriesByPage.set(member,{name:series.name,path,text:pages[path]})
 }
 function showOutline(path){
  const series=seriesByPage.get(path);
@@ -415,7 +418,7 @@ function render(reset=true){
   const label=b.length===1?' · '+b[0]+'分支':'';
   const unique=a=>[...new Set(a)].join('　');
   const prices=unique(c.nodes.map(x=>(x.price||'未注明')+(x.priceSource?.endsWith('默认')?'（默认）':'')));
-  html+='<article data-id="'+cards.indexOf(original)+'">'+tip+Favorites.ignoreButton('origin',original.id,original.name)+originButtons(original,true)+sourceLink(c.nodes[0],'完整原文')+'<h2>'+esc(c.name+label)+'</h2>'+
+  html+='<article data-id="'+cards.indexOf(original)+'">'+tip+Favorites.ignoreButton('origin',original.id,original.name)+originButtons(original,true)+sourceLink(mainNode(c),'完整原文')+'<h2>'+esc(c.name+label)+'</h2>'+
     (b.length>1?'<div class="branch">匹配分支　'+esc(b.join('、'))+'</div>':'')+
     '<small>'+esc([c.category,c.bloodClass,c.parent,c.form,c.bonus&&c.bonus+'加值',c.conversion==='特殊转换'?'特殊转换':''].filter(Boolean).join(' · '))+'</small>'+
     '<div>'+esc(c.attributes.join('、')||c.allocation)+esc(c.conditional?.length?'　穿戴后 · '+c.conditional.join('、'):'')+'</div>'+

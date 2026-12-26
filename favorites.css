@@ -179,3 +179,6 @@ button.atlasIgnore:hover,button.atlasIgnore[aria-pressed=true]{background:#f6dfd
 .favPanel .removedFav [data-read]{text-decoration:line-through;color:#897f70}
 .favPanel .removedFav [data-move]{opacity:.45;cursor:default}
 .favPanel .removedFav [data-drop]{color:#a4650b;background:#ffedc6;font-size:16px}
+.favText .favOutline{background:#f6eddb;margin:0 0 14px;padding:0 16px;border-bottom:1px solid #dfd4bd;white-space:pre-wrap}
+.favText .favOutline summary{cursor:pointer;color:#813d27;font-weight:bold;padding:10px 0}
+.favText .favOutline[open]{padding-bottom:14px}
