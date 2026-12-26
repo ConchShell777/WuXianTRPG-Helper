@@ -3,7 +3,12 @@ const Favorites=(()=>{
  const read=k=>JSON.parse(localStorage.getItem(k)||'null');
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  function load(){
-  const old=read(key);if(old)return old;
+  const old=read(key);
+  if(old){
+   // Older browser-only versions used false, which the launcher rejects.
+   if(old.priority===false){old.priority=null;old.defaultPriority=true}
+   return old
+  }
   const a=read('trpg.rm31.atlas.v1')||{},b=read('trpg.rm31.abilities.v1')||{};
   const groups=(a.folders||[]).map(f=>f.name),entries={};
   for(const id of a.stars||[])entries['item:'+id]={groups:(a.folders||[]).filter(f=>f.ids.includes(id)).map(f=>f.name)};
@@ -98,8 +103,8 @@ const Favorites=(()=>{
  }
  const defaultLabel='默认收藏夹'
  function groupTitle(g,i){
-  // false explicitly selects the default folder, null means no preference.
-  const isDefault=g===null,active=state.priority===(isDefault?false:g)
+  // The launcher only accepts a named group or null in priority.
+  const isDefault=g===null,active=isDefault?state.priority==null&&!!state.defaultPriority:state.priority===g
   const actions=isDefault?'':`<button data-rename="${i}">改名</button><button data-remove="${i}">删除</button>`
   return `<div class="favHead"><b>${esc(g??defaultLabel)}</b><button data-priority="${isDefault?'default':i}" aria-pressed="${active}">${active?'★ 优先置入':'设为优先'}</button>${actions}</div>`
  }
@@ -187,8 +192,15 @@ const Favorites=(()=>{
    area.scrollTop=0;preview.scrollTop=0;return
   }
   const i=d.priority??d.rename??d.remove;if(i==null)return;
-  const g=i==="default"?false:state.groups[i];
-  if(d.priority!=null)return change(()=>state.priority=state.priority===g?null:g);
+  if(d.priority==='default')return change(()=>{
+   state.defaultPriority=state.priority!=null||!state.defaultPriority
+   state.priority=null
+  })
+  const g=state.groups[i];
+  if(d.priority!=null)return change(()=>{
+   state.defaultPriority=false
+   state.priority=state.priority===g?null:g
+  });
   const next=d.rename!=null?prompt('新的分组名',g)?.trim():null;
   if(d.rename!=null&&!next||d.remove!=null&&!confirm('删除分组「'+g+'」？所有收藏都会保留。'))return;
   change(()=>{
@@ -234,7 +246,7 @@ const Favorites=(()=>{
  function persist(next,hidden,changed){
   if(!disk){
    if(changed===key)localStorage.setItem(key,JSON.stringify(next))
-   elselocalStorage.setItem(ignoreKey,JSON.stringify(hidden))
+   else localStorage.setItem(ignoreKey,JSON.stringify(hidden))
    return
   }
   if(!localStorage.getItem(key)||!localStorage.getItem(ignoreKey))throw Error('浏览器缓存已清空，请刷新页面从文件恢复收藏。')
