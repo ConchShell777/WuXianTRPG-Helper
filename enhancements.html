@@ -276,11 +276,10 @@ function pill(key,t,n){
  const cls=key==='costs'?'cost':'effect '+tones[t];
  return '<button type="button" data-group="'+key+'" data-tag="'+encodeURIComponent(t)+'" class="pill '+cls+'" aria-pressed="'+wanted[key].has(t)+'">'+esc(t)+(n==null?'':' <small>'+n+'</small>')+'</button>'
 }
+const facetCounts={effects:new Map(),costs:new Map()};
 function paintTags(key,query){
- const counts=new Map(),term=$(query).value.trim();
- for(const c of cards)if(!cat||c.category===cat){
-  for(const t of tags(c,key==='effects'?'effects':'drawbacks'))if(t.includes(term))counts.set(t,1+(counts.get(t)||0))
- }
+ const term=$(query).value.trim();
+ const counts=[...facetCounts[key]].filter(([t])=>t.includes(term));
  const box=$(key),top=box.scrollTop;
  box.innerHTML=[...counts].sort((a,b)=>b[1]-a[1]).map(([t,n])=>pill(key,t,n)).join('')||'<small>本类无匹配标签</small>';
  box.scrollTop=top
@@ -309,7 +308,7 @@ function render(reset=true){
  const checked=id=>$(id).querySelector(':checked').value;
  const form=checked('form'),cv=checked('conversion'),skillValue=checked('skills');
  if(reset)limit=40;
- paintTags('effects','findEffect');paintTags('costs','findCost');
+ facetCounts.effects.clear();facetCounts.costs.clear();
  const omit=$('costMode').value==='exclude';
  $('active').innerHTML=Object.entries(wanted).map(([k,terms])=>[...terms].map(t=>'<button data-group="'+k+'" data-tag="'+encodeURIComponent(t)+'">'+(k==='costs'?(omit?'排除 · ':'限制 · '):'效果 · ')+esc(t)+' ×</button>').join('')).join('');
  $('race').hidden=cat!=='血统';
@@ -361,6 +360,11 @@ function render(reset=true){
     else if(ranks.size||c.branches?.length||![c.summary,...c.effects,...c.drawbacks].some(contains))continue;
    }
   }
+  // Count each card once per matching tag, before display-only expansion and pagination.
+  for(const [field,counts] of [['effects',facetCounts.effects],['drawbacks',facetCounts.costs]]){
+   const labels=hits.length?new Set(hits.flatMap(n=>n[field])):tags(c,field);
+   for(const t of labels)counts.set(t,(counts.get(t)||0)+1)
+  }
   if(hits.some(n=>n.routes)&&hits.every(n=>n.routes||!n.effects.length&&!n.hasDrawback)){
    const names=new Set(hits.flatMap(n=>n.routes||[]));
    b=c.branches.filter(x=>names.has(x.name)).map(x=>x.name);
@@ -395,6 +399,7 @@ function render(reset=true){
     '<div>'+esc(c.attributes.join('、')||c.allocation)+esc(c.conditional?.length?'　穿戴后 · '+c.conditional.join('、'):'')+'</div>'+
     noteView(c,hits)+'<p>'+esc(prices)+'</p><details><summary>查看各级属性、价格与特性</summary>'+esc(c.note)+c.nodes.map(x=>'<p>'+sourceLink(x,'原文')+esc([x.heading,x.price,x.attributes,x.pool,x.skills].filter(Boolean).join('　'))+'<br>'+esc(x.traits)+'</p>').join('')+'</details></article>'
  }
+ paintTags('effects','findEffect');paintTags('costs','findCost');
  $('count').textContent=count+' 项';$('list').innerHTML=html||'<p>没有符合条件的强化</p>';$('more').hidden=count<=limit;
  if(reset){$('scroller').scrollTop=0;syncReading()}else for(const row of $('list').children)row.classList.toggle('selected',row.dataset.id===selected)
 }

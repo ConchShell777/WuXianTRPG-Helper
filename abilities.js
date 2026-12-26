@@ -327,7 +327,7 @@ function filters(){
  const renderGroup=i=>{
   const g=groups[i];
   const counts=new Map();
-  for(const p of pages)if(!cat||p.type===cats[cat])for(const a of p.parts)if(visible(a))for(const v of a.tags[g])counts.set(v,(counts.get(v)||0)+1);
+  for(const p of results)for(const a of p.hits)for(const v of new Set(a.tags[g]))counts.set(v,(counts.get(v)||0)+1);
   const option=([v,n])=>{
    const k=i+':'+v;
    return '<button class="'+tone(g,v)+(selections.has(k)?' on':'')+'" data-pick="'+esc(k)+'">'+(selections.get(k)===false?'排除 ':'')+esc(v)+'<i>'+n+'</i></button>'
@@ -335,7 +335,7 @@ function filters(){
   const rows=[...counts].sort((a,b)=>b[1]-a[1]);
   let html='';
   if(g==='倾向属性'){
-   html='<small>生理 · 心智 · 社交（按行）</small><div class="matrix">'+attributes.map(v=>option([v,counts.get(v)||0])).join('')+'</div>'+rows.filter(([v])=>!attributes.includes(v)).map(option).join('')
+   html='<small>生理 · 心智 · 社交（按行）</small><div class="matrix">'+attributes.map((v,j)=>counts.has(v)?option([v,counts.get(v)]).replace('<button ','<button style="grid-column:'+(j%3+1)+';grid-row:'+(Math.floor(j/3)+1)+'" '):'').join('')+'</div>'+rows.filter(([v])=>!attributes.includes(v)).map(option).join('')
   }else if(palettes[g]){
    for(const section of [...palettes[g],undefined]){
     const entries=rows.filter(([v])=>band(g,v)===section);
@@ -349,6 +349,7 @@ function filters(){
    html=rows.map(option).join('')
   }
   const child=g==='战斗方式'?renderGroup(10):g==='免疫对象'?renderGroup(7):'';
+  if(!counts.size&&!child)return '';
   return '<details data-group="'+i+'" '+(opened.has(i)?'open':'')+'><summary>'+displayName(g)+'<small>'+counts.size+'</small></summary>'+btn('all',i,all.has(i)?'同时满足':'满足任一',all.has(i))+'<div class="options">'+html+'</div>'+child+'</details>'
  };
  box.innerHTML=[3,8,9,1,0,2,4,5,6,11,12,13,14].map(renderGroup).join('');
