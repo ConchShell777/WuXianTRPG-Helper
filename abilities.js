@@ -368,10 +368,10 @@ function apply(){
  }).filter(Boolean);
  results=[];
  for(const p of pages){
-  if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===2)||status===1&&!db.stars[p.id])continue;
+  if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===3)||status===1&&!db.stars[p.id])continue;
   p.hits=p.parts.filter(a=>{
    if(!visible(a))return false;
-   if(status>=3&&!db.stars[p.id]?.includes($('status').value.slice(7)))return false;
+   if(status===2&&!db.stars[a.id]||status>=4&&![db.stars[p.id],db.stars[a.id]].flat().includes($('status').value.slice(7)))return false;
    if(!tests.every(t=>t(a))||!q.every(w=>w.startsWith('-')?!searchText(a).includes(w.slice(1)):searchText(a).includes(w)))return false;
    a.fit=hero?assess(a.req,hero):null;
    return !hero||!fit||(fit==='possible'?a.fit.state!=='数值不足':a.fit.state===fit)
@@ -422,7 +422,7 @@ function reader(){
 }
 let artGroups=[];
 function statusOptions(){
- const s=$('status'),old=s.value;s.options.length=3;
+ const s=$('status'),old=s.value;s.options.length=4;
  for(const name of artGroups)s.add(new Option('收藏 · '+name,'folder:'+name));
  s.value=old;if(s.selectedIndex<0)s.selectedIndex=0
 }
