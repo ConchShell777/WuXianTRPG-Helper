@@ -141,3 +141,20 @@ body>header nav{font:inherit}
  .origins #facets>.poolRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
  .origins #facets .poolRow select{width:100%;box-sizing:border-box;min-height:40px;font-size:14px;padding:6px}
 }
+@media(max-width:1050px){
+ body.origins{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+ body.origins main{flex:1;min-height:0;margin:0;width:100%;padding:0;box-sizing:border-box}
+ body.origins main section,.origins #results{height:100%;margin:0}
+ .origins #results{display:flex;flex-direction:column}
+ .origins #scroller{flex:1;overflow:auto}
+ .origins #active{max-height:22dvh;overflow:auto}
+ body>header,body>.toolbar{flex-shrink:0}
+ body>header,main .tools,.origins .resultBar{transition:margin-top .19s ease-out}
+ body.resultsOnly>header{margin-top:calc(-1 * var(--atlasTop))}
+ body.resultsOnly main .tools,body.origins.resultsOnly .resultBar{margin-top:calc(-1 * var(--atlasTools))}
+ body main section,.origins #results{overflow:clip}
+ #list,#scroller{overflow-anchor:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body>header,main .tools,.origins .resultBar{transition:none}
+}

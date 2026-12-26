@@ -145,6 +145,40 @@ document.addEventListener('DOMContentLoaded',()=>{
  const media=matchMedia('(max-width:1050px)')
  const body=document.body, aside=document.querySelector('aside')
  const origin=body.classList.contains('origins')
+ const results=document.querySelector(origin?'#scroller':'#list')
+ const header=document.querySelector('body>header'),toolbar=document.querySelector('.toolbar')
+ const controls=document.querySelector(origin?'.resultBar':'.tools')
+ const active=document.querySelector('#active')
+ let last=0,travel=0,topHeight=0,toolsHeight=0
+ function measure(){
+  topHeight=header.offsetHeight+toolbar.offsetHeight
+  toolsHeight=controls.offsetHeight+(origin?active.offsetHeight:0)
+  body.style.setProperty('--atlasTop',topHeight+'px')
+  body.style.setProperty('--atlasTools',toolsHeight+'px')
+ }
+ const observer=new ResizeObserver(measure)
+ for(const el of [header,toolbar,controls,origin&&active])if(el)observer.observe(el)
+ function showTop(){
+  body.classList.remove('resultsOnly')
+  travel=0
+ }
+ media.addEventListener('change',showTop)
+ document.addEventListener('focusin',e=>{
+  if(header.contains(e.target)||toolbar.contains(e.target)||controls.contains(e.target))showTop()
+ })
+ results.addEventListener('scroll',()=>{
+  const y=Math.max(0,results.scrollTop),delta=y-last
+  last=y
+  if(!media.matches||body.matches('.filtering,.readingItem')||document.querySelector('dialog[open]'))return
+  if(y<=1)return showTop()
+  travel=travel*delta<0?delta:travel+delta
+  if(travel<=-8)return showTop()
+  if(travel<24||body.classList.contains('resultsOnly'))return
+  // 短列表展开后仍要有可滚动的空间，避免触底时反复开合。
+  if(results.scrollHeight-results.clientHeight-y<topHeight+toolsHeight)return
+  body.classList.add('resultsOnly')
+  travel=0
+ },{passive:true})
  const toggle=document.querySelector(origin?'#filters':'#filtersBtn')
  const shade=document.createElement('div')
  shade.className='filterShade'
