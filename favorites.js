@@ -21,8 +21,7 @@ const Favorites=(()=>{
  for(const box of [drawer,picker,preview]){box.className='favPanel';document.body.append(box);box.addEventListener('click',e=>e.stopPropagation())}
  const open=document.createElement('button');open.id='favOpen';open.innerHTML='★ <span>收藏夹</span>';open.title='共享收藏夹';open.setAttribute('aria-label','共享收藏夹');
  const cardTools=document.querySelector('#saveFile');
- if(cardTools)cardTools.before(open);
- else document.querySelector('header').append(open);
+ document.querySelector('header').append(open);
  const notice=document.createElement('div');notice.id='favNotice';notice.setAttribute('role','status');notice.hidden=true;document.body.append(notice);
  let hideNotice;
  function tell(text){
