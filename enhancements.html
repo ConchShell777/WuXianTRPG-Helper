@@ -303,7 +303,9 @@ document.addEventListener('click',e=>{
  if(!wanted[k].delete(t))wanted[k].add(t);
  render();if(!wide.matches)$('results').scrollIntoView({block:'start'})
 });
+Favorites.onIgnore(()=>render());
 function render(reset=true){
+ if(reset)Favorites.newQuery();
  const checked=id=>$(id).querySelector(':checked').value;
  const form=checked('form'),cv=checked('conversion'),skillValue=checked('skills');
  if(reset)limit=40;
@@ -314,6 +316,7 @@ function render(reset=true){
  const race=$('race').hidden?'':$('race').value, q=$('q').value.trim().toLowerCase();
  let count=0,html='';
  for(const original of cards){
+  if(Favorites.hidden('origin',original.id))continue;
   let c=original;
   if(cat&&c.category!==cat||form&&form!==c.form||$('allocation').value&&$('allocation').value!==c.allocation)continue;
 
@@ -386,7 +389,7 @@ function render(reset=true){
   const label=b.length===1?' · '+b[0]+'分支':'';
   const unique=a=>[...new Set(a)].join('　');
   const prices=unique(c.nodes.map(x=>(x.price||'未注明')+(x.priceSource?.endsWith('默认')?'（默认）':'')));
-  html+='<article data-id="'+cards.indexOf(original)+'">'+tip+originButtons(original,true)+sourceLink(c.nodes[0],'完整原文')+'<h2>'+esc(c.name+label)+'</h2>'+
+  html+='<article data-id="'+cards.indexOf(original)+'">'+tip+Favorites.ignoreButton('origin',original.id,original.name)+originButtons(original,true)+sourceLink(c.nodes[0],'完整原文')+'<h2>'+esc(c.name+label)+'</h2>'+
     (b.length>1?'<div class="branch">匹配分支　'+esc(b.join('、'))+'</div>':'')+
     '<small>'+esc([c.category,c.bloodClass,c.parent,c.form,c.bonus&&c.bonus+'加值',c.conversion==='特殊转换'?'特殊转换':''].filter(Boolean).join(' · '))+'</small>'+
     '<div>'+esc(c.attributes.join('、')||c.allocation)+esc(c.conditional?.length?'　穿戴后 · '+c.conditional.join('、'):'')+'</div>'+

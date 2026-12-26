@@ -104,7 +104,7 @@ const Favorites=(()=>{
   }
  },true);
  open.onclick=async()=>{
-  state=load();draw();drawer.showModal();
+  state=load();draw();ignoredList();drawer.showModal();
   await Promise.all([...new Set(Object.keys(state.entries).filter(id=>!state.entries[id].name&&!cache.has(id)).map(id=>id.split(':')[0]))].map(resolve));draw()
  };
  el('savedSearch').oninput=draw;
@@ -135,7 +135,76 @@ const Favorites=(()=>{
  };
  window.addEventListener('storage',e=>{if(e.key===key){state=load();refresh()}});
  window.addEventListener('pageshow',e=>{if(e.persisted){state=load();refresh()}});
- return {buttons,remember,connect(fn){sync=fn;sync(state,true)}}
+ // Ignored entries are independent of stars. Migrate both older page stores once.
+ const ignoreKey='trpg.rm31.ignored.v1';
+ function loadIgnored(){
+  const saved=read(ignoreKey);
+  if(saved)return saved;
+  const data={};
+  for(const id of read('trpg.rm31.atlas.v1')?.ignored||[])data['item:'+id]='';
+  for(const [id,on] of Object.entries(read('trpg.rm31.abilities.v1')?.hidden||{}))if(on)data['art:'+id]='';
+  return data
+ }
+ let ignored=loadIgnored(),requery=()=>{};
+ const pending=new Set();
+ const ignoredBox=document.createElement('details');
+ ignoredBox.id='ignoredShelf';
+ ignoredBox.innerHTML='<summary>已忽略（<span id="ignoredTotal"></span>）</summary><input id="ignoredQuery" type="search" placeholder="搜索已忽略的条目"><button id="restoreIgnored">全部恢复</button><div id="ignoredRows"></div>';
+ drawer.append(ignoredBox);
+ function ignoredList(){
+  const ids=Object.keys(ignored).reverse(),q=el('ignoredQuery').value.trim().toLowerCase();
+  el('ignoredTotal').textContent=ids.length;
+  el('restoreIgnored').disabled=!ids.length;
+  el('ignoredRows').innerHTML=ids.map(id=>{
+   const label=ignored[id]||name(id);
+   if(!label.toLowerCase().includes(q))return '';
+   return '<div class="favRow"><span><small>'+types[id.split(':')[0]]+'</small> '+esc(label)+'</span><button data-restore-id="'+esc(id)+'">取消忽略</button></div>'
+  }).join('')||'<p>暂无匹配条目</p>'
+ }
+ el('ignoredQuery').oninput=ignoredList;
+ ignoredBox.ontoggle=async()=>{
+  if(!ignoredBox.open)return;
+  await Promise.all([...new Set(Object.keys(ignored).filter(k=>!ignored[k]).map(k=>k.split(':')[0]))].map(resolve));ignoredList()
+ };
+ function ignoreButton(type,id,title){
+  const ref=type+':'+id,on=Object.hasOwn(ignored,ref);
+  return '<button type="button" class="atlasIgnore" data-act="ignore" data-ignore-id="'+esc(ref)+'" data-label="'+esc(title)+'" aria-pressed="'+on+'">'+(on?'取消忽略':'忽略')+'</button>'
+ }
+ function updateIgnored(ref,label,restore=false){
+  const next=loadIgnored();
+  if(!ref){for(const k of Object.keys(next))delete next[k]}
+  else if(restore||Object.hasOwn(next,ref))delete next[ref];
+  else next[ref]=label;
+  try{localStorage.setItem(ignoreKey,JSON.stringify(next))}catch{return alert('本机存储不足，忽略记录没有保存。')}
+  ignored=next;ignoredList();
+  if(restore){pending.delete(ref);requery();return}
+  if(Object.hasOwn(ignored,ref))pending.add(ref);else pending.delete(ref);
+  for(const btn of document.querySelectorAll('[data-ignore-id]')){
+   if(btn.dataset.ignoreId!==ref)continue;
+   const on=Object.hasOwn(ignored,ref);
+   btn.textContent=on?'取消忽略':'忽略';btn.setAttribute('aria-pressed',on)
+  }
+ }
+ ignoredBox.onclick=e=>{
+  const id=e.target.dataset.restoreId;
+  if(id)updateIgnored(id,'',true);
+  if(e.target.id==='restoreIgnored'&&confirm('恢复三大图鉴的全部忽略条目？收藏和分组会保留。'))updateIgnored(null,'',true)
+ };
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-ignore-id]');if(!btn)return;
+  e.stopPropagation();
+  const {ignoreId:id,label}=btn.dataset;
+  updateIgnored(id,label);
+  if(id.startsWith('item:')&&typeof message==='function')message(ignored[id]?'已忽略 '+label:'已恢复',()=>updateIgnored(id,label))
+ },true);
+ function reloadIgnored(){
+  ignored=loadIgnored();ignoredList();requery()
+ }
+ window.addEventListener('storage',e=>{if(e.key===ignoreKey)reloadIgnored()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)reloadIgnored()});
+ const ignoreAPI={ignoreButton,onIgnore(fn){requery=fn},newQuery(){pending.clear()},
+  hidden(type,id,only=false){const ref=type+':'+id;return !pending.has(ref)&&Object.hasOwn(ignored,ref)!==only}};
+ return {...ignoreAPI,buttons,remember,connect(fn){sync=fn;sync(state,true)}}
 })();
 
 // 图鉴共用的手机导航和侧滑筛选

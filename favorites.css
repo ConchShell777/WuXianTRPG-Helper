@@ -158,3 +158,13 @@ body>header nav{font:inherit}
 @media(prefers-reduced-motion:reduce){
  body>header,main .tools,.origins .resultBar{transition:none}
 }
+
+button.atlasIgnore{padding:4px 6px;font:13px/1.5 "Microsoft Yahei",sans-serif;border:1px solid #dbc9a9;border-radius:5px;color:#77553a;background:transparent;white-space:nowrap;flex:none}
+button.atlasIgnore:hover,button.atlasIgnore[aria-pressed=true]{background:#f6dfd3;color:#873621;border-color:#c88f78}
+#list .card:has(.atlasIgnore[aria-pressed=true]) .name,#list article:has(.atlasIgnore[aria-pressed=true]) h2,#list .full:has(.atlasIgnore[aria-pressed=true]) summary{color:#898782;text-decoration:line-through}
+#list article>.atlasIgnore{float:right;margin-left:4px}
+#ignoredShelf{margin-top:18px;border-top:1px solid #d9c7a6}
+#ignoredShelf summary{cursor:pointer;font-weight:bold;padding:14px 0}
+#ignoredQuery{width:65%;padding:7px;margin-right:6px;border:1px solid #dbc9a9;border-radius:5px}
+#ignoredRows .favRow span{flex:1;overflow-wrap:anywhere}
+#restoreIgnored:disabled{opacity:.5}

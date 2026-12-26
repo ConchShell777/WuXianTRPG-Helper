@@ -357,6 +357,7 @@ function filters(){
  });box.scrollTop=y
 }
 function apply(){
+ Favorites.newQuery();
  const q=words($('q').value),status=$('status').selectedIndex,hero=heroes[$('hero').value],fit=$('fit').value;
  $('fit').hidden=!hero;
  const tests=groups.map((g,i)=>{
@@ -366,7 +367,7 @@ function apply(){
  }).filter(Boolean);
  results=[];
  for(const p of pages){
-  if(cat&&p.type!==cats[cat]||!!db.hidden[p.id] !== (status===3)||status===1&&!db.stars[p.id])continue;
+  if(cat&&p.type!==cats[cat]||Favorites.hidden('art',p.id,status===3)||status===1&&!db.stars[p.id])continue;
   p.hits=p.parts.filter(a=>{
    if(!visible(a))return false;
    if(status===2&&!db.stars[a.id]||status>=4&&![db.stars[p.id],db.stars[a.id]].flat().includes($('status').value.slice(7)))return false;
@@ -399,7 +400,7 @@ function draw(){
  const list=$('list');
  list.innerHTML=results.slice(page*size,(page+1)*size).map(p=>{
   const hits=p.hits.slice(0,mode===2?undefined:mode===1?2:1);
-  return '<div class="card '+(chosen?.parent===p?'selected':'')+'" data-parent="'+esc(p.id)+'"><div class="row"><button class="name" data-open="'+p.hits[0].id+'">'+esc(p.title)+'</button><small>'+esc(p.dir.split('/').slice(1).join(' · '))+'</small>'+Favorites.buttons('art',p.id,p.title,true)+'</div>'+
+  return '<div class="card '+(chosen?.parent===p?'selected':'')+'" data-parent="'+esc(p.id)+'"><div class="row"><button class="name" data-open="'+p.hits[0].id+'">'+esc(p.title)+'</button><small>'+esc(p.dir.split('/').slice(1).join(' · '))+'</small>'+Favorites.buttons('art',p.id,p.title,true)+Favorites.ignoreButton('art',p.id,p.title)+'</div>'+
    hits.map(a=>'<button class="hit" data-open="'+a.id+'"><b>'+esc(label(a))+'</b> '+esc(a.fit?.state||'')+(mode===1||mode===2?'<span>'+esc(a.note||a.text.trim().slice(0,135)+(a.text.trim().length>135?'…':''))+'</span>':'')+tags(a)+'</button>').join('')+
    (mode===3?intro(p)+'<div class="original">'+esc(p.parts.filter(visible).map(a=>a.text).join(''))+'</div>':p.hits.length>hits.length?btn('expand',p.id,'查看全部 '+p.hits.length+' 段'):'')+'</div>'
  }).join('')+(results.length?'<div class="page">'+(page?btn('page',page-1,'上一页'):'')+(page+1)+' / '+Math.ceil(results.length/size)+(results.length>(page+1)*size?btn('page',page+1,'下一页'):'')+'</div>':'<div class="empty">没有匹配的能力 '+btn('reset',1,'重置')+'</div>');
@@ -409,7 +410,7 @@ function reader(){
  const root=$('reader'),a=chosen;
  if(!a){root.innerHTML='';return}
  const p=a.parent,hero=heroes[$('hero').value],fit=hero?assess(a.req,hero):null;
- root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.buttons('art',p.id,p.title,true)+btn('ignore',1,db.hidden[p.id]?'恢复':'忽略')+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
+ root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.buttons('art',p.id,p.title,true)+Favorites.ignoreButton('art',p.id,p.title)+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
  p.parts.map(x=>'<button data-open="'+x.id+'" class="'+(x===a?'on ':'' )+(p.hits.includes(x)?'match':'')+'">'+esc(label(x))+'</button>').join('')+'</details>'+
  '<div class="meta">'+esc(label(a))+'</div>'+(a.breakdown?'<small>'+esc(a.breakdown)+'</small>':'')+(fit?'<small>前提初筛 · '+esc(fit.state+' '+fit.info)+'</small>':'')+'</div>'+
  intro(p)+'<div class="reading"><div class="original">'+esc(p.content.slice(0,a.start))+'<span class="activeText">'+esc(a.text)+'</span>'+esc(p.content.slice(a.end))+'</div></div>'+
@@ -439,6 +440,7 @@ function commit(value){
  save();indexPart(chosen);$('editor').close();const y=$('list').scrollTop;draw();$('list').scrollTop=y;reader()
 }
 if(typeof document!=='undefined'){
+Favorites.onIgnore(apply);
 $('editForm').onsubmit=e=>{e.preventDefault();commit({note:$('note').value.trim(),tags:Object.fromEntries([...$('fields').querySelectorAll('input')].map((el,i)=>[groups[i],[...new Set(el.value.split(/[\s、，,]+/).filter(Boolean))]]))})};
 $('restore').onclick=()=>commit(null);$('cancel').onclick=()=>$('editor').close();
 $('filtersBtn').onclick=()=>document.body.classList.add('filtering');
@@ -465,7 +467,6 @@ document.addEventListener('click',e=>{
   $('toc').open=!!d.expand||!!b.closest('#toc');
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.parent===p.id))
  }
- if(d.ignore){db.hidden[chosen.parent.id]=!db.hidden[chosen.parent.id];save();document.body.classList.remove('readingItem');apply()}
  if(d.edit)edit()
 });
 

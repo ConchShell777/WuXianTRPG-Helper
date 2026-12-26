@@ -148,7 +148,7 @@ function filterItems(){
   if($('minDamage').value!==''&&(b.values[3]==null||b.values[3]<Number($('minDamage').value)))continue;
   if(fit&&(fit==='possible'?b.fit?.state==='数值不足':b.fit?.state!==fit))continue;
   if(membership&&membership.has(b.id)!==(status>4))continue;
-  if(ignored.has(b.id)!==(status===3)||(status===1||status>=4)&&!stars.has(b.id)||status===2&&seen.has(b.id)&&match===b)continue;
+  if(Favorites.hidden('item',b.id,status===3)||(status===1||status>=4)&&!stars.has(b.id)||status===2&&seen.has(b.id)&&match===b)continue;
   const hay=$('scope').selectedIndex?b.name.toLowerCase():match.search;
   if(!words.every(w=>w.startsWith('-')&&w.length>1?!hay.includes(w.slice(1)):hay.includes(w)))continue;
   let miss=-1;
@@ -223,7 +223,7 @@ function star(b,compact=true){
  return Favorites.buttons('item',b.id,b.name,compact)
 }
 function card(b){
- return '<div data-n="'+b.n+'" class="card '+(current===b?'selected':'')+'"><div class="row"><button class="name">'+esc(b.name)+'</button><span class="price">'+esc(b.price||'未标价')+'</span>'+star(b)+'<button class="icon" data-act="ignore" title="'+(ignored.has(b.id)?'恢复':'忽略')+'">'+(ignored.has(b.id)?'↶':'⊘')+'</button></div>'+meta(b)+
+ return '<div data-n="'+b.n+'" class="card '+(current===b?'selected':'')+'"><div class="row"><button class="name">'+esc(b.name)+'</button><span class="price">'+esc(b.price||'未标价')+'</span>'+star(b)+Favorites.ignoreButton('item',b.id,b.name)+'</div>'+meta(b)+
  fitText(b)+(mode===1?'<p class="preview">'+esc(b.preview)+'</p>':'')+labels(b,true)+'</div>'
 }
 function detail(b,full=false){
@@ -240,7 +240,7 @@ function detail(b,full=false){
  (notes.length?'<details><summary>所属章节与套装说明</summary>'+notes.map(x=>'<p class="original">'+esc(x.text)+'</p>').join('')+'</details>':'')+
  '<div class="caption">完整原文</div><div class="original">'+original+'</div>';
  const actions='<div class="actions">'+(full?'<button data-act="edit" title="编辑摘要与标签">✎ 编辑</button>':'')+
- star(b,false)+'<button data-act="ignore">'+(ignored.has(b.id)?'恢复':'忽略')+'</button><button data-act="copy">复制</button><a target="_blank" rel="noopener" href="'+source+'">查看原文 ↗</a></div>';
+ star(b,false)+Favorites.ignoreButton('item',b.id,b.name)+'<button data-act="copy">复制</button><a target="_blank" rel="noopener" href="'+source+'">查看原文 ↗</a></div>';
  return full?'<div data-n="'+b.n+'" class="card full"><details open><summary>'+esc(b.name)+' · 展开或折叠</summary>'+content+actions+'</details></div>':'<button class="back" data-act="back">‹ 返回</button><div class="reading" data-n="'+b.n+'">'+content+'</div>'+actions
 }
 function decorate(root){
@@ -275,7 +275,9 @@ function drawPage(anchor){
  decorate(list);drawReader();list.scrollTop=0;
  if(anchor&&current)list.querySelector('[data-n="'+current.n+'"]')?.scrollIntoView({block:'nearest'});
 }
+Favorites.onIgnore(()=>render(true));
 function render(keep=false,reapply=true){
+ if(reapply)Favorites.newQuery();
  if(reapply)pendingEdits.clear();
  const counts=filterItems();
  document.body.classList.toggle('continuous',mode===2);
@@ -394,14 +396,7 @@ document.addEventListener('click',async ev=>{
  case 'edit':edit(b);break;
  case 'copy':
   try{await navigator.clipboard.writeText(b.text);message('已复制完整原文')}catch{message('复制失败，请选择原文手动复制')}break;
- case 'ignore':{
-  const restoring=ignored.has(b.id);
-  restoring?ignored.delete(b.id):ignored.add(b.id);
-  if(current===b)current=found[found.indexOf(b)+1]||found[found.indexOf(b)-1];
-  save();render(true,false);message(restoring?'已恢复':'已忽略 '+b.name,()=>{
-   restoring?ignored.add(b.id):ignored.delete(b.id);current=b;save();render(true,false)
-  });break
- }
+
  }
 });
 for(const bar of document.querySelectorAll('.grip')){
