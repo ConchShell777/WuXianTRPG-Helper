@@ -32,13 +32,23 @@ const Favorites=(()=>{
  picker.innerHTML='<div class="favHead"><b>收藏分组</b><form method="dialog"><button class="primary">完成</button></form></div><p id="folderItem"></p><form id="newFolder"><input required maxlength="30" id="folderName" placeholder="新分组名称"><button>新建</button></form><div id="folderList"></div><small>可多选，移出全部分组后仍保留收藏。</small>';
  preview.innerHTML='<div class="favHead"><b></b>'+close+'</div><div class="favText"></div>';
  const cache=new Map(),requests={};
+ const categories=new Map();
+ function category(id){
+  const entry=state.entries[id];
+  return entry?.category||categories.get(id)||categories.get('page:'+(entry?.path||id.split(':')[1].split('#')[0]))
+ }
+ function resourceLabel(id){
+  const type=id.split(':')[0];
+  return [types[type],type!=='item'&&category(id)].filter(Boolean).join(' · ')
+ }
  function remember(id,name,text){cache.set(id,{name,text})}
  function resolve(type){
   if(!requests[type])requests[type]=fetch('books/rm31/'+(type==='item'?'atlas':type==='art'?'abilities':'index')+'.json').then(r=>r.json()).then(data=>{
-   if(type==='origin'){for(const x of data.files)remember('page:'+x.path,x.title,x.content);return}
+   if(type==='origin'){for(const x of data.files){remember('page:'+x.path,x.title,x.content);categories.set('page:'+x.path,x.dir.split('/')[1])}return}
    for(const p of data.pages){
     if(type==='item'){for(const b of p.blocks)if(b.id)remember('item:'+b.id,b.name,b.text)}
     else{
+     categories.set('page:'+p.path,p.type);
      remember('art:'+p.path,p.title,p.content);
      for(const a of p.parts)remember('art:'+p.path+'#'+a.start,p.title+' · '+a.name,p.content.slice(a.start,a.end))
     }
@@ -47,8 +57,9 @@ const Favorites=(()=>{
   return requests[type]
  }
  function name(id){return state.entries[id]?.name||cache.get(id)?.name||id.split(':')[1]}
- function buttons(type,id,title,compact=false,path=''){
+ function buttons(type,id,title,compact=false,path='',kind=''){
   const ref=type+':'+id,on=!!state.entries[ref];
+  if(kind)categories.set(ref,kind);
   return '<span class="favPair" data-ref="'+esc(ref)+'" data-title="'+esc(title)+'" data-path="'+esc(path)+'"><button type="button" data-act="star" data-star="'+esc(id)+'" title="'+(on?'取消收藏':'收藏')+'" aria-pressed="'+on+'">'+(on?'★':'☆')+(compact?'':on?' 已收藏':' 收藏')+'</button><button type="button" data-act="folders" title="收藏分组">收藏分组</button></span>'
  }
  function refresh(){
@@ -72,7 +83,7 @@ const Favorites=(()=>{
   const q=el('savedSearch').value.trim().toLowerCase(),all=Object.keys(state.entries).reverse();
   el('savedGroups').innerHTML=[...state.groups,null].map((g,i)=>{
    const rows=all.filter(id=>(g===null?!state.entries[id].groups.length:state.entries[id].groups.includes(g))&&name(id).toLowerCase().includes(q));
-   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(id=>'<div class="favRow"><button data-read="'+esc(id)+'"><small>'+types[id.split(':')[0]]+'</small> '+esc(name(id))+'</button><button data-move="'+esc(id)+'">分组</button><button data-drop="'+esc(id)+'" title="取消收藏">★</button></div>').join('')||'<small>暂无条目</small>')+'</section>'
+   return '<section class="favGroup">'+(g===null?'<div class="favHead"><b>未分组</b></div>':groupTitle(g,i))+(rows.map(id=>'<div class="favRow"><button data-read="'+esc(id)+'"><small>'+esc(resourceLabel(id))+'</small> '+esc(name(id))+'</button><button data-move="'+esc(id)+'">分组</button><button data-drop="'+esc(id)+'" title="取消收藏">★</button></div>').join('')||'<small>暂无条目</small>')+'</section>'
   }).join('')+'<button id="addSavedGroup">＋ 新建收藏夹</button>'
  }
  function groups(){
@@ -82,7 +93,7 @@ const Favorites=(()=>{
   target=t;el('folderItem').textContent=t.title;el('folderName').value='';groups();picker.showModal()
  }
  function add(g){
-  const entry=state.entries[target.ref]??={name:target.title,path:target.path,groups:[]};
+  const entry=state.entries[target.ref]??={name:target.title,path:target.path,category:category(target.ref),groups:[]};
   if(g&&!entry.groups.includes(g))entry.groups.push(g)
  }
  function create(value,assign){
@@ -105,7 +116,7 @@ const Favorites=(()=>{
  },true);
  open.onclick=async()=>{
   state=load();draw();ignoredList();drawer.showModal();
-  await Promise.all([...new Set(Object.keys(state.entries).filter(id=>!state.entries[id].name&&!cache.has(id)).map(id=>id.split(':')[0]))].map(resolve));draw()
+  await Promise.all([...new Set(Object.keys(state.entries).filter(id=>(!state.entries[id].name&&!cache.has(id))||(!id.startsWith('item:')&&!category(id))).map(id=>id.split(':')[0]))].map(resolve));draw()
  };
  el('savedSearch').oninput=draw;
  drawer.onclick=async e=>{

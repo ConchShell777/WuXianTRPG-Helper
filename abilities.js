@@ -401,7 +401,7 @@ function draw(){
  const list=$('list');
  list.innerHTML=results.slice(page*size,(page+1)*size).map(p=>{
   const hits=p.hits.slice(0,mode===2?undefined:mode===1?2:1);
-  return '<div class="card '+(chosen?.parent===p?'selected':'')+'" data-parent="'+esc(p.id)+'"><div class="row"><button class="name" data-open="'+p.hits[0].id+'">'+esc(p.title)+'</button><small>'+esc(p.dir.split('/').slice(1).join(' · '))+'</small>'+Favorites.buttons('art',p.id,p.title,true)+Favorites.ignoreButton('art',p.id,p.title)+'</div>'+
+  return '<div class="card '+(chosen?.parent===p?'selected':'')+'" data-parent="'+esc(p.id)+'"><div class="row"><button class="name" data-open="'+p.hits[0].id+'">'+esc(p.title)+'</button><small>'+esc(p.dir.split('/').slice(1).join(' · '))+'</small>'+Favorites.buttons('art',p.id,p.title,true,p.path,p.type)+Favorites.ignoreButton('art',p.id,p.title)+'</div>'+
    hits.map(a=>'<button class="hit" data-open="'+a.id+'"><b>'+esc(label(a))+'</b> '+esc(a.fit?.state||'')+(mode===1||mode===2?'<span>'+esc(a.note||a.text.trim().slice(0,135)+(a.text.trim().length>135?'…':''))+'</span>':'')+tags(a)+'</button>').join('')+
    (mode===3?intro(p)+'<div class="original">'+esc(p.parts.filter(visible).map(a=>a.text).join(''))+'</div>':p.hits.length>hits.length?btn('expand',p.id,'查看全部 '+p.hits.length+' 段'):'')+'</div>'
  }).join('')+(results.length?'<div class="page">'+(page?btn('page',page-1,'上一页'):'')+(page+1)+' / '+Math.ceil(results.length/size)+(results.length>(page+1)*size?btn('page',page+1,'下一页'):'')+'</div>':'<div class="empty">没有匹配的能力 '+btn('reset',1,'重置')+'</div>');
@@ -415,7 +415,7 @@ function reader(){
  p.parts.map(x=>'<button data-open="'+x.id+'" class="'+(x===a?'on ':'' )+(p.hits.includes(x)?'match':'')+'">'+esc(label(x))+'</button>').join('')+'</details>'+
  '<div class="meta">'+esc(label(a))+'</div>'+(a.breakdown?'<small>'+esc(a.breakdown)+'</small>':'')+(fit?'<small>前提初筛 · '+esc(fit.state+' '+fit.info)+'</small>':'')+'</div>'+
  intro(p)+'<div class="reading"><div class="original">'+esc(p.content.slice(0,a.start))+'<span class="activeText">'+esc(a.text)+'</span>'+esc(p.content.slice(a.end))+'</div></div>'+
- '<div class="actions">'+Favorites.buttons('art',p.id,p.title)+btn('edit',1,'编辑摘要与标签')+'<a target="_blank" rel="noopener" href="books/rm31/'+encodeURI(p.path)+'">查看原文 ↗</a></div>';
+ '<div class="actions">'+Favorites.buttons('art',p.id,p.title,false,p.path,p.type)+btn('edit',1,'编辑摘要与标签')+'<a target="_blank" rel="noopener" href="books/rm31/'+encodeURI(p.path)+'">查看原文 ↗</a></div>';
  linkRuleTerms(root.querySelector('.original'),rules);
  const r=root.querySelector('.reading');
  r.scrollTop=root.querySelector('.activeText').getBoundingClientRect().top-r.getBoundingClientRect().top-30
