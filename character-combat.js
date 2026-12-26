@@ -59,12 +59,16 @@ function combatPanel(){
  ${(card.attacks||[]).map(attackMarkup).join('')||'<p>暂无攻击预设</p>'}
  ${val('攻击预设')?field('攻击预设','long'):''}</section>`
 }
+function attackVariables(a,vars){
+ const skill=modes[a.mode]?.[1]
+ return {...vars,武器伤害:+a.power||0,威力值:+a.power||0,目标防御:+a.defense||0,距离减值:+a.distance||0,弓的力量要求:+a.bow||0,未受训修正:skill&&!num(skill)?-1:0}
+}
 function refreshCombat(){
  if(tab!==2||!card.attacks?.length)return
  const vars=variables()
  for(const box of page.querySelectorAll('[data-attack]')){
   const a=card.attacks[box.dataset.attack],skill=modes[a.mode]?.[1]
-  const v={...vars,武器伤害:+a.power||0,威力值:+a.power||0,目标防御:+a.defense||0,距离减值:+a.distance||0,弓的力量要求:+a.bow||0,未受训修正:skill&&!num(skill)?-1:0}
+  const v=attackVariables(a,vars)
   for(const line of box.querySelectorAll('[data-metric]')){
    let sum=0
    for(const tile of line.querySelectorAll('[data-piece-id]')){
