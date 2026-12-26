@@ -197,7 +197,9 @@ def main():
             "files": entries
         }, f, ensure_ascii=False, indent=2)
     # 在生成 index.json 之后，再生成 data.js
-    with open('data.js', 'w', encoding='utf-8') as f:
+    data_dir = Path(args.output).resolve().parent / 'assets' / 'data'
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with open(data_dir / 'data.js', 'w', encoding='utf-8') as f:
         f.write('// 自动生成，请勿手动修改\n')
         f.write('window.__searchIndex__ = ')
         json.dump(entries, f, ensure_ascii=False, indent=2)

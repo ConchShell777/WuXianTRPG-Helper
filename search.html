@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRPG 典籍检索 · 秘典通览</title><link rel="icon" type="image/svg+xml" href="book.svg">
+<title>TRPG 典籍检索 · 秘典通览</title><link rel="icon" type="image/svg+xml" href="assets/shared/book.svg">
 <script>if(!matchMedia('(max-width:800px),(pointer:coarse) and (max-width:1100px)').matches){
  const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap";document.head.append(fonts)
 }</script>
@@ -437,7 +437,7 @@ body.resizing {
 #pL:has(#ignoredBox[open]) .favorites-wrap{max-height:19%}
 @media(pointer:coarse){.ignoreBtn,#ignoredBox button{min-height:38px}#ignoredBox summary{padding:12px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="mobile.css"></head>
+<link rel="stylesheet" href="assets/shared/mobile.css"></head>
 <body>
 <div id="mobileLibrary">
 <section id="shelfPage"><small>无限 TRPG</small><h1>选择规则书</h1><div id="volumes"></div><h2>RM3.1 图鉴</h2><div class="atlasLinks"><a href="atlas.html">物品图鉴</a><a href="enhancements.html">本源图鉴</a><a href="abilities.html">技法图鉴</a></div></section>
@@ -494,7 +494,7 @@ body.resizing {
 <button class="tree-btn" id="importBtn" onclick="document.getElementById('chmFile').click()">＋ 一键导入 CHM 规则书</button>
 <p id="bookStatus" role="status">请选择可信来源的文件。导入完成后自动切换，重复导入会打开已有版本。</p>
 </dialog>
-<script src="mobile.js"></script><script src="library.js"></script><style>
+<script src="assets/shared/mobile.js"></script><script src="assets/shared/library.js"></script><style>
 .rule-term{cursor:help;text-decoration:underline dotted #967233;text-underline-offset:3px}
 .rule-term:hover,.rule-term:focus-visible{background:#ead9af;color:#62400a}
 .term-popup{margin:auto;width:min(420px,92vw);max-height:75vh;overflow:auto;padding:22px;background:#faf4e5;color:#52371e;border:1px solid var(--gold);border-radius:9px;line-height:1.75}
@@ -502,7 +502,7 @@ body.resizing {
 .term-popup form{float:right}
 .term-popup p{margin:14px 0}
 .term-popup a{font-size:13px;color:#815d24}
-</style><script src="terms.js"></script>
+</style><script src="assets/shared/terms.js"></script>
 <script>
 // ----------------------------- 全局状态 -----------------------------
 let INDEX = [], DIRS = {}, checkedDirs = new Set();

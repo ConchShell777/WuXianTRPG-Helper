@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="./"><title>本源图鉴 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="book.svg">
+<base href="./"><title>本源图鉴 · 无限 TRPG</title><link rel="icon" type="image/svg+xml" href="assets/shared/book.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#362e26;background:#f5efe3;font:15px/1.65 "Microsoft Yahei",sans-serif}main{max-width:1180px;margin:auto;padding:24px}h1{font:700 28px serif;margin:0 0 20px}small,summary,p{color:#776651;font-size:13px}h1 small{letter-spacing:1px}section{display:grid;grid-template-columns:252px 1fr;gap:20px}aside,article{padding:18px;border:1px solid #ded2bb;background:#fffaf0;border-radius:9px;min-width:0}aside{align-self:start;position:sticky;top:12px;max-height:96vh;overflow:auto}label,summary,button{cursor:pointer}button,input,select{color:inherit;background:transparent;border:1px solid #d7c7ac;font:inherit;padding:6px;border-radius:5px}button:hover,a{color:#85391f}button[aria-pressed=true]{background:#833e26;color:white;border-color:#833e26}#attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;grid-auto-flow:column;grid-template-rows:repeat(3,1fr);margin:10px 0}select,#q{width:100%;margin:4px 0}nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}#count{margin-left:auto}#list{display:grid;gap:10px}h2{font:700 20px/1.5 serif;margin:0 0 4px}p{margin:5px 0}.hint{display:block;color:#863b26;background:#f6e6d6;padding:4px 8px;margin-bottom:8px}.branch{color:#35655d;font-size:14px}article a{float:right;font-size:13px}summary{border-top:1px solid #e1d7c5;padding-top:6px;margin-top:10px}#more{margin-top:12px;width:100%}article{overflow-wrap:anywhere}#results{min-width:0}
 @media(max-width:700px){section{display:block}aside{position:static;margin-bottom:12px;max-height:none}main{padding:12px}article{padding:12px}}
@@ -104,7 +104,7 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 <div id="results"><div class="bar resultBar"><b>筛选结果</b><span id="count" role="status"></span></div><div id="active"></div><div id="scroller"><div id="list"></div><button id="more">加载更多</button></div></div><div class="grip" data-side="right"></div>
 <div id="pane"><div id="reading"><div class="bar"><button class="originReturn" onclick="document.getElementById('reader').close()">‹ 返回</button><strong id="sourceTitle"></strong><span id="originFav"></span><button id="top">回到顶部</button><button id="close">关闭</button></div><details id="outline" hidden><summary id="outlineTitle"></summary><div id="outlineText" tabindex="0"></div></details><div id="bookText" tabindex="0"></div></div></div>
 </section></main><dialog id="reader" aria-labelledby="sourceTitle"></dialog>
-<link rel="stylesheet" href="favorites.css"><script src="favorites.js"></script><script src="enhancement-data.js"></script>
+<link rel="stylesheet" href="assets/shared/favorites.css"><script src="assets/shared/favorites.js"></script><script src="assets/data/enhancement-data.js"></script>
 <script>
 const {cards,tones,pages}=enhancementData;
 const wanted={effects:new Set(),costs:new Set()};
