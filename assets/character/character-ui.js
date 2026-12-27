@@ -33,29 +33,33 @@ function cost(base,n,attr,xp){
  for(let j=base;j<base+n;j++)x+=j===0?3:Math.max(1,2*(j-1))
  return x
 }
+function purchaseFields(base){
+ return `<label>起始等级<input id="startLevel" type="number" step="1" required value="${esc(base)}"></label>`+amountField.replace('数量','购买级数')
+}
 function buy(k){
- const attr=attrs.includes(k),key=attr?k+'基础':k,base=num(key)
+ const attr=attrs.includes(k),key=attr?k+'基础':k,current=num(key)
  function quote(){
+  const base=$('#startLevel').valueAsNumber
   const n=Number($('#amount').value),xp=$('#currency').selectedIndex===1,custom=!attr&&!xp
   $('#price').parentElement.hidden=!custom
   $('#price').disabled=!custom
   const end=base+n
-  const ok=Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(end)&&(attr||base>=0&&end<=15)
+  const ok=Number.isSafeInteger(base)&&Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(end)&&(attr||base>=0&&end<=15)
   const price=!ok?NaN:custom?Number($('#price').value):cost(base,n,attr,xp)
   const col=xp?'经验':'点数',unit=xp?' XP':' 点'
   const left=wallet()[xp?2:1]
   const valid=Number.isSafeInteger(price)&&price>0
   $('#confirm').disabled=!valid||!Number.isFinite(left)
-  $('#quote').textContent=!ok?(attr?'请输入正整数':'技能等级须在 0 至 15 之间'):!valid?'请输入有效总价':!Number.isFinite(left)?'请先检查轮回记录中的收入和支出':`${base} → ${end} 级　消耗 ${price}${unit}\n余额 ${left} → ${left-price}${unit}${left<price?'（余额不足）':''}`
-  return {end,col,price,left}
+  $('#quote').textContent=!ok?(attr?'请输入正整数':'技能等级须在 0 至 15 之间'):!valid?'请输入有效总价':!Number.isFinite(left)?'请先检查轮回记录中的收入和支出':`${base} → ${end} 级　消耗 ${price}${unit}\n表格等级 ${current} → ${current+(end-base)}\n余额 ${left} → ${left-price}${unit}${left<price?'（余额不足）':''}`
+  return {base,end,col,price,left}
  }
- popup('购买等级 · '+k,amountField+`<label>支付方式<select id="currency"><option>奖励点</option><option ${attr?'':'selected'}>XP</option></select></label>
+ popup('购买等级 · '+k,purchaseFields(current)+`<label>支付方式<select id="currency"><option>奖励点</option><option ${attr?'':'selected'}>XP</option></select></label>
  <label>奖励点总价（按团规填写）<input id="price" type="number" required min="1"></label>
  <small>${attr?'按基础属性逐级计价，每级为当前基础值 × 200 点或 × 4 XP，最低按 1 计算。':'技能按 RM3.1 逐级计算 XP。规则没有奖励点标价，选点数时请填本次总价。'}</small>`,()=>{
-  const {end,col,price,left}=quote()
+  const {base,end,col,price}=quote()
   if($('#confirm').disabled)return false
-  card.fields[key]=end
-  ;(card.purchases??=[]).push({stage:sessions().length-1,item:k,count:end-base,xp:col==='经验',资源名称:k+' '+base+' → '+end+' 级',支线:'',点数:0,经验:0,[col]:price})
+  card.fields[key]=current+(end-base)
+  ;(card.purchases??=[]).push({stage:sessions().length-1,item:k,start:base,count:end-base,xp:col==='经验',资源名称:k+' '+base+' → '+end+' 级',支线:'',点数:0,经验:0,[col]:price})
  })
  $('dialog form').oninput=quote;quote()
 }

@@ -14,16 +14,6 @@ function prepare(){
   }
  }
 }
-function reprice(k){
- const attr=attrs.includes(k),chain=rows().filter(r=>r.item===k).sort((a,b)=>a.stage-b.stage)
- let base=num(levelKey(k))-chain.reduce((n,r)=>n+r.count,0)
- for(const r of chain){
-  const end=base+r.count
-  r.资源名称=k+' '+base+' → '+end+' 级'
-  if(attr||r.xp)r[r.xp?'经验':'点数']=cost(base,r.count,attr,r.xp)
-  base=end
- }
-}
 function totals(list){
  return cols.slice(1).map(k=>list.reduce((n,r)=>n+(k==='支线'?branches(r[k]):Number(r[k]||0)),0))
 }
@@ -53,7 +43,7 @@ function record(r,i){
 }
 function ledger(){
  return `<section class="${edit?'stickyBalance':''}"><div class="row"><b>当前余额</b><strong id="balance"></strong>${edit?'<button class="push on" id="addStage">＋ 新增场次</button>':''}</div>
- <small>余额逐场结转。支线可填 B+2D。升级按场次及场内顺序计价。${edit?'拖动 ⠿ 到目标场次可移动记录，移入后排在同类末尾。':''}</small></section>`+
+ <small>余额逐场结转。支线可填 B+2D。升级按购买时的起始等级独立记账。${edit?'拖动 ⠿ 到目标场次可移动记录，移入后排在同类末尾。':''}</small></section>`+
  sessions().map((s,i)=>`<section data-stage="${i}"><h2>第 ${i+1} 场${i===sessions().length-1?' · 最新':''}</h2>
  ${edit?`<div class="grid">${cols.slice(1).map((k,j)=>`<label>${k}预算<input data-budget="${i}" data-unit="${k}" type="${j?'number':'text'}" min="0" value="${esc(s[k])}"></label>`).join('')}</div>`:'本场预算　'+money(totals([s]))}
  <p id="sum${i}"></p><div class="scroll"><table class="ledger"><thead><tr>${cols.map(k=>`<th>${k}</th>`).join('')}${edit?'<th>操作</th>':''}</tr></thead><tbody>
@@ -62,28 +52,27 @@ function ledger(){
  block('任务','','当前任务奖励')+(val('购买与兑换记录')?block('旧版记录 · 不计入合计','','购买与兑换记录'):'')+block('备注','','相关资料速查')+
  '<section><b>累计收入</b><p id="income"></p></section>'
 }
-function applyLevel(r,count){
- const key=levelKey(r.item)
- card.fields[key]=num(key)+count-r.count
- r.count=count
- reprice(r.item)
- commitHealth(health())
-}
 function modify(r){
- const custom=!attrs.includes(r.item)&&!r.xp
- popup('修改升级 · '+r.item,amountField+(attrs.includes(r.item)?`<label>支付方式<select id="payType"><option value="points">奖励点</option><option value="xp" ${r.xp?'selected':''}>XP</option></select></label>`:'')+(custom?`<label>团规总价<input id="custom" type="number" min="1" required value="${esc(r.点数)}"></label>`:''),()=>{
-  const n=+$('#amount').value
-  if(attrs.includes(r.item)){
-   r.xp=$('#payType').value==='xp'
-   r.点数=r.经验=0
-  }
-  if(custom)r.点数=+$('#custom').value
-  applyLevel(r,n)
+ const attr=attrs.includes(r.item),custom=!attr&&!r.xp
+ // Older cards store the starting level only in the purchase label.
+ const start=r.start??r.资源名称?.match(/ (-?\d+) → /)?.[1]??''
+ popup('修改升级 · '+r.item,purchaseFields(start)+(attrs.includes(r.item)?`<label>支付方式<select id="payType"><option value="points">奖励点</option><option value="xp" ${r.xp?'selected':''}>XP</option></select></label>`:'')+(custom?`<label>团规总价<input id="custom" type="number" min="1" required value="${esc(r.点数)}"></label>`:''),()=>{
+  const {base,n,xp,price}=quote()
+  if($('#confirm').disabled)return false
+  Object.assign(r,{start:base,count:n,xp,点数:xp?0:price,经验:xp?price:0,资源名称:r.item+' '+base+' → '+(base+n)+' 级'})
  })
- const input=$('#amount')
- input.value=r.count
- input.max=attrs.includes(r.item)?Number.MAX_SAFE_INTEGER:15-num(r.item)+r.count
- $('#quote').textContent='填写本次购买的级数，后续同项升级将按顺序重新计价。'
+ function quote(){
+  const base=$('#startLevel').valueAsNumber,n=$('#amount').valueAsNumber
+  const xp=attr?$('#payType').value==='xp':r.xp
+  const ok=Number.isSafeInteger(base)&&Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(base+n)&&(attr||base>=0&&base+n<=15)
+  const price=!ok?NaN:custom?$('#custom').valueAsNumber:cost(base,n,attr,xp)
+  $('#confirm').disabled=!Number.isSafeInteger(price)||price<=0
+  $('#quote').textContent=$('#confirm').disabled?'请检查起始等级、购买级数和价格。':`${base} → ${base+n} 级　消耗 ${price}${xp?' XP':' 点'}\n只修改本笔账目，不改变角色等级或其他记录。`
+  return {base,n,xp,price}
+ }
+ $('#amount').value=r.count
+ $('dialog form').oninput=quote
+ quote()
 }
 const page=$('#page')
 page.addEventListener('input',e=>{
@@ -98,9 +87,9 @@ page.addEventListener('click',e=>{
  else if(d.change!==undefined)return modify(rows()[d.change])
  else if(d.delete!==undefined){
   const r=rows()[d.delete]
-  if(!confirm(r.item?'删除 '+r.资源名称+'？将同时扣回 '+r.count+' 级并重算后续费用。':'删除这行兑换记录？'))return
+  if(!confirm(r.item?'删除 '+r.资源名称+'？仅撤销本笔支出，角色等级和其他记录保持不变。':'删除这行兑换记录？'))return
   rows().splice(+d.delete,1)
-  if(r.item)applyLevel(r,0)
+
  }else return
  save();render()
  if(d.add!==undefined)$(`[data-row="${rows().length-1}"]`).focus()
@@ -127,7 +116,7 @@ page.ondrop=e=>{
  if(moving.stage!==+dest.dataset.stage){
   moving.stage=+dest.dataset.stage
   rows().push(...rows().splice(rows().indexOf(moving),1))
-  if(moving.item)reprice(moving.item)
+
   save();render()
  }
  page.ondragend()

@@ -145,16 +145,6 @@ $('#page').oninput=e=>{
 }
 $('#page').onchange=e=>{
  if(edit&&e.target.dataset.id==='-1'){
-  const key=e.target.dataset.key
-  const item=items.find(k=>levelKey(k)===key)
-  if(item&&rows().some(r=>r.item===item)){
-   const bought=rows().filter(r=>r.item===item).reduce((n,r)=>n+r.count,0)
-   const next=Math.trunc(num(key))
-   card.fields[key]=attrs.includes(item)?next:Math.max(bought,Math.min(15,next))
-   e.target.value=card.fields[key]
-   reprice(item)
-   summary()
-  }
   commitHealth(health());gauges();save()
  }
 }
