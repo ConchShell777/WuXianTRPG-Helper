@@ -60,7 +60,10 @@ function wordCard(){
  for(const p of card.pools){
   const max=calculate(p.formula,v)
   const name=p.name||p.kind
-  body(122,name+'：'+(p.current??'')+'/'+(max===Infinity?'∞':max??'')+(p.formula?'（'+p.formula+'）':''))
+  if(isSpirit(p)){
+   const {limit,dc,fatigue,cap}=spiritStats(p,v)
+   body(122,`灵力池：${limit}（启动 DC 上限 ${dc}）\n灵感疲劳：${fatigue}/${cap}`)
+  }else body(122,name+'：'+(p.current??'')+'/'+(max===Infinity?'∞':max??'')+(p.formula?'（'+p.formula+'）':''))
   body(138,name+'\n'+p.desc)
  }
  for(const [i,k] of Object.entries({124:'血统',126:'改造',128:'瞳术',130:'修真功法',132:'魔导书',134:'称号',136:'技艺',140:'施法者职能',144:'消耗品',146:'头盔',148:'护符',150:'腰带',152:'盔甲',154:'手套',156:'左戒指',158:'右戒指',160:'鞋袜',162:'概念武装',164:'手持物品',166:'无装备位',168:'负重物品',170:'储物空间',175:'当前任务奖励',189:'相关资料速查'}))body(i,val(k))

@@ -75,10 +75,36 @@ function initPools(){
  }
 }
 const willPool=()=>({name:'意志力',formula:'意志值',current:card.will})
+function isSpirit(p){
+ return p.kind==='能量池'&&['灵力','灵力池'].includes(p.name.trim())
+}
+function spiritStats(p,v){
+ const limit=Math.max(0,Math.floor(v.意志值))
+ // Existing formulas may already contain an energy-cap bonus.
+ const old=calculate(p.formula,v)
+ const bonus=Math.max(0,Number(p.spiritBonus)||0)+Math.max(0,(Number.isFinite(old)?old:limit)-limit)
+ const legendary=2*(v.传奇决心+v.传奇沉着)
+ const cap=Math.floor(limit+legendary+bonus)
+ const fatigue=Math.max(0,Math.floor(Number(p.fatigue)||0))
+ return {limit,dc:Math.floor(limit/2),bonus,legendary,cap,fatigue}
+}
+function spiritGauge(p,i,v){
+ const {limit,dc,bonus,legendary,cap,fatigue}=spiritStats(p,v)
+ const result=$('#result'+(i-1))
+ if(result)result.textContent='灵力池 '+limit+' · 疲劳上限 '+cap
+ return `<article><div class="row"><b>灵力池</b><strong class="push">意志值 ${limit}</strong></div>
+ <p>启动 DC 上限 ${dc}　${fatigue>=cap?'<strong class="red">疲劳已满，无法使用灵力</strong>':'可再承受 '+(cap-fatigue)+' 点疲劳'}</p>
+ <small>疲劳上限 = 意志值 ${limit} ＋ 传奇加值 ${legendary} ＋ 额外加值 ${bonus}</small></article>
+ <article><div class="row"><b>灵感疲劳</b><strong class="push">${fatigue} / ${cap}</strong></div>
+ <progress style="accent-color:#a44832" max="${cap||1}" value="${fatigue}"></progress>
+ <div class="row" data-meter="${i}"><button data-stepper="-1">−</button><input type="number" min="1" value="1" aria-label="灵感疲劳调整数量"><button data-stepper="1">＋</button><button class="push" data-shift="1">累积</button><button data-shift="-1">恢复</button><button data-shift="0">清零</button></div>
+ <small>实际恢复 1 点意志力时，自动恢复 2 点灵感疲劳。</small></article>`
+}
 function gauges(commit=true){
  const v=variables()
  const before=[card.will,...card.pools.map(p=>p.current)]
  $('#gauges').innerHTML=[willPool(),...card.pools].map((p,i)=>{
+  if(isSpirit(p))return spiritGauge(p,i,v)
   const max=calculate(p.formula,v)
   const out=$('#result'+(i-1))
   if(out)out.textContent=max===null?'请填写有效公式或数值':'＝ '+(max===Infinity?'∞':max)
@@ -98,8 +124,20 @@ $('#gauges').onclick=e=>{
  if(d.stepper){input.value=Math.max(1,n+Number(d.stepper));return}
  if(!Number.isSafeInteger(n)||n<1)return
  const p=i?card.pools[i-1]:willPool(),max=calculate(p.formula,variables())
- const value=+d.shift?Math.max(0,Math.min(max,(p.current??0)+n*d.shift)):max
- if(i)p.current=value;else card.will=value
+ if(isSpirit(p)){
+  const {fatigue,cap}=spiritStats(p,variables())
+  p.fatigue=+d.shift>0?Math.max(fatigue,Math.min(cap,fatigue+n)):+d.shift<0?Math.max(0,fatigue-n):0
+ }else{
+  const value=+d.shift?Math.max(0,Math.min(max,(p.current??0)+n*d.shift)):max
+  if(i)p.current=value
+  else{
+   const restored=value-(card.will??max)
+   card.will=value
+   if(restored>0)for(const pool of card.pools.filter(isSpirit)){
+    pool.fatigue=Math.max(0,(Number(pool.fatigue)||0)-2*restored)
+   }
+  }
+ }
  gauges();save()
  $(`[data-meter="${i}"] input`).value=n
 }
@@ -118,7 +156,8 @@ function poolEditor(){
    const title=esc(p.name||'未命名'+kind)
    return `<article data-pool="${i}"><h3>${title}</h3>${edit?`
    <label>${kind}名称<input autocomplete="off" placeholder="输入中文、拼音或首字母" data-prop="name" value="${esc(p.name)}"></label><div class="suggest"></div>
-   <label>上限公式<span class="poolEquation"><input data-prop="formula" placeholder="例如 （耐力+沉着）/2" value="${esc(p.formula)}"><output id="result${i}"></output></span></label>
+   <label style="display:${isSpirit(p)?'block':'none'}" data-spirit-bonus ${isSpirit(p)?'':'hidden'}>额外灵力池上限加值（只增加疲劳上限）<input type="number" min="0" data-prop="spiritBonus" value="${esc(p.spiritBonus||0)}"></label>
+   <label><span data-formula-label>${isSpirit(p)?'灵力池固定为意志值，公式超出部分转为疲劳上限加值':'上限公式'}</span><span class="poolEquation"><input data-prop="formula" placeholder="例如 （耐力+沉着）/2" value="${esc(p.formula)}"><output id="result${i}"></output></span></label>
    <div class="row formula"><select aria-label="+关键属性"><option value="">+关键属性</option>${options}</select><button data-other aria-expanded="false">+其他字段</button>${['（','）','+','−','×','÷','取高(','取低(', ','].map(k=>`<button data-insert="${k}">${k}</button>`).join('')}</div>
    <div class="otherFields" hidden><input type="search" placeholder="搜索技能、衍生数值或自定义字段" aria-label="搜索其他字段"><div></div></div>
    <small>按 RM3.1 向下取整。多选关键属性、强化和特殊条件请按角色调整。法力默认力量＋决心。</small>
@@ -140,6 +179,13 @@ page.addEventListener('input',e=>{
  const box=t.closest('[data-pool]'),p=card.pools[box.dataset.pool]
  p[prop]=t.value
  if(prop==='name'){
+  box.querySelector('[data-spirit-bonus]').hidden=!isSpirit(p)
+  box.querySelector('[data-spirit-bonus]').style.display=isSpirit(p)?'block':'none'
+  box.querySelector('[data-formula-label]').textContent=isSpirit(p)?'灵力池固定为意志值，公式超出部分转为疲劳上限加值':'上限公式'
+  if(isSpirit(p)&&!p.formula){
+   p.formula='意志值'
+   box.querySelector('[data-prop=formula]').value=p.formula
+  }
   box.querySelector('h3').textContent=t.value||'未命名'+p.kind
   const q=t.value.toLowerCase().replace(/\s/g,'')
   box.querySelector('.suggest').innerHTML=q?poolRules.map((r,i)=>{
