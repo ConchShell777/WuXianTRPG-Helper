@@ -94,8 +94,8 @@ function spiritGauge(p,i,v){
  if(result)result.textContent='灵力池 '+limit+' · 疲劳上限 '+cap
  return `<article><div class="row"><b>灵力池</b><strong class="push">意志值 ${limit}</strong></div>
  <p>启动 DC 上限 ${dc}　${fatigue>=cap?'<strong class="red">疲劳已满，无法使用灵力</strong>':'可再承受 '+(cap-fatigue)+' 点疲劳'}</p>
- <small>疲劳上限 = 意志值 ${limit} ＋ 传奇加值 ${legendary} ＋ 额外加值 ${bonus}</small></article>
- <article><div class="row"><b>灵感疲劳</b><strong class="push">${fatigue} / ${cap}</strong></div>
+ <small>疲劳上限 = 意志值 ${limit} ＋ 传奇加值 ${legendary} ＋ 额外加值 ${bonus}</small>
+ <div class="row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border,#e4d5bb)"><b>灵感疲劳</b><strong class="push">${fatigue} / ${cap}</strong></div>
  <progress style="accent-color:#a44832" max="${cap||1}" value="${fatigue}"></progress>
  <div class="row" data-meter="${i}"><button data-stepper="-1">−</button><input type="number" min="1" value="1" aria-label="灵感疲劳调整数量"><button data-stepper="1">＋</button><button class="push" data-shift="1">累积</button><button data-shift="-1">恢复</button><button data-shift="0">清零</button></div>
  <small>实际恢复 1 点意志力时，自动恢复 2 点灵感疲劳。</small></article>`
