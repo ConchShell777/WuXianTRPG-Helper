@@ -263,6 +263,8 @@ function decorate(root){
 function drawReader(){
  $('reader').innerHTML=current&&mode!==2?detail(current):'';
  if(current&&mode!==2)decorate($('reader'))
+ const reading=$('reader').querySelector('.reading');
+ resourceFind(reading?.querySelector(':scope > .original'),reading)
 }
 function drawPage(anchor){
  const list=$('list'),total=Math.ceil(found.length/size());

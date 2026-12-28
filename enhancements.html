@@ -104,7 +104,7 @@ h2{font-size:18px}.source{border:0;padding:2px 4px}.stage{margin:10px 0}.synopsi
 <div id="results"><div class="bar resultBar"><b>筛选结果</b><span id="count" role="status"></span></div><div id="active"></div><div id="scroller"><div id="list"></div><button id="more">加载更多</button></div></div><div class="grip" data-side="right"></div>
 <div id="pane"><div id="reading"><div class="bar"><button class="originReturn" onclick="document.getElementById('reader').close()">‹ 返回</button><strong id="sourceTitle"></strong><span id="originFav"></span><button id="top">回到顶部</button><button id="close">关闭</button></div><details id="outline" hidden><summary id="outlineTitle"></summary><div id="outlineText" tabindex="0"></div></details><div id="bookText" tabindex="0"></div></div></div>
 </section></main><dialog id="reader" aria-labelledby="sourceTitle"></dialog>
-<link rel="stylesheet" href="assets/shared/favorites.css"><script src="assets/shared/favorites.js"></script><script src="assets/data/enhancement-data.js"></script>
+<link rel="stylesheet" href="assets/shared/favorites.css"><script src="assets/shared/favorites.js"></script><script src="assets/shared/resource-find.js"></script><script src="assets/data/enhancement-data.js"></script>
 <script>
 const {cards,tones,pages}=enhancementData;
 const wanted={effects:new Set(),costs:new Set()};
@@ -217,7 +217,7 @@ function showOutline(path){
 function syncReading(){
  const rows=[...$('list').querySelectorAll('article')];
  const row=rows.find(x=>x.dataset.id===selected)||rows[0];
- if(!row){showOutline();$('originFav').replaceChildren();$('sourceTitle').textContent='强化原文';$('bookText').textContent='没有符合条件的强化';return}
+ if(!row){resourceFind();showOutline();$('originFav').replaceChildren();$('sourceTitle').textContent='强化原文';$('bookText').textContent='没有符合条件的强化';return}
  if(wide.matches)readSource(row.querySelector('[data-page]'));
  else if(selected===row.dataset.id)row.classList.add('selected')
 }
@@ -242,6 +242,7 @@ function readSource(btn){
  }else box.textContent=pages[path];
  if(!wide.matches)$('reader').showModal();box.scrollTop=0;
  if(a)box.scrollTop=box.querySelector('mark').getBoundingClientRect().top-box.getBoundingClientRect().top-15
+ resourceFind(box,box,$('outline'))
 }
 layout();
 function options(id,field){

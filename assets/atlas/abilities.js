@@ -435,7 +435,7 @@ function draw(){
 }
 function reader(){
  const root=$('reader'),a=chosen;
- if(!a){root.innerHTML='';return}
+ if(!a){resourceFind();root.innerHTML='';return}
  const p=a.parent,hero=heroes[$('hero').value],fit=hero?assess(a.req,hero):null;
  root.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.title)+'</b>'+Favorites.ignoreButton('art',p.id,p.title)+'</div><details id="toc"><summary>能力目录 · '+p.parts.length+' 段</summary>'+
  p.parts.map(x=>'<button data-open="'+x.id+'" class="'+(x===a?'on ':'' )+(p.hits.includes(x)?'match':'')+'">'+esc(label(x))+'</button>').join('')+'</details>'+
@@ -445,6 +445,7 @@ function reader(){
  linkRuleTerms(root.querySelector('.original'),rules);
  const r=root.querySelector('.reading');
  r.scrollTop=root.querySelector('.activeText').getBoundingClientRect().top-r.getBoundingClientRect().top-30
+ resourceFind(r.querySelector('.original'),r,root.querySelector('#toc'))
 }
 let artGroups=[];
 function statusOptions(){
