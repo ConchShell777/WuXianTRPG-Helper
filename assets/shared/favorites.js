@@ -245,8 +245,7 @@ const Favorites=(()=>{
  }
  function persist(next,hidden,changed){
   if(!disk){
-   if(changed===key)localStorage.setItem(key,JSON.stringify(next))
-   else localStorage.setItem(ignoreKey,JSON.stringify(hidden))
+   localStorage.setItem(changed,JSON.stringify(changed===key ? next : hidden))
    return
   }
   if(!localStorage.getItem(key)||!localStorage.getItem(ignoreKey))throw Error('浏览器缓存已清空，请刷新页面从文件恢复收藏。')
