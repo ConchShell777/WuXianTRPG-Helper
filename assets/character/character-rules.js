@@ -3,14 +3,19 @@ const leg=a=>Math.max(0,Math.floor((total(a)-1)/5))
 const triangle=n=>n*(n+1)/2
 const skillBonus=k=>[5,10,11,13,15].filter(n=>num(k)>=n).length
 const checks={反射豁免:['敏捷','运动'],强韧豁免:['耐力','求生'],侦查:['感知','调查']}
-function stat(k,v){
- const n=v
- if(['意志检定','意志豁免'].includes(k))return `${n} DP<small style="display:block">成功 +${leg('决心')+leg('沉着')}</small>`
- if(!checks[k])return k==='生命上限'?capacity():n
- const [a,s]=checks[k]
- if(!num(s)&&s==='调查')return '自动失败'
- const extra=leg(a)+skillBonus(s)-(num(s)?0:1)
- return `${n} DP<small style="display:block">成功 ${extra>=0?'+':''}${extra}</small>`
+function checkResult(k,n,html=false){
+ let extra=card.mods.reduce((sum,m)=>m.key===k&&m.success?sum+Number(m.value):sum,0)
+ if(checks[k]){
+  const [a,s]=checks[k]
+  if(!num(s)&&s==='调查')return '自动失败'
+  extra+=leg(a)+skillBonus(s)-(num(s)?0:1)
+ }else extra+=leg('决心')+leg('沉着')
+ const signed=(extra>=0?'+':'')+extra
+ return html?`${n} DP<small style="display:block">成功 ${signed}</small>`:n+signed
+}
+function stat(k,n){
+ if(quick.includes(k))return checkResult(k,n,true)
+ return k==='生命上限'?capacity():n
 }
 function capacity(){return Math.max(0,Math.floor(derived().生命上限))}
 const damageKeys=['冲击','严重','恶性']

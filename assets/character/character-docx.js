@@ -27,9 +27,9 @@ function wordCard(){
  }))
  function equation(pos,k){
   const base=termsFor(k).filter(t=>t!=='(0)').map(t=>t+'（'+(calculate(t,v,true)??'?')+'）')
-  for(const m of card.mods.filter(m=>m.key===k))base.push((m.source||'其他来源')+'（'+m.value+'）')
+  for(const m of card.mods.filter(m=>m.key===k&&!m.success))base.push(modLabel(m)+'（'+m.value+'）')
   let result=v[k.split('（')[0]]
-  if(pos>=89&&pos<=93)result=String(stat(k,result)).replace(' DP<small style="display:block">成功 ','').replace('</small>','')
+  if(quick.includes(k))result=checkResult(k,result)
   lines[pos]=lines[pos].split('=')[0]+'='+base.join('+')+'='+result
  }
  for(const [pos,k] of Object.entries({79:'体积',80:'基础速度',83:'先攻',84:'生命上限',85:'意志值',86:'敏感范围（米）',89:'意志检定',90:'意志豁免',91:'反射豁免',92:'强韧豁免',93:'侦查'}))equation(+pos,k)

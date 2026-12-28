@@ -36,7 +36,7 @@ function resolveStats(testKey,testFormula){
    n=calculate(original,values)
   }
   bases[k]=n
-  const extra=card.mods.reduce((sum,m)=>m.key===k?sum+Number(m.value):sum,0)
+  const extra=card.mods.reduce((sum,m)=>m.key===k&&!m.success?sum+Number(m.value):sum,0)
   const result=k==='生命上限'?Math.max(0,Math.floor(n+extra)):n+extra
   if(k!=='体积'&&(!defenseKeys.includes(k)||k==='基础防御'||k==='防御附加成功'))results[k]=result
   values[k.split('（')[0]]=result
@@ -60,24 +60,39 @@ function splitTerms(formula){
  return [...parts,formula.slice(start).trim()]
 }
 function termsFor(k){return splitTerms(String(val(k+'公式')||defaults[k]))}
+const quick=['意志检定','意志豁免','反射豁免','强韧豁免','侦查']
 function adjustmentPanel(){
- const quick=['意志检定','意志豁免','反射豁免','强韧豁免','侦查']
  const general=Object.keys(defaults).filter(k=>!defenseKeys.includes(k)&&!quick.includes(k))
  return `<section><h2>衍生属性</h2>
  <small>蓝色为基础公式各项，金色为额外修正。基础值在各项相加后向下取整。</small>
  <datalist id="sourceOptions">${sources.map(s=>`<option value="${s}"></option>`).join('')}</datalist>
  ${adjustmentRows(general)}
  <div class="grid">${field('陆行速度')}${field('飞行速度')}</div></section>
- <section><h2>检定速查</h2>${adjustmentRows(quick)}</section>`
+ <section><h2>检定速查</h2><datalist id="checkTypes">${[...new Set([...parts.slice(0,5),...columns(),"内在","士气","器械"])].map(t=>`<option value="${esc(t)}"></option>`).join("")}</datalist>${adjustmentRows(quick)}</section>`
+}
+function modLabel(m){
+ const type=quick.includes(m.key)&&!m.success&&m.bonusType
+ return (m.source||'未注明来源')+(type?' · '+type:'')
 }
 function adjustmentRows(keys){
  return keys.map(k=>`<div class="adjustment" data-stat="${k}">
  <div class="row"><h3>${labelFor(k)}</h3><output></output></div>
  <div class="terms">
  ${termsFor(k).map((term,i)=>term==='(0)'?(edit?`<button data-restore="${i}">恢复 ${esc(splitTerms(defaults[k])[i]||'默认项')}</button>`:''):`<div class="term" data-term="${i}"><span>${esc(term)}</span><strong></strong>${edit?`<button data-edit-term="${i}" title="修改公式" aria-label="修改公式">🔧</button>${term!==splitTerms(defaults[k])[i]?`<button data-restore="${i}">重置</button>`:''}`:''}</div>`).join('')}
- ${card.mods.map((m,i)=>m.key!==k?'':`<div class="term bonus" data-mod="${i}">${edit?`<input list="sourceOptions" aria-label="来源" placeholder="选择或填写来源" data-part="source" value="${esc(m.source)}"><input data-part="value" type="number" aria-label="加值" value="${esc(m.value)}"><button data-minus title="移除修正" aria-label="移除修正">−</button>`:`<span>${esc(m.source||'未注明来源')}</span><strong>${+m.value>=0?'+':''}${esc(m.value)}</strong>`}</div>`).join('')}
+ ${card.mods.map((m,i)=>{
+  if(m.key!==k)return ''
+  const typed=quick.includes(k)&&!m.success
+  const label=m.success?'附加成功':'加值'
+  return `<div class="term bonus" data-mod="${i}" style="flex-wrap:wrap;max-width:100%">
+   ${m.success?'<b>附加成功</b>':''}
+   ${edit?`<input list="sourceOptions" aria-label="来源" placeholder="选择或填写来源" data-part="source" value="${esc(m.source)}">
+   ${typed?`<input list="checkTypes" aria-label="加值类型" placeholder="加值类型" data-part="bonusType" value="${esc(m.bonusType||'')}">`:''}
+   <input data-part="value" type="number" aria-label="${label}" value="${esc(m.value)}"><button data-minus title="移除修正" aria-label="移除修正">−</button>`:
+   `<span>${esc(modLabel(m))}</span><strong>${+m.value>=0?'+':''}${esc(m.value)}</strong>`}
+  </div>`
+ }).join('')}
  </div>
- ${edit?`<div class="row"><button data-plus>＋ 添加修正</button>${k==='体积'?`基础体积 ${input('体积','number')}`:k==='盾牌防御'?`装备体积 ${input('装备体积','number')}`:''}${val(k+'公式')?'<button class="push" data-reset>重置整栏公式</button>':''}</div>
+ ${edit?`<div class="row"><button data-plus>＋ 添加修正</button>${quick.includes(k)?'<button data-plus="success">＋ 添加附加成功</button>':''}${k==='体积'?`基础体积 ${input('体积','number')}`:k==='盾牌防御'?`装备体积 ${input('装备体积','number')}`:''}${val(k+'公式')?'<button class="push" data-reset>重置整栏公式</button>':''}</div>
  <div hidden class="termEditor"><div class="row"><input class="expression" aria-label="${labelFor(k)}分项公式"><button data-drop-term>移除</button></div>
  <div class="row"><button data-apply>应用</button><button data-cancel>取消</button>
  ${k==='基础防御'?'<button data-high>取高（敏捷，感知）</button>':''}
@@ -93,7 +108,7 @@ function refreshAdjustments(){
    const n=calculate(tile.querySelector('span').textContent,values,true)
    tile.querySelector('strong').textContent=Number.isFinite(n)?Number(n.toFixed(4)):'—'
   })
-  box.querySelector('output').textContent=`${n}　（基础 ${b}，修正 ${n-b>=0?'+':''}${n-b}）${errors.includes(k)?' 公式无效，使用默认值':''}`
+  box.querySelector('output').textContent=`${quick.includes(k)?checkResult(k,n):n}　（基础 ${b}，修正 ${n-b>=0?'+':''}${n-b}）${errors.includes(k)?' 公式无效，使用默认值':''}`
  }
 }
 page.addEventListener('input',e=>{
@@ -130,7 +145,7 @@ page.addEventListener('click',e=>{
   terms[i]='dropTerm' in d?'(0)':original[i]??'0'
   if(terms.join('+')===defaults[k])delete card.fields[k+'公式']
   else card.fields[k+'公式']=terms.join('+')
- }else if('plus' in d)card.mods.push({key:k,source:'',value:0})
+ }else if('plus' in d)card.mods.push({key:k,source:'',value:0,success:d.plus==='success'})
  else if('minus' in d)card.mods.splice(+e.target.closest('[data-mod]').dataset.mod,1)
  else if('reset' in d)delete card.fields[k+'公式']
  else if('apply' in d){
