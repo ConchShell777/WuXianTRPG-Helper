@@ -68,10 +68,11 @@ function adjustmentPanel(){
  <datalist id="sourceOptions">${sources.map(s=>`<option value="${s}"></option>`).join('')}</datalist>
  ${adjustmentRows(general)}
  <div class="grid">${field('陆行速度')}${field('飞行速度')}</div></section>
- <section><h2>检定速查</h2><datalist id="checkTypes">${[...new Set([...parts.slice(0,5),...columns(),"内在","士气","器械"])].map(t=>`<option value="${esc(t)}"></option>`).join("")}</datalist>${adjustmentRows(quick)}</section>`
+ <section><h2>检定速查</h2><datalist id="checkTypes">${[...new Set(["无",...parts.slice(0,5),...columns(),"内在","士气","器械"])].map(t=>`<option value="${esc(t)}"></option>`).join("")}</datalist>${adjustmentRows(quick)}</section>`
 }
+function checkBonusType(m){return String(m.bonusType??'').trim()||'无'}
 function modLabel(m){
- const type=quick.includes(m.key)&&!m.success&&m.bonusType
+ const type=quick.includes(m.key)&&!m.success&&checkBonusType(m)
  return (m.source||'未注明来源')+(type?' · '+type:'')
 }
 function adjustmentRows(keys){
@@ -86,7 +87,7 @@ function adjustmentRows(keys){
   return `<div class="term bonus" data-mod="${i}" style="flex-wrap:wrap;max-width:100%">
    ${m.success?'<b>附加成功</b>':''}
    ${edit?`<input list="sourceOptions" aria-label="来源" placeholder="选择或填写来源" data-part="source" value="${esc(m.source)}">
-   ${typed?`<input list="checkTypes" aria-label="加值类型" placeholder="加值类型" data-part="bonusType" value="${esc(m.bonusType||'')}">`:''}
+   ${typed?`<input list="checkTypes" aria-label="加值类型" placeholder="加值类型" data-part="bonusType" value="${esc(checkBonusType(m))}">`:''}
    <input data-part="value" type="number" aria-label="${label}" value="${esc(m.value)}"><button data-minus title="移除修正" aria-label="移除修正">−</button>`:
    `<span>${esc(modLabel(m))}</span><strong>${+m.value>=0?'+':''}${esc(m.value)}</strong>`}
   </div>`
@@ -120,6 +121,11 @@ page.addEventListener('input',e=>{
  save()
 })
 page.addEventListener('change',e=>{
+ if(e.target.dataset.part==='bonusType'&&!e.target.value.trim()){
+  const m=card.mods[e.target.closest('[data-mod]').dataset.mod]
+  m.bonusType=e.target.value='无'
+  save()
+ }
  if(e.target.dataset.part==='value'){commitHealth(health());summary();save()}
 })
 page.addEventListener('click',e=>{
