@@ -33,7 +33,7 @@ def headings(n, lines):
     for (i,s),(_,v) in zip(nonempty,nonempty[1:]):
         if i in skip.get(n,[]) or i==0 and n not in (955,1091,1093,63,65,66,1534,1537,379,380,381,382):
             continue
-        if s.startswith(('名称：','真言：')) or n==1009 and re.match(r'..：[DCB]\+',s):
+        if s.startswith(('名称：','真言：')) or (n==1009 and not s.startswith('价格：') and re.fullmatch(r'..：[DCB]\+\d+',s)):
             hits.add(i)
         if len(s)<60 and not re.search('[。；：:=，]',s) and not re.match(r'[A-S][+＋]|关键字',s):
             if fields.match(v) or n==1609 and lines[i-1].startswith('==='):
