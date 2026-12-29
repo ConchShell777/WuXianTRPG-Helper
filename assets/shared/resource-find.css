@@ -1,0 +1,8 @@
+.resourceFind{display:flex;align-items:center;gap:5px;padding:7px 12px;background:#f8f0df;border-bottom:1px solid #dfd4bd;flex:none;min-width:0}
+.resourceFind input{width:0;min-width:0;flex:1;background:#fffdf6;border:1px solid #d8c8ab;border-radius:5px;padding:6px 8px;font:14px/20px "Microsoft Yahei",sans-serif}
+.resourceFind output{font:13px/20px sans-serif;color:#79573b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.resourceFind button{border:1px solid #d8c8ab;background:#fffaf0;color:#863925;border-radius:5px;padding:3px 8px;font-size:16px;line-height:24px}
+.resourceFind button:disabled{opacity:.42;cursor:default}
+.resourceFind button:enabled:hover{background:#eedfc8}
+::highlight(resource-other){background-color:#ffdf79;color:#342211}
+::highlight(resource-current){background-color:#a23a18;color:#fff}

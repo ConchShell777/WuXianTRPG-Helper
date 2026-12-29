@@ -438,6 +438,7 @@ body.resizing {
 #pL:has(#ignoredBox[open]) .favorites-wrap{max-height:19%}
 @media(pointer:coarse){.ignoreBtn,#ignoredBox button{min-height:38px}#ignoredBox summary{padding:12px;font-size:15px}}
 </style>
+<link rel="stylesheet" href="assets/shared/resource-find.css">
 <link rel="stylesheet" href="assets/shared/mobile.css"></head>
 <body>
 <div id="mobileLibrary">
@@ -504,6 +505,7 @@ body.resizing {
 .term-popup p{margin:14px 0}
 .term-popup a{font-size:13px;color:#815d24}
 </style><script src="assets/shared/terms.js"></script>
+<script src="assets/shared/resource-find.js"></script>
 <script>
 // ----------------------------- 全局状态 -----------------------------
 let INDEX = [], DIRS = {}, checkedDirs = new Set();
@@ -825,6 +827,7 @@ function viewFile(path,y=null) {
   document.getElementById('btnOpen').style.display = '';
   updateFavButtonState();
   const bodyDiv = document.getElementById('vwBody');
+  resourceFind();
   const q = document.getElementById('searchInput').value.trim();
   const kws = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
   bodyDiv.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--sepia2);font-size:.8rem;gap:8px"><span style="animation:spin 1s linear infinite;display:inline-block">⟳</span> 加载典籍原文…</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
@@ -846,6 +849,7 @@ function viewFile(path,y=null) {
     bodyDiv.innerHTML = `<div id="viewerContent">${doc.body?doc.body.innerHTML:html}</div><div class="deco">❧</div>`;
     if(activeBook==='rm31') linkRuleTerms(document.getElementById('viewerContent'),INDEX);
     injectHL(document.getElementById('viewerContent'),kws);
+    resourceFind(document.getElementById('viewerContent'),bodyDiv);
     updateNav(); if(hlNodes.length){hlIdx=0;activateHL();}finishReading(path,y);
   }).catch(err=>{
     if(currentPath!==path)return;
@@ -853,6 +857,7 @@ function viewFile(path,y=null) {
     bodyDiv.innerHTML = `<div id="viewerContent"><p style="color:var(--sepia2);font-size:.72rem;margin-bottom:12px;padding:7px 10px;background:rgba(184,146,42,.07);border-radius:4px;border-left:3px solid var(--gold)">⚠ 无法加载原文（${err}），显示索引摘要</p><p>${kws.length?hlText(E(fb),kws):E(fb)}</p></div><div class="deco">❧</div>`;
     if(activeBook==='rm31') linkRuleTerms(document.getElementById('viewerContent'),INDEX);
     injectHL(document.getElementById('viewerContent'),kws);
+    resourceFind(document.getElementById('viewerContent'),bodyDiv);
     updateNav(); if(hlNodes.length){hlIdx=0;activateHL();}finishReading(path,y);
   });
 }
