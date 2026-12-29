@@ -13,7 +13,7 @@ from urllib.parse import quote
 
 REPO = 'ConchShell777/WuXianTRPG-Helper'
 API = 'https://api.github.com/repos/' + REPO
-PAGES = {'search.html','atlas.html','enhancements.html','abilities.html','character.html','index.json'}
+PAGES = {'search.html','atlas.html','enhancements.html','abilities.html','arcana.html','character.html','index.json'}
 
 
 def fetch(url, limit):
@@ -35,7 +35,7 @@ def allowed(name):
     return (name in PAGES or
             name.startswith('assets/') and name.endswith(('.js','.css','.svg','.png','.woff2')) or
             name.startswith(('htm/','books/rm31/')) and name.endswith(('.htm','.png','.gif','.jpg','.css')) or
-            name in {'books/rm31/'+x+'.json' for x in ('index','atlas','abilities','enhancements','book')})
+            name in {'books/rm31/'+x+'.json' for x in ('index','atlas','abilities','arcana','enhancements','book')})
 
 
 def blob(data):

@@ -20,6 +20,7 @@ android/out/
 !/books/rm31/book.json
 !/books/rm31/index.json
 !/books/rm31/abilities.json
+!/books/rm31/arcana.json
 !/books/rm31/atlas.json
 /books/rm31/enhancement-preview.html
 /books/rm31/#*

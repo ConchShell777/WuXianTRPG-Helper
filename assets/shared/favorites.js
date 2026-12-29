@@ -1,5 +1,5 @@
 const Favorites=(()=>{
- const key='trpg.rm31.favorites.v1',types={item:'物品',origin:'本源',art:'技法'};
+ const key='trpg.rm31.favorites.v1',types={item:'物品',origin:'本源',art:'技法',spell:'秘法'};
  const read=k=>JSON.parse(localStorage.getItem(k)||'null');
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  function load(){
@@ -68,7 +68,14 @@ const Favorites=(()=>{
   box.append(title,series.text);area.prepend(box)
  }
  function resolve(type){
-  if(!requests[type])requests[type]=fetch('books/rm31/'+(type==='item'?'atlas':type==='art'?'abilities':'index')+'.json').then(r=>r.json()).then(data=>{
+  if(!requests[type])requests[type]=fetch('books/rm31/'+(type==='item'?'atlas':type==='art'?'abilities':type==='spell'?'arcana':'index')+'.json').then(r=>r.json()).then(data=>{
+   if(type==='spell'){
+    for(const page of data.pages)for(const p of page.parts){
+     categories.set('spell:'+p.id,p.kind);
+     remember('spell:'+p.id,p.name,p.text)
+    }
+    return
+   }
    if(type==='origin'){indexOutlines(data.files);for(const x of data.files){remember('page:'+x.path,x.title,x.content);categories.set('page:'+x.path,x.dir.split('/')[1])}return}
    for(const p of data.pages){
     if(type==='item'){for(const b of p.blocks)if(b.id)remember('item:'+b.id,b.name,b.text)}
@@ -327,7 +334,7 @@ const Favorites=(()=>{
 // 图鉴共用的手机导航和侧滑筛选
 document.addEventListener('DOMContentLoaded',()=>{
  const page=location.pathname.split('/').pop()
- if(!['atlas.html','enhancements.html','abilities.html'].includes(page))return
+ if(!['atlas.html','enhancements.html','abilities.html','arcana.html'].includes(page))return
  const media=matchMedia('(max-width:1050px)')
  const body=document.body, aside=document.querySelector('aside')
  const origin=body.classList.contains('origins')
