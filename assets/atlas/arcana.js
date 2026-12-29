@@ -64,6 +64,7 @@ function classify(p){
  add('能量恢复',/恢复.{0,14}点(?:魔力|道力|查克拉|能量|灵能)|回复.{0,14}点能量/.test(body));
  add('行动限制',/无法使用.{0,10}动作|无法进行.{0,10}动作|不能使用.{0,10}动作|语言的能力无法成功/.test(body));
  add('即死',/目标立即死亡|即死效果|直接死亡/.test(body));
+ add('可选耗能',p.note);
  return [schools,actions,effects]
 }
  const groups=['能量池','偏向属性','支线等级','法术专业','施法动作','功能效果','来源'];
@@ -76,7 +77,7 @@ function classify(p){
  const tag=(s,c)=>'<span class="tag c'+c+'">'+esc(s)+'</span>';
  function tags(p){
   return (p.rank?tag(p.rank,6):'')+(p.pools.length>3?tag('通用能量 · 心智',3):p.pools.map(x=>tag(x,3)).join(''))+
-   p.attrs.map(x=>tag(x,2)).join('')+(p.note?tag('可选耗能',4):'')+p.values[5].map(x=>tag(x,/伤害|控制|削弱/.test(x)?1:/治疗|防护|增益/.test(x)?2:5)).join('')
+   p.attrs.map(x=>tag(x,2)).join('')+p.values[5].map(x=>tag(x,/伤害|控制|削弱/.test(x)?1:/治疗|防护|增益/.test(x)?2:5)).join('')
  }
  function facets(counts){
   const chips=[];
@@ -124,7 +125,7 @@ function classify(p){
   const totals=new Map();
   results=[];
   for(const p of entries){
-   if($('multi').checked&&!p.note||Favorites.hidden('spell',p.id,mode===2)||mode===1&&!stars['spell:'+p.id])continue;
+   if(Favorites.hidden('spell',p.id,mode===2)||mode===1&&!stars['spell:'+p.id])continue;
    if(!words.every(w=>w.startsWith('-')?!p.search.includes(w.slice(1)):p.search.includes(w)))continue;
    const failed=[];
    tests.forEach((test,i)=>{if(!test(p.values[i]))failed.push(i)});
@@ -158,15 +159,21 @@ function classify(p){
   if(!p){resourceFind();r.replaceChildren();document.body.classList.remove('readingItem');return}
   const pool=p.pools.find(v=>selected[0].get(v)>0)||p.pools[0];
   const outline=(title,text)=>text&&text!==p.text?'<details><summary>'+esc(title)+'</summary><div>'+esc(text)+'</div></details>':'';
-  const info=v=>outline(v+' · 能量池原文',poolText.get(v));
+  const energyText=v=>poolText.get(v)||p.page.intro;
+  const info=p.note?'<details id="poolInfo"><summary><select id="payment" aria-label="消耗能量" title="消耗能量">'+
+   p.pools.map(v=>'<option '+(pool===v?'selected':'')+'>'+esc(v)+'</option>').join('')+
+   '</select>能量池原文</summary><small>'+esc(p.note)+'</small><div>'+esc(energyText(pool))+'</div></details>':
+   outline(pool+' · 能量池原文',poolText.get(pool));
   const intro=p.page.intro;
   r.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.name)+'</b>'+ignore(p)+'</div></div>'+
    '<div class="reading"><div class="source">'+esc(p.kind+' · '+p.page.title)+'</div>'+p.values[3].map(x=>tag(x,3)).join('')+p.values[4].map(x=>tag(x,6)).join('')+p.values[5].map(x=>tag(x,5)).join('')+
-   (p.note?'<div class="payment"><label>消耗能量 <select id="payment">'+p.pools.map(v=>'<option '+(pool===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><small>'+esc(p.note)+'</small></div>':'')+
-   '<div id="poolInfo">'+info(pool)+'</div>'+
-   (intro===poolText.get(pool)?'':outline(p.page.title+' · '+(pool===p.page.pool&&!poolText.has(pool)?'能量池与总纲':'总纲'),intro))+
+   info+
+   (intro===poolText.get(pool)||p.note&&!poolText.has(p.page.pool)?'':outline(p.page.title+' · '+(pool===p.page.pool&&!poolText.has(pool)?'能量池与总纲':'总纲'),intro))+
    '<div class="original">'+esc(p.text)+'</div></div><div class="actions">'+star(p,false)+'<a target="_blank" rel="noopener" href="books/rm31/'+p.page.path+'">查看原文 ↗</a></div>';
-  if($('payment'))$('payment').onchange=e=>$('poolInfo').innerHTML=info(e.target.value);
+  if($('payment')){
+   $('payment').onclick=e=>e.stopPropagation();
+   $('payment').onchange=e=>$('poolInfo').querySelector('div').textContent=energyText(e.target.value)
+  }
   r.querySelector('.back').onclick=()=>document.body.classList.remove('readingItem');
   linkRuleTerms(r.querySelector('.original'),rules);
   resourceFind(r.querySelector('.original'),r.querySelector('.reading'))
@@ -210,13 +217,13 @@ function classify(p){
  }
  $('compact').onclick=()=>setCompact(!$('list').classList.contains('compact'));
  $('reset').onclick=()=>{
-  selected.forEach(m=>m.clear());all.clear();enabled=new Set(categories.slice(0,3));$('poolQuery').value='';$('q').value='';$('multi').checked=false;$('status').selectedIndex=0;
+  selected.forEach(m=>m.clear());all.clear();enabled=new Set(categories.slice(0,3));$('poolQuery').value='';$('q').value='';$('status').selectedIndex=0;
   if(negative)$('negative').click();apply()
  };
  $('filtersBtn').onclick=()=>document.body.classList.add('filtering');
  $('done').onclick=()=>document.body.classList.remove('filtering');
  $('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(apply,100)};
- $('multi').onchange=$('status').onchange=apply;
+ $('status').onchange=apply;
  Favorites.connect((state,initial)=>{stars=state.entries;if(!initial&&$('status').selectedIndex===1)apply()});
  Favorites.onIgnore(apply);
  try{

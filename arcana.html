@@ -11,8 +11,9 @@ section{border-inline:1px solid var(--line)}
 .reading details{color:#654f34}
 .reading summary{color:var(--red)}
 .reading details div{white-space:pre-wrap;font-size:15px;line-height:1.9}
-.payment{margin:10px 0;background:#f4eddd;padding:9px 12px;border-radius:6px}
-.payment small{display:block;margin-top:5px}
+#poolInfo summary{line-height:30px;padding:4px 0}
+#payment{float:right;width:auto;max-width:49%;padding:3px 6px;font-size:13px;font-weight:400;color:var(--ink)}
+#poolInfo small{display:block;margin-top:5px}
 .toolbar .search{flex:1;max-width:780px}
 #compact{margin-left:auto;border:1px solid #d8c8ab;font-size:13px;white-space:nowrap;padding:4px 9px}
 #compact.on{border-color:var(--red)}
@@ -42,7 +43,7 @@ section{border-inline:1px solid var(--line)}
 
 <section><div class="tools"><div class="row">
 <select id="status" aria-label="收藏与忽略"><option>全部资源</option><option>已收藏</option><option>已忽略</option></select>
-<label><input type="checkbox" id="multi"> 可选耗能</label><small id="count" aria-live="polite"></small><button type="button" id="compact" aria-pressed="false">双列显示</button></div>
+<small id="count" aria-live="polite"></small><button type="button" id="compact" aria-pressed="false">双列显示</button></div>
 <div id="chips"></div></div><div id="list">正在读取 RM3.1 秘法图鉴…</div></section>
 <article id="reader"></article></main>
 <link rel="stylesheet" href="assets/shared/favorites.css"><script src="assets/shared/favorites.js"></script><script src="assets/shared/resource-find.js"></script><script src="assets/shared/terms.js"></script><script src="assets/atlas/arcana.js"></script></body></html>
