@@ -75,6 +75,7 @@ button:disabled{opacity:.55;cursor:default}
 #outline button:hover{background:#e8ddc6}
 #page :is(h2,h3,label,summary,article){scroll-margin-top:var(--offset)}
 #gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:801px){#gauges .spiritGauge{grid-row:span 2}}
 #gauges article{padding:12px;margin:0}
 #gauges input{width:65px}
 #gauges progress{width:100%;accent-color:#357c76}
