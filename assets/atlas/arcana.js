@@ -138,7 +138,7 @@ function classify(p){
   }
   if(words.length)results.sort((a,b)=>Number(b.name.toLowerCase()===words[0])-Number(a.name.toLowerCase()===words[0])||
    Number(b.name.toLowerCase().includes(words[0]))-Number(a.name.toLowerCase().includes(words[0])));
-  $('types').innerHTML=categories.map(c=>'<label><input type="checkbox" value="'+c+'" '+(enabled.has(c)?'checked':'')+'>'+c+' <small>'+(totals.get(c)||0)+'</small></label>').join('');
+  $('types').innerHTML=categories.map(c=>'<button type="button" value="'+c+'" class="'+(enabled.has(c)?'on':'')+'" aria-pressed="'+enabled.has(c)+'">'+c+'<i>'+(totals.get(c)||0)+'</i></button>').join('');
   $('count').textContent=results.length+' 项';
   facets(counts);
   chosen=results[0];shown=0;
@@ -196,9 +196,19 @@ function classify(p){
   }
   apply()
  };
- $('types').onchange=({target:b})=>{if(b.checked)enabled.add(b.value);else enabled.delete(b.value);apply()};
- $('compact').onchange=()=>$('list').classList.toggle('compact',$('compact').checked);
- $('negative').onclick=()=>{$('negative').classList.toggle('on',negative=!negative)};
+ $('types').onclick=e=>{
+  e.stopPropagation();
+  const b=e.target.closest('button');if(!b)return;
+  if(enabled.has(b.value))enabled.delete(b.value);else enabled.add(b.value);
+  apply();
+  $('types').querySelector('[value="'+b.value+'"]').focus({preventScroll:true})
+ };
+ function setCompact(on){
+  $('list').classList.toggle('compact',on);
+  $('compact').classList.toggle('on',on);
+  $('compact').setAttribute('aria-pressed',String(on))
+ }
+ $('compact').onclick=()=>setCompact(!$('list').classList.contains('compact'));
  $('reset').onclick=()=>{
   selected.forEach(m=>m.clear());all.clear();enabled=new Set(categories.slice(0,3));$('poolQuery').value='';$('q').value='';$('multi').checked=false;$('status').selectedIndex=0;
   if(negative)$('negative').click();apply()
@@ -222,13 +232,14 @@ function classify(p){
    entries.push(p)
   }
   poolText.set('仙术查克拉',poolText.get('查克拉'));
-  keepAtlasQuery(()=>({enabled,selected,all}),state=>{
+  keepAtlasQuery(()=>({enabled,selected,all,compact:$('list').classList.contains('compact')}),state=>{
    if(!state.enabled)return;
    enabled=new Set(state.enabled);
+   setCompact(!!state.compact);
    state.selected.forEach((pairs,i)=>selected[i]=new Map(pairs));
    for(const i of state.all)all.add(i)
   });
-  $('compact').onchange();
+
   entries.sort((a,b)=>categories.indexOf(a.kind)-categories.indexOf(b.kind));
   apply()
  }catch(e){console.error(e);$('list').textContent='秘法图鉴加载失败，请通过典籍启动器重新打开。'}
