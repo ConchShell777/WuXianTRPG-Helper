@@ -125,10 +125,11 @@ function classify(p){
   const totals=new Map();
   results=[];
   for(const p of entries){
+   const hidden=Favorites.hidden('spell',p.id,mode===2);
    p.values.forEach((vals,i)=>{
-    if(!all.has(i))for(const k of vals)counts[i].set(k,(counts[i].get(k)||0)+Number(enabled.has(p.kind)))
+    if(!all.has(i))for(const k of vals)counts[i].set(k,(counts[i].get(k)||0)+Number(!hidden&&enabled.has(p.kind)))
    });
-   if(Favorites.hidden('spell',p.id,mode===2)||mode===1&&!stars['spell:'+p.id])continue;
+   if(hidden||mode===1&&!stars['spell:'+p.id])continue;
    if(!words.every(w=>w.startsWith('-')?!p.search.includes(w.slice(1)):p.search.includes(w)))continue;
    const failed=[];
    tests.forEach((test,i)=>{if(!test(p.values[i]))failed.push(i)});

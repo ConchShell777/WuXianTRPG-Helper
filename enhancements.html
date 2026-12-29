@@ -343,15 +343,15 @@ function render(reset=true){
  const race=$('race').hidden?'':$('race').value, q=$('q').value.trim().toLowerCase();
  let count=0,html='';
  for(const original of cards){
-  const inCategory=!cat||original.category===cat;
+  const inCategory=(!cat||original.category===cat)&&!Favorites.hidden('origin',original.id);
   for(const [field,counts] of [['effects',facetCounts.effects],['drawbacks',facetCounts.costs]]){
    if(field==='effects'&&dynamicEffects)continue;
    const labels=new Set(stages(original).flatMap(n=>n[field]).concat(original[field]));
    for(const t of labels)counts.set(t,(counts.get(t)||0)+Number(inCategory))
   }
-  if(Favorites.hidden('origin',original.id))continue;
+  if(!inCategory)continue;
   let c=original;
-  if(cat&&c.category!==cat||form&&form!==c.form||$('allocation').value&&$('allocation').value!==c.allocation)continue;
+  if(form&&form!==c.form||$('allocation').value&&$('allocation').value!==c.allocation)continue;
 
   if(cv&&(cv==='有转换'?!['常规转换','特殊转换'].includes(c.conversion):cv!==c.conversion))continue;
   let b=matching(c,[...chosen],race,$('cond').checked);

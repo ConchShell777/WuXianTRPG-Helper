@@ -347,12 +347,13 @@ function build(file,notice=''){
 }
 function filters(){
  const box=$('facets'),y=box.scrollTop;
+ const onlyIgnored=$('status').selectedIndex===3;
  const renderGroup=i=>{
   const g=groups[i];
   const counts=new Map();
   const dynamic=all.has(i);
   for(const p of dynamic?results:pages){
-   const inCategory=!cat||p.type===cats[cat];
+   const inCategory=(!cat||p.type===cats[cat])&&!Favorites.hidden('art',p.id,onlyIgnored);
    for(const a of dynamic?p.hits:p.parts){
     const include=dynamic||inCategory&&visible(a);
     for(const v of new Set(a.tags[g]))counts.set(v,(counts.get(v)||0)+Number(include))

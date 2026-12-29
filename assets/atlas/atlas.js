@@ -141,7 +141,7 @@ function filterItems(){
  found=[];
  for(const b of items){
   const match=pendingEdits.get(b.id)||b;
-  const inCategory=!category||match.cat===categories[category];
+  const inCategory=(!category||match.cat===categories[category])&&!Favorites.hidden('item',b.id,status===3);
   match.facets.forEach((values,g)=>{
    if(!allOf.has(g))for(const v of new Set(values))counts[g].set(v,(counts[g].get(v)||0)+Number(inCategory))
   });
@@ -152,7 +152,7 @@ function filterItems(){
   if($('minDamage').value!==''&&(b.values[3]==null||b.values[3]<Number($('minDamage').value)))continue;
   if(fit&&(fit==='possible'?b.fit?.state==='数值不足':b.fit?.state!==fit))continue;
   if(membership&&membership.has(b.id)!==(status>4))continue;
-  if(Favorites.hidden('item',b.id,status===3)||(status===1||status>=4)&&!stars.has(b.id)||status===2&&seen.has(b.id)&&match===b)continue;
+  if((status===1||status>=4)&&!stars.has(b.id)||status===2&&seen.has(b.id)&&match===b)continue;
   const hay=$('scope').selectedIndex?b.name.toLowerCase():match.search;
   if(!words.every(w=>w.startsWith('-')&&w.length>1?!hay.includes(w.slice(1)):hay.includes(w)))continue;
   let miss=-1;
