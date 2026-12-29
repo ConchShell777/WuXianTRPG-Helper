@@ -350,7 +350,14 @@ function filters(){
  const renderGroup=i=>{
   const g=groups[i];
   const counts=new Map();
-  for(const p of results)for(const a of p.hits)for(const v of new Set(a.tags[g]))counts.set(v,(counts.get(v)||0)+1);
+  const dynamic=all.has(i);
+  for(const p of dynamic?results:pages){
+   const inCategory=!cat||p.type===cats[cat];
+   for(const a of dynamic?p.hits:p.parts){
+    const include=dynamic||inCategory&&visible(a);
+    for(const v of new Set(a.tags[g]))counts.set(v,(counts.get(v)||0)+Number(include))
+   }
+  }
   const option=([v,n])=>{
    const k=i+':'+v;
    return '<button class="'+tone(g,v)+(selections.has(k)?' on':'')+'" data-pick="'+esc(k)+'">'+(selections.get(k)===false?'排除 ':'')+esc(v)+'<i>'+n+'</i></button>'
@@ -372,7 +379,7 @@ function filters(){
    html=rows.map(option).join('')
   }
   const child=g==='战斗方式'?renderGroup(10):g==='免疫对象'?renderGroup(7):'';
-  if(!counts.size&&!child)return '';
+  if(!counts.size&&!child&&!dynamic)return '';
   return '<details data-group="'+i+'" '+(opened.has(i)?'open':'')+'><summary>'+displayName(g)+'<small>'+counts.size+'</small></summary>'+atlasMatchMode(i,all.has(i))+'<div class="options">'+html+'</div>'+child+'</details>'
  };
  box.innerHTML=[3,8,9,1,0,2,4,5,6,11,12,13,14].map(renderGroup).join('');

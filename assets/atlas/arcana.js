@@ -84,7 +84,7 @@ function classify(p){
   const blocks=groups.map((label,i)=>{
    const map=counts[i],active=selected[i];
    for(const k of active.keys())if(!map.has(k))map.set(k,0);
-   if(!map.size&&i)return '';
+   if(!map.size&&i&&!all.has(i))return '';
    const keys=[...map.keys()];
    if(i===2)keys.sort((a,b)=>'零级DCBAS'.indexOf(a[0])-'零级DCBAS'.indexOf(b[0])||a.length-b.length);
    else keys.sort((a,b)=>map.get(b)-map.get(a));
@@ -125,6 +125,9 @@ function classify(p){
   const totals=new Map();
   results=[];
   for(const p of entries){
+   p.values.forEach((vals,i)=>{
+    if(!all.has(i))for(const k of vals)counts[i].set(k,(counts[i].get(k)||0)+Number(enabled.has(p.kind)))
+   });
    if(Favorites.hidden('spell',p.id,mode===2)||mode===1&&!stars['spell:'+p.id])continue;
    if(!words.every(w=>w.startsWith('-')?!p.search.includes(w.slice(1)):p.search.includes(w)))continue;
    const failed=[];
@@ -132,8 +135,8 @@ function classify(p){
    if(!failed.length)totals.set(p.kind,(totals.get(p.kind)||0)+1);
    if(!enabled.has(p.kind))continue;
    if(!failed.length)results.push(p);
-   if(failed.length<=1)p.values.forEach((vals,i)=>{
-    if(failed.length&&failed[0]!==i)return;
+   if(!failed.length)p.values.forEach((vals,i)=>{
+    if(!all.has(i))return;
     for(const k of vals)counts[i].set(k,(counts[i].get(k)||0)+1)
    })
   }

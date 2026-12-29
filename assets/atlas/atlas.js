@@ -141,7 +141,11 @@ function filterItems(){
  found=[];
  for(const b of items){
   const match=pendingEdits.get(b.id)||b;
-  if(category&&match.cat!==categories[category])continue;
+  const inCategory=!category||match.cat===categories[category];
+  match.facets.forEach((values,g)=>{
+   if(!allOf.has(g))for(const v of new Set(values))counts[g].set(v,(counts[g].get(v)||0)+Number(inCategory))
+  });
+  if(!inCategory)continue;
   if($('budget').value!==''&&(b.points==null||b.points>Number($('budget').value)))continue;
   if($('noReq').checked&&b.requirements.length)continue;
   if($('maxVolume').value!==''&&(b.values[2]==null||b.values[2]>Number($('maxVolume').value)))continue;
@@ -161,7 +165,7 @@ function filterItems(){
   if(miss===-2)continue;
   if(miss===-1)found.push(b);
   match.facets.forEach((values,g)=>{
-   if(miss!==-1&&miss!==g||allOf.has(g)&&miss!==-1)return;
+   if(!allOf.has(g)||miss!==-1)return;
    for(const v of new Set(values))counts[g].set(v,(counts[g].get(v)||0)+1)
   })
  }

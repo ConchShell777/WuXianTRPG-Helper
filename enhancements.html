@@ -336,12 +336,19 @@ function render(reset=true){
  const form=checked('form'),cv=checked('conversion'),skillValue=checked('skills');
  if(reset)limit=40;
  facetCounts.effects.clear();facetCounts.costs.clear();
+ const dynamicEffects=$('effectMode').value==='all';
  const omit=$('costMode').value==='exclude';
  $('active').innerHTML=Object.entries(wanted).map(([k,terms])=>[...terms].map(t=>'<button data-group="'+k+'" data-tag="'+encodeURIComponent(t)+'">'+(k==='costs'?(omit?'排除 · ':'限制 · '):'效果 · ')+esc(t)+' ×</button>').join('')).join('');
  $('race').hidden=cat!=='血统';
  const race=$('race').hidden?'':$('race').value, q=$('q').value.trim().toLowerCase();
  let count=0,html='';
  for(const original of cards){
+  const inCategory=!cat||original.category===cat;
+  for(const [field,counts] of [['effects',facetCounts.effects],['drawbacks',facetCounts.costs]]){
+   if(field==='effects'&&dynamicEffects)continue;
+   const labels=new Set(stages(original).flatMap(n=>n[field]).concat(original[field]));
+   for(const t of labels)counts.set(t,(counts.get(t)||0)+Number(inCategory))
+  }
   if(Favorites.hidden('origin',original.id))continue;
   let c=original;
   if(cat&&c.category!==cat||form&&form!==c.form||$('allocation').value&&$('allocation').value!==c.allocation)continue;
@@ -388,8 +395,9 @@ function render(reset=true){
    }
   }
   // Count each card once per matching tag, before display-only expansion and pagination.
-  for(const [field,counts] of [['effects',facetCounts.effects],['drawbacks',facetCounts.costs]]){
-   const labels=hits.length?new Set(hits.flatMap(n=>n[field])):tags(c,field);
+  if(dynamicEffects){
+   const labels=hits.length?new Set(hits.flatMap(n=>n.effects)):tags(c,'effects');
+   const counts=facetCounts.effects;
    for(const t of labels)counts.set(t,(counts.get(t)||0)+1)
   }
   if(hits.some(n=>n.routes)&&hits.every(n=>n.routes||!n.effects.length&&!n.hasDrawback)){
