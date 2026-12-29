@@ -648,7 +648,7 @@ function initIndexFromData(data) {
   INDEX = filesArr;
   DIRS = Object.create(null);
   INDEX.forEach(f => { if (!DIRS[f.dir]) DIRS[f.dir] = []; DIRS[f.dir].push(f); });
-  checkedDirs = new Set(Object.keys(DIRS));
+  restoreDirectory();
   buildAndRenderTree();
   loadIgnored();
   document.getElementById('searchInput').disabled = false;
@@ -715,6 +715,27 @@ function buildTreeFromDirs() {
   return root;
 }
 const tick = `<svg width="8" height="8" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const directoryKey = () => 'trpg.directory.' + activeBook;
+let expandedDirs = new Set();
+function restoreDirectory() {
+  const dirs = Object.keys(DIRS);
+  checkedDirs = new Set(dirs);
+  expandedDirs = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(directoryKey()));
+    if (!Array.isArray(saved?.checked) || !Array.isArray(saved.open)) return;
+    const selected = new Set(saved.checked);
+    checkedDirs = new Set(dirs.filter(dir => selected.has(dir)));
+    expandedDirs = new Set(saved.open);
+  } catch { /* 存储不可用时仍可检索 */ }
+}
+function saveDirectory() {
+  try {
+    localStorage.setItem(directoryKey(), JSON.stringify({
+      checked: [...checkedDirs], open: [...expandedDirs]
+    }));
+  } catch { /* 本次会话仍保留选择 */ }
+}
 function buildAndRenderTree() {
   TREE_ROOT = buildTreeFromDirs();
   document.getElementById('treeWrap').innerHTML = renderTreeNode(TREE_ROOT, 0, true);
@@ -723,13 +744,13 @@ function renderTreeNode(node, depth, isRoot) {
   if (isRoot) return Object.values(node.children).map(c => renderTreeNode(c, depth, false)).join('');
   const hasChildren = Object.keys(node.children).length > 0;
   const totalFiles = countFiles(node);
-  const id = 'tn_' + X(node.fullPath);
+  const open = expandedDirs.has(node.fullPath) ? ' open' : '';
   const allDirs = getAllDirs(node);
   const checked = allDirs.filter(d => checkedDirs.has(d)).length;
   const chkClass = checked === 0 ? '' : checked === allDirs.length ? 'chk' : 'half';
   let indent = ''; for (let i=0;i<depth;i++) indent += `<span class="tn-guide"></span>`;
   const toggle = (hasChildren || node.files.length) ? `<span class="tn-toggle">▶</span>` : `<span class="tn-toggle leaf">·</span>`;
-  let html = `<div class="tn" id="${id}"><div class="tn-row ${chkClass}" onclick="tnRowClick('${A(node.fullPath)}',event)"><span class="tn-indent">${indent}</span>${toggle}<span class="tn-check">${chkClass==='chk'?tick:chkClass==='half'?'<span style="width:6px;height:1.5px;background:var(--gold);display:block"></span>':''}</span><span class="tn-icon">📁</span><span class="tn-label">${E(node.name)}</span><span class="tn-count">${totalFiles}</span></div><div class="tn-children">`;
+  let html = `<div class="tn${open}" data-dir="${E(node.fullPath)}"><div class="tn-row ${chkClass}${open}" onclick="tnRowClick('${A(node.fullPath)}',event)"><span class="tn-indent">${indent}</span>${toggle}<span class="tn-check">${chkClass==='chk'?tick:chkClass==='half'?'<span style="width:6px;height:1.5px;background:var(--gold);display:block"></span>':''}</span><span class="tn-icon">📁</span><span class="tn-label">${E(node.name)}</span><span class="tn-count">${totalFiles}</span></div><div class="tn-children">`;
   Object.values(node.children).forEach(c => { html += renderTreeNode(c, depth+1, false); });
   if (node.files.length) {
     node.files.forEach(f => {
@@ -751,16 +772,23 @@ function tnRowClick(fullPath, evt) {
     refreshCheckStates();
     doSearch();
   } else {
-    const el = document.getElementById('tn_'+X(fullPath));
-    el.classList.toggle('open');
+    const el = evt.target.closest('.tn');
+    const opening = el.classList.toggle('open');
+    if (opening) expandedDirs.add(fullPath);
+    else expandedDirs.delete(fullPath);
+    saveDirectory();
+    const wrap = document.getElementById('treeWrap');
+    if (!opening && el.getBoundingClientRect().top < wrap.getBoundingClientRect().top)
+      wrap.scrollTop += el.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
     el.querySelector(':scope > .tn-row').classList.toggle('open');
   }
 }
 function findTreeNode(root, fp) { if (root.fullPath === fp) return root; for (let c of Object.values(root.children)) { const f = findTreeNode(c, fp); if (f) return f; } return null; }
 function refreshCheckStates() {
+  saveDirectory();
   document.querySelectorAll('.tn-row').forEach(row => {
     const tn = row.closest('.tn'); if (!tn) return;
-    const fp = decodeXId(tn.id.slice(3)); if (!fp) return;
+    const fp = tn.dataset.dir; if (!fp) return;
     const node = findTreeNode(TREE_ROOT, fp); if (!node) return;
     const all = getAllDirs(node); if (!all.length) return;
     const checked = all.filter(d => checkedDirs.has(d)).length;
@@ -771,8 +799,6 @@ function refreshCheckStates() {
     else chkSpan.innerHTML = '';
   });
 }
-const _xCache = {};
-function decodeXId(xid) { if (_xCache[xid]) return _xCache[xid]; function walk(n) { _xCache[X(n.fullPath)] = n.fullPath; Object.values(n.children).forEach(walk); } if (TREE_ROOT) walk(TREE_ROOT); return _xCache[xid] || null; }
 function checkAll() { checkedDirs = new Set(Object.keys(DIRS)); refreshCheckStates(); doSearch(); }
 function uncheckAll() { checkedDirs.clear(); refreshCheckStates(); doSearch(); }
 
@@ -879,8 +905,3 @@ startLibrary();
 </script>
 </body>
 </html>
-
-
-
-
-
