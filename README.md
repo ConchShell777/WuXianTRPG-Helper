@@ -25,3 +25,9 @@ GitHub 仓库提供运行版。下列 tools 和 android 目录及开发命令仅
 - 测试图鉴：node --test tools/atlas.test.cjs tools/enhancement-preview.test.cjs
 - 构建桌面启动器：pyinstaller tools/TRPG典籍检索.spec
 - 构建安卓应用：python android/build.py
+
+## 网页更新
+
+首次请解压完整项目并运行新版 TRPG典籍检索.exe。在网页右上角点击 ↑ 即可从 GitHub main 分支检查并安装网页和内置资料更新。无需安装 Git。完成后保存当前编辑并刷新页面。
+
+更新需要能访问 GitHub 且项目目录可写。本地改过的内置文件会被覆盖，请提前备份。收藏文件、自行导入的规则书和浏览器数据不参与更新。启动器本身需关闭后手动替换。

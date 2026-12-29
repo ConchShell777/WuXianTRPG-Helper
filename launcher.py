@@ -118,8 +118,29 @@ class QuietHTTPHandler(SimpleHTTPRequestHandler):
         except (OSError, ValueError, RecursionError):
             self.reply({'error': '无法读写 favorites.json，原文件未覆盖'}, 500)
 
+    update_lock = threading.Lock()
+
+    def web_update(self, host):
+        if (self.headers.get('Host') != host or self.headers.get('Origin') != 'http://' + host
+                or self.headers.get('X-TRPG') != 'update-v1'):
+            return self.send_error(403)
+        if not self.update_lock.acquire(False):
+            return self.reply({'error':'已有更新正在进行'},409)
+        try:
+            from web_update import update
+            self.reply(update(Path(self.directory)))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            if getattr(exc, 'code', None) in (403,429):
+                return self.reply({'error':'GitHub 暂时限制访问，请稍后重试'},429)
+            print('更新失败',exc)
+            self.reply({'error':'更新失败，请检查 GitHub 连接和目录写入权限后重试'},502)
+        finally:
+            self.update_lock.release()
+
     def do_POST(self):
         host = '127.0.0.1:' + str(self.server.server_port)
+        if self.path == '/api/update':
+            return self.web_update(host)
         if self.path == '/api/favorites':
             return self.favorites(host)
         if (self.path != '/import' or self.headers.get('Origin') != 'http://' + host
