@@ -158,7 +158,7 @@ function classify(p){
    '<small>'+esc(p.page.title)+'</small><div>'+tags(p)+'</div><div class="preview">'+esc(p.preview)+'</div></div>').join(''));
   shown+=batch.length
  }
- function reader(){
+ function reader(tocScroll=null){
   const p=chosen,r=$('reader');
   if(!p){resourceFind();r.replaceChildren();document.body.classList.remove('readingItem');return}
   const pool=p.pools.find(v=>selected[0].get(v)>0)||p.pools[0];
@@ -180,10 +180,11 @@ function classify(p){
    '<span class="activeText">'+esc(lines.slice(start,end).join('\n'))+'</span>'+
    (end<lines.length?'\n'+esc(lines.slice(end).join('\n')):'');
   r.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.name)+'</b>'+ignore(p)+'</div></div>'+
-   '<div class="context"><div class="source">'+esc(p.kind+' · '+p.page.title)+'</div>'+p.values[3].map(x=>tag(x,3)).join('')+p.values[4].map(x=>tag(x,6)).join('')+p.values[5].map(x=>tag(x,5)).join('')+
+   '<div class="context">'+toc+
    info+
    (intro===poolText.get(pool)||p.note&&!poolText.has(p.page.pool)?'':outline(p.page.title+' · '+(pool===p.page.pool&&!poolText.has(pool)?'能量池与总纲':'总纲'),intro))+
-   toc+'</div><div class="reading"><div class="original">'+original+'</div></div><div class="actions">'+star(p,false)+'<a target="_blank" rel="noopener" href="books/rm31/'+p.page.path+'">查看原文 ↗</a></div>';
+   '<div class="source">'+esc(p.kind+' · '+p.page.title)+'</div>'+p.values[3].map(x=>tag(x,3)).join('')+p.values[4].map(x=>tag(x,6)).join('')+p.values[5].map(x=>tag(x,5)).join('')+
+   '</div><div class="reading"><div class="original">'+original+'</div></div><div class="actions">'+star(p,false)+'<a target="_blank" rel="noopener" href="books/rm31/'+p.page.path+'">查看原文 ↗</a></div>';
   if($('payment')){
    $('payment').onclick=e=>e.stopPropagation();
    $('payment').onchange=e=>$('poolInfo').querySelector('div').textContent=energyText(e.target.value)
@@ -192,6 +193,11 @@ function classify(p){
   linkRuleTerms(r.querySelector('.original'),rules);
   const area=r.querySelector('.reading');
   resourceFind(r.querySelector('.original'),area,r.querySelector('.context'));
+  if(tocScroll!==null&&$('toc')){
+   $('toc').open=true;
+   r.querySelector('.context').scrollTop=tocScroll;
+   $('toc').querySelector('.on')?.focus({preventScroll:true})
+  }
   const active=area.querySelector('.activeText');
   area.scrollTop+=active.getBoundingClientRect().top-area.getBoundingClientRect().top-12;
   if($('toc'))$('toc').onclick=e=>{
@@ -203,7 +209,7 @@ function classify(p){
    const card=$('list').querySelector('[data-index="'+index+'"]');
    card?.classList.add('selected');
    card?.scrollIntoView({block:'nearest'});
-   reader()
+   reader(r.querySelector('.context').scrollTop)
   }
  }
  $('list').onscroll=({target:t})=>{if(shown<results.length&&t.scrollTop+t.clientHeight>t.scrollHeight-400)more()};
