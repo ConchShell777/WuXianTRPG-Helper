@@ -1,5 +1,5 @@
 const Favorites=(()=>{
- const key='trpg.rm31.favorites.v1',types={item:'物品',origin:'本源',art:'技法',spell:'秘法'};
+ const key='trpg.rm31.favorites.v1',types={item:'物品',origin:'本源',art:'技法',spell:'秘术'};
  const read=k=>JSON.parse(localStorage.getItem(k)||'null');
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  function load(){

@@ -141,7 +141,7 @@ for n,x in pages.items():
         attrs=keys.get(pool,'').split() if n in overview.values() else []
         parts.insert(0,dict(id=f'n{n}',name=title,kind='能量池' if n in overview.values() else '规则与总纲',
                             pools=[] if n==896 else [pool],attrs=attrs,rank='',note='',text=intro))
-    out.append(dict(path=x['path'],title=x['title'],pool=pool,intro=intro if starts else '',parts=parts))
+    out.append(dict(path=x['path'],content=x['content'],title=x['title'],pool=pool,intro=intro if starts else '',parts=parts))
 rules=[dict(path='books/rm31/'+x['path'],title=x['title'],content=x['content']) for x in files if x['path'] in ('n699.htm','n700.htm')]
 parts=[p for page in out for p in page['parts']]
 assert len(set(p['id'] for p in parts))==len(parts)

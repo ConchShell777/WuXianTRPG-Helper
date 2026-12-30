@@ -168,19 +168,43 @@ function classify(p){
    p.pools.map(v=>'<option '+(pool===v?'selected':'')+'>'+esc(v)+'</option>').join('')+
    '</select>能量池原文</summary><small>'+esc(p.note)+'</small><div>'+esc(energyText(pool))+'</div></details>':
    outline(pool+' · 能量池原文',poolText.get(pool));
-  const intro=p.page.intro;
+  const {intro,content,parts}=p.page;
+  const skills=parts.filter(x=>x.id.includes('#'));
+  const toc=skills.length>1?'<details id="toc"><summary>技能目录 · '+skills.length+' 项</summary>'+
+   skills.map((x,i)=>'<button data-skill="'+i+'" class="'+(x===p?'on ':'')+(results.includes(x)?'match':'')+'">'+esc(x.name)+(x.rank?' · '+esc(x.rank):'')+'</button>').join('')+'</details>':'';
+  // IDs use zero-based source lines, including blank lines and separators.
+  const lines=content.split('\n'),start=Number(p.id.split('#')[1]||0);
+  // Some skills share a preamble copied into their card text.
+  const end=Math.min(start+p.text.split('\n').length,Number(parts[parts.indexOf(p)+1]?.id.split('#')[1]||lines.length));
+  const original=esc(lines.slice(0,start).join('\n'))+(start?'\n':'')+
+   '<span class="activeText">'+esc(lines.slice(start,end).join('\n'))+'</span>'+
+   (end<lines.length?'\n'+esc(lines.slice(end).join('\n')):'');
   r.innerHTML='<div class="top"><div class="row"><button class="back">‹ 返回</button><b>'+esc(p.name)+'</b>'+ignore(p)+'</div></div>'+
-   '<div class="reading"><div class="source">'+esc(p.kind+' · '+p.page.title)+'</div>'+p.values[3].map(x=>tag(x,3)).join('')+p.values[4].map(x=>tag(x,6)).join('')+p.values[5].map(x=>tag(x,5)).join('')+
+   '<div class="context"><div class="source">'+esc(p.kind+' · '+p.page.title)+'</div>'+p.values[3].map(x=>tag(x,3)).join('')+p.values[4].map(x=>tag(x,6)).join('')+p.values[5].map(x=>tag(x,5)).join('')+
    info+
    (intro===poolText.get(pool)||p.note&&!poolText.has(p.page.pool)?'':outline(p.page.title+' · '+(pool===p.page.pool&&!poolText.has(pool)?'能量池与总纲':'总纲'),intro))+
-   '<div class="original">'+esc(p.text)+'</div></div><div class="actions">'+star(p,false)+'<a target="_blank" rel="noopener" href="books/rm31/'+p.page.path+'">查看原文 ↗</a></div>';
+   toc+'</div><div class="reading"><div class="original">'+original+'</div></div><div class="actions">'+star(p,false)+'<a target="_blank" rel="noopener" href="books/rm31/'+p.page.path+'">查看原文 ↗</a></div>';
   if($('payment')){
    $('payment').onclick=e=>e.stopPropagation();
    $('payment').onchange=e=>$('poolInfo').querySelector('div').textContent=energyText(e.target.value)
   }
   r.querySelector('.back').onclick=()=>document.body.classList.remove('readingItem');
   linkRuleTerms(r.querySelector('.original'),rules);
-  resourceFind(r.querySelector('.original'),r.querySelector('.reading'))
+  const area=r.querySelector('.reading');
+  resourceFind(r.querySelector('.original'),area,r.querySelector('.context'));
+  const active=area.querySelector('.activeText');
+  area.scrollTop+=active.getBoundingClientRect().top-area.getBoundingClientRect().top-12;
+  if($('toc'))$('toc').onclick=e=>{
+   const b=e.target.closest('[data-skill]');if(!b)return;
+   chosen=skills[b.dataset.skill];
+   const index=results.indexOf(chosen);
+   while(index>=shown)more();
+   $('list').querySelector('.selected')?.classList.remove('selected');
+   const card=$('list').querySelector('[data-index="'+index+'"]');
+   card?.classList.add('selected');
+   card?.scrollIntoView({block:'nearest'});
+   reader()
+  }
  }
  $('list').onscroll=({target:t})=>{if(shown<results.length&&t.scrollTop+t.clientHeight>t.scrollHeight-400)more()};
  $('list').onclick=e=>{
@@ -253,5 +277,5 @@ function classify(p){
 
   entries.sort((a,b)=>categories.indexOf(a.kind)-categories.indexOf(b.kind));
   apply()
- }catch(e){console.error(e);$('list').textContent='秘法图鉴加载失败，请通过典籍启动器重新打开。'}
+ }catch(e){console.error(e);$('list').textContent='秘术图鉴加载失败，请通过典籍启动器重新打开。'}
 })();
