@@ -279,7 +279,7 @@ function detail(b,full=false){
  return full?'<div data-n="'+b.n+'" class="card full"><details open><summary>'+esc(b.name)+' · 展开或折叠</summary>'+content+actions+'</details></div>':'<button class="back" data-act="back">‹ 返回</button><div class="reading" data-n="'+b.n+'">'+content+'</div>'+actions
 }
 function decorate(root){
- if(rules.length)linkRuleTerms(root,rules);
+ if(rules.length||window.atlasTermPages)linkRuleTerms(root,rules);
  const keys=words.filter(w=>!w.startsWith('-')).map(w=>w.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&'));
  if(!keys.length)return;
  const pattern=new RegExp(keys.join('|'),'gi');
