@@ -37,6 +37,8 @@ const Favorites=(()=>{
  drawer.innerHTML='<div class="favHead"><b>共享收藏夹</b>'+close+'</div><input id="savedSearch" type="search" placeholder="搜索三个图鉴的收藏"><div id="savedGroups"></div>';
  picker.innerHTML='<div class="favHead"><b>收藏分组</b><form method="dialog"><button class="primary">完成</button></form></div><p id="folderItem"></p><form id="newFolder"><input required maxlength="30" id="folderName" placeholder="新分组名称"><button>新建</button></form><div id="folderList"></div><small>可多选，移出全部分组后归入默认收藏夹。</small>';
  preview.innerHTML='<div class="favHead"><b></b>'+close+'</div><div class="favText"></div>';
+ let findSaved;
+ preview.addEventListener('close',()=>{if(!preview.open)findSaved?.()});
  const cache=new Map(),requests={};
  const categories=new Map();
  // Keep the current shelf order and metadata even after removing a saved entry.
@@ -187,6 +189,8 @@ const Favorites=(()=>{
   if(d.read){
    const id=d.read,entry=displayed(id),type=id.split(':')[0];
    preview.querySelector('b').textContent=name(id);const area=preview.querySelector('.favText');area.textContent='正在读取…';if(cardTools){if(!preview.open)preview.show()}else preview.showModal();
+   findSaved??=createResourceFind('saved',true);
+   findSaved();
    preview.dataset.reading=id;
    if(!cache.has(id))await resolve(type);
    if(type==='art'||(type==='origin'&&!cache.get(id)?.outline))await resolve('origin');
@@ -196,7 +200,9 @@ const Favorites=(()=>{
    const source=cache.get(id)||cache.get('page:'+path)||cache.get('page:'+entry.path);
    area.textContent=source?.text||'未能读取原文，请用典籍启动器打开。';
    if(type!=='item')addOutline(area,source?.outline||outlines.get(path)||outlines.get(entry.path));
-   area.scrollTop=0;preview.scrollTop=0;return
+   linkRuleTerms(area,atlasTermPages);
+   area.scrollTop=0;preview.scrollTop=0;
+   findSaved(area,area);return
   }
   const i=d.priority??d.rename??d.remove;if(i==null)return;
   if(d.priority==='default')return change(()=>{

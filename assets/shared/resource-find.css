@@ -4,5 +4,5 @@
 .resourceFind button{border:1px solid #d8c8ab;background:#fffaf0;color:#863925;border-radius:5px;padding:3px 8px;font-size:16px;line-height:24px}
 .resourceFind button:disabled{opacity:.42;cursor:default}
 .resourceFind button:enabled:hover{background:#eedfc8}
-::highlight(resource-other){background-color:#ffdf79;color:#342211}
-::highlight(resource-current){background-color:#a23a18;color:#fff}
+::highlight(resource-other),::highlight(saved-other){background-color:#ffdf79;color:#342211}
+::highlight(resource-current),::highlight(saved-current){background-color:#a23a18;color:#fff}

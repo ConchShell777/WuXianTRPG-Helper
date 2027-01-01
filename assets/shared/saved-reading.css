@@ -1,0 +1,10 @@
+.rule-term{cursor:help;text-decoration:underline dotted #a98150;text-underline-offset:4px}
+.rule-term:hover,.rule-term:focus-visible{background:#efdfbc}
+dialog.term-popup{position:fixed;inset:0;margin:auto;width:min(540px,92vw);max-height:76dvh;overflow:auto;padding:20px;border:1px solid #beaa83;border-radius:10px;background:#fffaf0;color:#402d20;line-height:1.8}
+dialog.term-popup form{float:right;border:0;padding:0}
+dialog.term-popup p{white-space:pre-wrap;font-size:16px;margin:12px 0}
+dialog.term-popup a{color:#863925}
+
+dialog#savedReading[open]{display:flex;flex-direction:column;overflow:hidden}
+#savedReading>.favHead{position:static;flex:none}
+#savedReading>.favText{min-height:0;overflow:auto;overscroll-behavior:contain}

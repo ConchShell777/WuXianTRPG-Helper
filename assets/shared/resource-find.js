@@ -1,5 +1,4 @@
-// One toolbar per atlas. DOM ranges keep existing term links and stage marks intact.
-const resourceFind=(()=>{
+function createResourceFind(prefix,clearOnClose=false){
  const bar=document.createElement('div');
  bar.className='resourceFind';
  bar.innerHTML='<input type="search" aria-label="搜索当前资源" placeholder="在当前原文中查找" autocomplete="off"><output aria-live="polite"></output><button type="button" title="上一个命中（Shift + Enter）" aria-label="上一个命中">↑</button><button type="button" title="下一个命中（Enter）" aria-label="下一个命中">↓</button>';
@@ -8,15 +7,17 @@ const resourceFind=(()=>{
  function paint(){
   count.textContent=(hits.length?index+1:0)+' / '+hits.length;
   prev.disabled=next.disabled=!hits.length;
-  CSS.highlights?.delete('resource-current');
+  CSS.highlights?.delete(prefix+'-current');
   if(!hits.length)return;
   const hit=hits[index];
-  CSS.highlights?.set('resource-current',new Highlight(hit));
+  const folded=hit.startContainer.parentElement.closest('details.favOutline');
+  if(folded)folded.open=true;
+  CSS.highlights?.set(prefix+'-current',new Highlight(hit));
   area.scrollTop+=hit.getBoundingClientRect().top-area.getBoundingClientRect().top-area.clientHeight*.35
  }
  function search(){
   hits=[];index=0;
-  CSS.highlights?.delete('resource-other');
+  CSS.highlights?.delete(prefix+'-other');
   const query=field.value.trim();
   if(source&&query){
    const walk=document.createTreeWalker(source,NodeFilter.SHOW_TEXT),nodes=[];
@@ -34,7 +35,7 @@ const resourceFind=(()=>{
     range.setEnd(nodes[i].node,end-nodes[i].start);
     hits.push(range)
    }
-   if(CSS.highlights){const all=new Highlight();for(const hit of hits)all.add(hit);CSS.highlights.set('resource-other',all)}
+   if(CSS.highlights){const all=new Highlight();for(const hit of hits)all.add(hit);CSS.highlights.set(prefix+'-other',all)}
   }
   paint()
  }
@@ -53,7 +54,8 @@ const resourceFind=(()=>{
  };
  return (root,scroll,before=scroll)=>{
   source=root;area=scroll;
-  if(!source){bar.remove()}else before.before(bar);
+  if(!source){bar.remove();if(clearOnClose)field.value=''}else before.before(bar);
   search()
  }
-})();
+}
+const resourceFind=createResourceFind('resource');

@@ -1,3 +1,4 @@
+@import url("saved-reading.css");
 @import url("resource-find.css");
 #favOpen{margin-left:auto;white-space:nowrap;color:#ffe3a6;border:1px solid #ac8954;background:#ffffff0c;padding:5px 9px;border-radius:5px;cursor:pointer}
 header small+#favOpen{margin-left:0}
@@ -183,10 +184,3 @@ button.atlasIgnore:hover,button.atlasIgnore[aria-pressed=true]{background:#f6dfd
 .favText .favOutline{background:#f6eddb;margin:0 0 14px;padding:0 16px;border-bottom:1px solid #dfd4bd;white-space:pre-wrap}
 .favText .favOutline summary{cursor:pointer;color:#813d27;font-weight:bold;padding:10px 0}
 .favText .favOutline[open]{padding-bottom:14px}
-
-.rule-term{cursor:help;text-decoration:underline dotted #a98150;text-underline-offset:4px}
-.rule-term:hover,.rule-term:focus-visible{background:#efdfbc}
-dialog.term-popup{position:fixed;inset:0;margin:auto;width:min(540px,92vw);max-height:76dvh;overflow:auto;padding:20px;border:1px solid #beaa83;border-radius:10px;background:#fffaf0;color:#402d20;line-height:1.8}
-dialog.term-popup form{float:right;border:0;padding:0}
-dialog.term-popup p{white-space:pre-wrap;font-size:16px;margin:12px 0}
-dialog.term-popup a{color:#863925}
