@@ -8,7 +8,11 @@ let saved={};
 try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
 const stars=new Set(saved.stars),ignored=new Set(saved.ignored),seen=new Set(saved.seen),edits=saved.edits||{};
 const categories=['全部物品','武器','防具','辅助物品','消耗品'],modes=['紧凑','摘要','详细'],sorts=['默认','价格','体积','伤害'];
-const groups=['支线等级','物品本质','物品分类','属性加成','功能效果','倾向属性','特殊属性','关联技能','伤害类型','关联方式'];
+const groups=['支线等级','物品本质','物品分类','属性加成','功能效果','倾向属性','特殊属性','关联技能','伤害类型','关联方式','装备位'];
+const slotGroup=groups.indexOf('装备位');
+// 保持原筛选编号，装备位显示在物品分类前。
+const facetOrder=groups.map((_,i)=>i);
+facetOrder.splice(2,0,facetOrder.pop());
 const filters=groups.map(()=>new Set()),allOf=new Set(),opened=new Set([0,1]),terms=[];
 const excluded=groups.map(()=>new Set());
 const ability='力量 敏捷 耐力 智力 感知 决心 风度 操控 沉着'.split(' ');
@@ -59,6 +63,31 @@ function rangedAttributes(b,body){
     (!heavy&&/基础投掷射程|使用本武器进行投掷攻击时/.test(body)))attrs.add('敏捷');
  return attrs.size?ability.filter(a=>attrs.has(a)):null
 }
+// RM3.1「物品与装备位规则」：只查本条目的占位说明，避免引入关联物品的装备位。
+function equipmentSlots(b,types,body){
+ const slots=new Set(),type=types.join(' ');
+ const mapping=[
+  ['头盔位',/头盔|头饰|头巾|面具|帽子|魔法帽|头冠/],
+  ['护符位',/护符|项链|项圈|颈饰/],
+  ['披风位',/披风|斗篷|斗蓬/],
+  ['腰带位',/腰带|腰封/],
+  ['盔甲位',/轻甲|重甲|盔甲|铠甲|装甲/],
+  ['手套位',/手套|拳套|手甲|臂铠|护腕|臂环|手环/],
+  ['戒指位',/戒指|指环/],
+  ['鞋袜位',/鞋|靴|绑腿|护腿/]
+ ];
+ for(const [slot,re] of mapping)if(re.test(type))slots.add(slot);
+ if(/概念武装/.test(type))slots.add('概念武装');
+ for(const [,list] of body.matchAll(/(?<!不)占[用据](?:了?你[的]?|了)?((?:(?:头盔|护符|披风|腰带|盔甲|手套|戒指|鞋袜)位[、和]?)+)/g)){
+  for(const [slot] of mapping)if(list.includes(slot))slots.add(slot)
+ }
+ if(body.includes('盔甲位、头盔位、手套位和鞋部位'))for(const slot of ['盔甲位','头盔位','手套位','鞋袜位'])slots.add(slot);
+ if((!type||/^(未注明|见下|特异本质)$/.test(type))&&/盔甲防御/.test(body)&&b.cat==='防具')slots.add('盔甲位');
+ if(/(^| )[轻重大中小]?盾牌?( |$)|占用一只手/.test(type)||b.name==='“钢剑”奥马')slots.add('手持');
+ if(!slots.size&&b.cat==='武器'&&!/装置|插件|镜片|炮台|天生武器|未注明/.test(type))slots.add('手持');
+ if(!slots.size&&(/携带即生效|无需占用装备位|不占用任何装备位/.test(body)||b.cat==='消耗品'))slots.add('无装备位');
+ return slots.size?[...slots]:['未注明']
+}
 function prepare(b){
  const e=edits[b.id]||{},f=b.fields,field=k=>f[k]?.[0]||'';
  b.cat=e.cat||b.categoryHint;b.labels=e.labels||b.tags;b.preview=e.summary||b.summary||b.originalPreview;
@@ -81,6 +110,7 @@ function prepare(b){
  skills.filter(s=>(req+check).includes(s)),dmg,[req&&'使用前提',check.trim()&&'效果检定',benefit.length&&'属性收益'].filter(Boolean)];
  b.facets[1]=b.facets[1].map(v=>v.replace('本质?本质','本质').replace('特异品质本质','特异本质'));
  b.values=[b.n,tier,/^(?:体积)?\s*\d+(\.\d+)?$/.test(b.volume)?Number(b.volume.replace('体积','')):null,b.damage?parseInt(b.damage):null];
+ b.facets.push(equipmentSlots(b,b.facets[2],body));
  b.search=[b.text,b.preview,b.cat,b.page.title,b.parent,...b.facets.flat()].join(' ').toLowerCase()
 }
 function buttons(id,labels,selected,attr){
@@ -183,7 +213,8 @@ function options(g,map){
 }
 function drawFilters(counts){
  const container=$('facets'),top=container.scrollTop;
- container.innerHTML=groups.map((name,g)=>'<details '+(opened.has(g)?'open':'')+'><summary data-g="'+g+'">'+name+'<small>'+(filters[g].size?'已选 '+filters[g].size:counts[g].size+' 项')+'</small></summary>'+
+ container.innerHTML=facetOrder.map(g=>'<details '+(opened.has(g)?'open':'')+'><summary data-g="'+g+'">'+groups[g]+'<small>'+(filters[g].size?'已选 '+filters[g].size:counts[g].size+' 项')+'</small></summary>'+
+ (g===slotGroup?'<small>按类型和原文归类，含不同形态。手持不占装备位，实际生效条件见原文。</small>':'')+
  (g>1?atlasMatchMode(g,allOf.has(g)):'')+
  (counts[g].size>15||terms[g]?'<input aria-label="查找'+name+'" placeholder="查找'+name+'" value="'+esc(terms[g])+'" data-term="'+g+'">':'')+
  '<div class="options">'+(opened.has(g)?options(g,counts[g]):'')+'</div></details>').join('');
@@ -220,7 +251,7 @@ function labels(b,limit=false){
  (limit&&tags.length>5?'<small title="'+esc(tags.slice(5).join('、'))+'">+'+(tags.length-5)+'</small>':'')
 }
 function meta(b){
- return '<div class="meta">'+esc(uniq([...b.facets[1],...b.facets[2],b.damage&&'伤害 '+b.damage,b.volume&&'体积 '+b.volume.replace(/^体积/,'')]).join(' · '))+'</div>'
+ return '<div class="meta">'+esc(uniq([...b.facets[1],...b.facets[2],...b.facets[slotGroup].filter(v=>v!=='未注明'),b.damage&&'伤害 '+b.damage,b.volume&&'体积 '+b.volume.replace(/^体积/,'')]).join(' · '))+'</div>'
 }
 function star(b,compact=true){
  Favorites.remember('item:'+b.id,b.name,b.text);
